@@ -100,6 +100,7 @@ func main() {
 	go clipWatch()
 	if os.Getenv("HUL_NOWINDOW") == "" {
 		go trayLoop()
+		go updateLoop()
 	}
 	if os.Getenv("HUL_NOWINDOW") != "" {
 		fmt.Println(appURL)

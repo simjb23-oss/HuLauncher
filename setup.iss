@@ -1,5 +1,5 @@
 ﻿; 휴런처 설치 마법사 (Inno Setup 6) — ISCC setup.iss
-#define Ver "1.5"
+#define Ver "1.6"
 
 [Setup]
 ShowLanguageDialog=auto
@@ -66,7 +66,18 @@ Type: files; Name: "{userdesktop}\휴런처.lnk"
 
 [Run]
 Filename: "{app}\HuLauncher.exe"; Description: "{cm:RunNow}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\HuLauncher.exe"; Parameters: "--hidden"; Flags: nowait runasoriginaluser; Check: IsAutoUpdate
 
 [UninstallRun]
 Filename: "{sys}\taskkill.exe"; Parameters: "/F /IM HuLauncher.exe"; Flags: runhidden; RunOnceId: "KillHuL"
 
+
+[Code]
+// 휴런처가 스스로 받은 새 판(/AUTOUPDATE)이면 설치 뒤 다시 켠다
+function IsAutoUpdate: Boolean;
+var i: Integer;
+begin
+  Result := False;
+  for i := 1 to ParamCount do
+    if CompareText(ParamStr(i), '/AUTOUPDATE') = 0 then Result := True;
+end;
