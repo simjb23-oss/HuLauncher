@@ -1,1582 +1,1658 @@
 {
- "% 지움": {
-  "en": "% removed",
-  "zh": "% 已去除"
- },
- ")를 보고, 화질 손실 없이 지운 새 파일을 만듭니다. 바깥에 사진을 보내기 전에 쓰세요.": {
-  "en": ") and creates a new file without them, with no quality loss. Use before sending photos outside.",
-  "zh": "），并无损画质地生成去除后的新文件。向外发送照片前使用。"
- },
- ". 찾기(Ctrl+F) · 확대 · 인쇄 · 그리기 · 형광펜 · 소리 내 읽기는 뷰어 위 막대에 있습니다.": {
-  "en": ". Find (Ctrl+F) · Zoom · Print · Draw · Highlight · Read aloud are on the viewer toolbar.",
-  "zh": "。查找（Ctrl+F）· 缩放 · 打印 · 绘图 · 荧光笔 · 朗读位于查看器上方工具栏。"
- },
- "1:1 (정사각)": {
-  "en": "1:1 (Square)",
-  "zh": "1:1（正方形）"
- },
- "25분 집중 · 5분 휴식. 창을 닫아도 휴런처가 켜져 있으면 알림이 옵니다(창을 다시 열면 이어서 셉니다).": {
-  "en": "25 min focus · 5 min break. You'll be notified even if the window is closed, as long as HuLauncher is running (reopen to resume).",
-  "zh": "专注 25 分钟 · 休息 5 分钟。关闭窗口后只要休启动器在运行仍会提醒（重新打开窗口继续计时）。"
- },
- "4:5 (인스타 세로)": {
-  "en": "4:5 (Instagram portrait)",
-  "zh": "4:5（Instagram 竖图）"
- },
- "9:16 (세로 영상)": {
-  "en": "9:16 (Vertical video)",
-  "zh": "9:16（竖屏视频）"
- },
- "A4 세로": {
-  "en": "A4 Portrait",
-  "zh": "A4 纵向"
- },
- "GPS 위치": {
-  "en": "GPS location",
-  "zh": "GPS 位置"
- },
- "HUROM · 대외비": {
-  "en": "HUROM · Confidential",
-  "zh": "HUROM · 机密"
- },
- "JPG 가 아님": {
-  "en": "Not a JPG",
-  "zh": "不是 JPG"
- },
- "JPG 사진을 고르세요": {
-  "en": "Choose a JPG photo",
-  "zh": "请选择 JPG 照片"
- },
- "PDF 고르기": {
-  "en": "Choose PDF",
-  "zh": "选择 PDF"
- },
- "PDF 도구를 불러오지 못했습니다": {
-  "en": "Couldn't load PDF tools",
-  "zh": "无法加载 PDF 工具"
- },
- "PDF 를 두 개 이상 고르세요": {
-  "en": "Choose two or more PDFs",
-  "zh": "请选择两个以上的 PDF"
- },
- "PDF 를 먼저 고르세요": {
-  "en": "Choose a PDF first",
-  "zh": "请先选择 PDF"
- },
- "PDF 를 탭으로 여러 개 열어 봅니다. 열면 내용을 메모리에 올리고 파일을 바로 놓아 주므로": {
-  "en": "Open multiple PDFs in tabs. Content is loaded into memory and the file is released right away, so",
-  "zh": "以标签页打开多个 PDF。打开后内容载入内存并立即释放文件，因此"
- },
- "PDF 만들기": {
-  "en": "Create PDF",
-  "zh": "创建 PDF"
- },
- "PDF 보기 · 탭 · 최근 파일": {
-  "en": "PDF viewer · Tabs · Recent files",
-  "zh": "PDF 查看 · 标签页 · 最近文件"
- },
- "PNG 저장": {
-  "en": "Save PNG",
-  "zh": "保存 PNG"
- },
- "PNG(배경 투명 추천)를 오른쪽 아래에": {
-  "en": "PNG (transparent background recommended) at bottom right",
-  "zh": "PNG（建议透明背景）放在右下角"
- },
- "QR 코드 만들기": {
-  "en": "Create QR code",
-  "zh": "生成二维码"
- },
- "_고침": {
-  "en": "_fixed",
-  "zh": "_修复"
- },
- "_묶음.pdf": {
-  "en": "_merged.pdf",
-  "zh": "_合并.pdf"
- },
- "_배경없음.png": {
-  "en": "_nobg.png",
-  "zh": "_无背景.png"
- },
- "_워터마크": {
-  "en": "_watermark",
-  "zh": "_水印"
- },
- "_자름": {
-  "en": "_cropped",
-  "zh": "_裁剪"
- },
- "_작게": {
-  "en": "_small",
-  "zh": "_缩小"
- },
- "x=x.trim();const m=x.match(/^(\\d+)\\s*-\\s*(\\d+|끝)?$/);if(m)": {
-  "en": "x=x.trim();const m=x.match(/^(\\d+)\\s*-\\s*(\\d+|끝)?$/);if(m)",
-  "zh": "x=x.trim();const m=x.match(/^(\\d+)\\s*-\\s*(\\d+|끝)?$/);if(m)"
- },
- "·   오른쪽: $": {
-  "en": "·   Right: $",
-  "zh": "·   右侧：$"
- },
- "· ↑↓ 로 순서": {
-  "en": "· ↑↓ to reorder",
-  "zh": "· ↑↓ 调整顺序"
- },
- "· 같음 $": {
-  "en": "· Same $",
-  "zh": "· 相同 $"
- },
- "· 남은 할 일 $": {
-  "en": "· Remaining to-dos $",
-  "zh": "· 剩余待办 $"
- },
- "· 다름 $": {
-  "en": "· Different $",
-  "zh": "· 不同 $"
- },
- "· 빨강 = 왼쪽에만, 초록 = 오른쪽에만": {
-  "en": "· Red = left only, Green = right only",
-  "zh": "· 红 = 仅左侧，绿 = 仅右侧"
- },
- "· 오른쪽에만 $": {
-  "en": "· Right only $",
-  "zh": "· 仅右侧 $"
- },
- "· 휴런처": {
-  "en": "· HuLauncher",
-  "zh": "· 休启动器"
- },
- "← 보기로": {
-  "en": "← Back to view",
-  "zh": "← 返回查看"
- },
- "⏲️ 3초 뒤 전체 화면": {
-  "en": "⏲️ Full screen in 3s",
-  "zh": "⏲️ 3 秒后全屏"
- },
- "⏸ 멈춤": {
-  "en": "⏸ Pause",
-  "zh": "⏸ 暂停"
- },
- "▶ 시작": {
-  "en": "▶ Start",
-  "zh": "▶ 开始"
- },
- "✂️ 영역 고르기": {
-  "en": "✂️ Select area",
-  "zh": "✂️ 选择区域"
- },
- "⬆ 위로": {
-  "en": "⬆ Up",
-  "zh": "⬆ 上一级"
- },
- "가로": {
-  "en": "Landscape",
-  "zh": "横向"
- },
- "가운데": {
-  "en": "Center",
-  "zh": "居中"
- },
- "가운데 비스듬히": {
-  "en": "Center diagonal",
-  "zh": "居中斜向"
- },
- "가장자리 부드럽게": {
-  "en": "Soften edges",
-  "zh": "边缘柔化"
- },
- "같은 것 숨기기": {
-  "en": "Hide identical",
-  "zh": "隐藏相同项"
- },
- "같은 비율로 자르기 · 돌리기": {
-  "en": "Crop · rotate to same ratio",
-  "zh": "按相同比例裁剪 · 旋转"
- },
- "같은 파일 찾아 지우기": {
-  "en": "Find & delete duplicate files",
-  "zh": "查找并删除重复文件"
- },
- "같은 파일이 없습니다": {
-  "en": "No duplicate files",
-  "zh": "没有重复文件"
- },
- "같음": {
-  "en": "Same",
-  "zh": "相同"
- },
- "개": {
-  "en": " items",
-  "zh": " 个"
- },
- "개 바꿨습니다": {
-  "en": " renamed",
-  "zh": " 个已重命名"
- },
- "개 바뀜": {
-  "en": " changed",
-  "zh": " 个已更改"
- },
- "개 옮김, 못 옮긴 것: $": {
-  "en": " moved, failed: $",
-  "zh": " 个已移动，未能移动：$"
- },
- "개 파일": {
-  "en": " files",
-  "zh": " 个文件"
- },
- "개$": {
-  "en": " items$",
-  "zh": " 个$"
- },
- "개를 $": {
-  "en": " to $",
-  "zh": " 个到 $"
- },
- "개를 내 글로 미리 봅니다. 문서 · 발표 자료 글꼴 고를 때 쓰세요.": {
-  "en": " fonts previewed in your own text. Use when choosing fonts for documents · presentations.",
-  "zh": " 个字体，用你的文字预览。为文档 · 演示文稿选字体时使用。"
- },
- "개를 만들었습니다": {
-  "en": " created",
-  "zh": " 个已创建"
- },
- "개를 옮깁니다": {
-  "en": " to move",
-  "zh": " 个待移动"
- },
- "개를 이름으로 바로 찾습니다. 낱말을 띄어 쓰면 모두 들어간 것만 나옵니다.": {
-  "en": " indexed — find by name instantly. Separate words with spaces to match all.",
-  "zh": " 个，按名称即时查找。用空格分隔多个词则只显示全部包含的结果。"
- },
- "개를 정리했습니다": {
-  "en": " organized",
-  "zh": " 个已整理"
- },
- "개를 휴지통으로 보낼까요?": {
-  "en": " — move to Recycle Bin?",
-  "zh": " 个，移到回收站吗？"
- },
- "개를 휴지통으로 보냈습니다": {
-  "en": " moved to Recycle Bin",
-  "zh": " 个已移到回收站"
- },
- "고른 PDF 를 위 순서대로 하나로": {
-  "en": "Merge selected PDFs in the order above",
-  "zh": "将所选 PDF 按上方顺序合并"
- },
- "고른 것 휴지통으로": {
-  "en": "Move selected to Recycle Bin",
-  "zh": "将所选移到回收站"
- },
- "고른 그림을 한 쪽에 한 장씩": {
-  "en": "Selected images, one per page",
-  "zh": "所选图片，每页一张"
- },
- "고른 파일 $": {
-  "en": "Selected files $",
-  "zh": "已选文件 $"
- },
- "고른 파일이 없습니다": {
-  "en": "No files selected",
-  "zh": "未选择文件"
- },
- "고정 안 한 것 모두 지우기": {
-  "en": "Clear all unpinned",
-  "zh": "清除所有未固定项"
- },
- "고정하지 않은 기록을 모두 지울까요?": {
-  "en": "Clear all unpinned history?",
-  "zh": "清除所有未固定的记录吗？"
- },
- "고치는 중…": {
-  "en": "Fixing…",
-  "zh": "正在修复…"
- },
- "과일 · 채소 그대로, 휴롬과 함께하는 건강한 하루": {
-  "en": "Fruits · vegetables as they are — a healthy day with Hurom",
-  "zh": "果蔬原味，与惠人共享健康每一天"
- },
- "구조 정리 — 글 위주 PDF 에 효과, 사진 많은 PDF 는 조금만": {
-  "en": "Restructure — works for text-heavy PDFs, less for photo-heavy ones",
-  "zh": "整理结构 — 对文字为主的 PDF 有效，图片多的 PDF 效果有限"
- },
- "그대로": {
-  "en": "Keep",
-  "zh": "不变"
- },
- "그림 → PDF": {
-  "en": "Images → PDF",
-  "zh": "图片 → PDF"
- },
- "그림 고르기": {
-  "en": "Choose images",
-  "zh": "选择图片"
- },
- "그림 복사": {
-  "en": "Copy image",
-  "zh": "复制图片"
- },
- "그림 속 글자를 글로": {
-  "en": "Image text to editable text",
-  "zh": "图片文字转文本"
- },
- "그림 형식 바꾸기": {
-  "en": "Convert image format",
-  "zh": "转换图片格式"
- },
- "그림 형식을 한꺼번에 바꿉니다(PNG · JPG · WebP · BMP). 원본 옆에 새 파일을 만듭니다.": {
-  "en": "Batch-convert image formats (PNG · JPG · WebP · BMP). New files are created next to the originals.",
-  "zh": "批量转换图片格式（PNG · JPG · WebP · BMP）。在原文件旁生成新文件。"
- },
- "그림을 먼저 고르세요": {
-  "en": "Choose images first",
-  "zh": "请先选择图片"
- },
- "글 복사": {
-  "en": "Copy text",
-  "zh": "复制文字"
- },
- "글꼴 미리 보기": {
-  "en": "Font preview",
-  "zh": "字体预览"
- },
- "글꼴 이름 찾기": {
-  "en": "Search font names",
-  "zh": "搜索字体名称"
- },
- "글이 너무 깁니다(약 210바이트까지)": {
-  "en": "Text too long (max ~210 bytes)",
-  "zh": "文字过长（约 210 字节以内）"
- },
- "글자를 찾지 못했습니다": {
-  "en": "No text found",
-  "zh": "未识别到文字"
- },
- "기록에서 찾기": {
-  "en": "Search history",
-  "zh": "搜索记录"
- },
- "기본": {
-  "en": "Default",
-  "zh": "默认"
- },
- "기종": {
-  "en": "Model",
-  "zh": "机型"
- },
- "기준": {
-  "en": "Anchor",
-  "zh": "基准"
- },
- "긴 쪽": {
-  "en": "Long side",
-  "zh": "长边"
- },
- "긴 휴식 15분": {
-  "en": "Long break 15 min",
-  "zh": "长休息 15 分钟"
- },
- "끝": {
-  "en": "End",
-  "zh": "末尾"
- },
- "끝났습니다": {
-  "en": "Done",
-  "zh": "已完成"
- },
- "나누기": {
-  "en": "Split",
-  "zh": "拆分"
- },
- "날짜": {
-  "en": "Date",
-  "zh": "日期"
- },
- "내 PC 의 PDF": {
-  "en": "PDFs on this PC",
-  "zh": "本机 PDF"
- },
- "내 시간으로": {
-  "en": "My time",
-  "zh": "自定义时间"
- },
- "내 팔레트": {
-  "en": "My palette",
-  "zh": "我的调色板"
- },
- "내 폴더(문서 · 바탕화면 · 다운로드 · OneDrive)의 파일 $": {
-  "en": "Files in my folders (Documents · Desktop · Downloads · OneDrive) $",
-  "zh": "我的文件夹（文档 · 桌面 · 下载 · OneDrive）中的文件 $"
- },
- "내용 다름": {
-  "en": "Content differs",
-  "zh": "内容不同"
- },
- "내용이 똑같은 파일을 찾습니다(이름이 달라도). 지우면": {
-  "en": "Finds files with identical content (even if names differ). Deleted files go to the",
-  "zh": "查找内容完全相同的文件（即使名称不同）。删除的文件会进入"
- },
- "넣기": {
-  "en": "Insert",
-  "zh": "插入"
- },
- "누르면 열기": {
-  "en": "Click to open",
-  "zh": "点击打开"
- },
- "대문자": {
-  "en": "UPPERCASE",
-  "zh": "大写"
- },
- "대소문자 그대로": {
-  "en": "Keep case",
-  "zh": "保持大小写"
- },
- "대외비": {
-  "en": "Confidential",
-  "zh": "机密"
- },
- "도구": {
-  "en": "Tools",
-  "zh": "工具"
- },
- "도구 이름이나 파일 이름을 쓰세요  (↑↓ 고르기 · Enter 열기)": {
-  "en": "Type a tool or file name  (↑↓ select · Enter open)",
-  "zh": "输入工具或文件名称  （↑↓ 选择 · Enter 打开）"
- },
- "도장 그림 고르고 찍기": {
-  "en": "Choose stamp image and apply",
-  "zh": "选择印章图片并盖章"
- },
- "도장 그림을 고르지 않았습니다": {
-  "en": "No stamp image chosen",
-  "zh": "未选择印章图片"
- },
- "돌리기": {
-  "en": "Rotate",
-  "zh": "旋转"
- },
- "돌림": {
-  "en": "Rotated",
-  "zh": "已旋转"
- },
- "되돌리기": {
-  "en": "Undo",
-  "zh": "撤销"
- },
- "되돌릴 것이 없습니다": {
-  "en": "Nothing to undo",
-  "zh": "没有可撤销的操作"
- },
- "두 글 파일에서 달라진 줄을 보여 주거나, 두 폴더에서 어느 파일이 다르거나 한쪽에만 있는지 찾습니다.": {
-  "en": "Shows changed lines between two text files, or which files differ or exist only on one side between two folders.",
-  "zh": "显示两个文本文件中变化的行，或找出两个文件夹中不同或仅在一侧存在的文件。"
- },
- "두 파일 · 폴더 다른 곳": {
-  "en": "Compare two files · folders",
-  "zh": "比较两个文件 · 文件夹"
- },
- "두 파일이 같습니다": {
-  "en": "The two files are identical",
-  "zh": "两个文件相同"
- },
- "뒤에 붙이기": {
-  "en": "Append",
-  "zh": "添加后缀"
- },
- "떠오른 것을 바로 적어 두세요. 「- 」로 시작하면 할 일이 됩니다.": {
-  "en": "Jot down ideas right away. Start with \"- \" to make a to-do.",
-  "zh": "随手记下想法。以“- ”开头即为待办。"
- },
- "또는 캡처한 뒤 이 화면에서": {
-  "en": "or after capturing, on this screen",
-  "zh": "或截图后在此界面"
- },
- "렌즈": {
-  "en": "Lens",
-  "zh": "镜头"
- },
- "로 가리세요. 원본은 그대로 두고 옆에 「_고침」 파일을 만듭니다.": {
-  "en": ". The original is kept and a \"_fixed\" file is created next to it.",
-  "zh": "遮盖。原文件保持不变，并在旁边生成“_修复”文件。"
- },
- "로 만듭니다. 상세페이지 · 발표 자료에 쓰세요. 원본 옆에 「_배경없음.png」를 만듭니다.": {
-  "en": ". Use for product pages · presentations. Creates \"_nobg.png\" next to the original.",
-  "zh": "。可用于详情页 · 演示文稿。在原文件旁生成“_无背景.png”。"
- },
- "를 누르면 이 창이 뜹니다.": {
-  "en": " to open this window.",
-  "zh": " 即可打开此窗口。"
- },
- "매일 아침 한 잔의 건강, 휴롬 슬로우 주서": {
-  "en": "A healthy glass every morning — Hurom Slow Juicer",
-  "zh": "每天早上一杯健康，惠人慢速原汁机"
- },
- "메모 · 할 일": {
-  "en": "Notes · To-dos",
-  "zh": "笔记 · 待办"
- },
- "메모 또는 「- 할 일」 쓰고 Enter": {
-  "en": "Type a note or \"- to-do\" and press Enter",
-  "zh": "输入笔记或“- 待办”后按 Enter"
- },
- "메모만": {
-  "en": "Notes only",
-  "zh": "仅笔记"
- },
- "모두": {
-  "en": "All",
-  "zh": "全部"
- },
- "모두 저장": {
-  "en": "Save all",
-  "zh": "全部保存"
- },
- "모두 지우기": {
-  "en": "Clear all",
-  "zh": "全部清除"
- },
- "모든 쪽 가운데 비스듬히": {
-  "en": "Center diagonal on all pages",
-  "zh": "所有页面居中斜向"
- },
- "모든 쪽 아래": {
-  "en": "Bottom of all pages",
-  "zh": "所有页面底部"
- },
- "모든 쪽을 지울 수는 없습니다": {
-  "en": "Can't delete all pages",
-  "zh": "不能删除所有页面"
- },
- "모자이크": {
-  "en": "Mosaic",
-  "zh": "马赛克"
- },
- "못 읽음:": {
-  "en": "Unreadable:",
-  "zh": "无法读取："
- },
- "무엇이든 찾기": {
-  "en": "Search anything",
-  "zh": "搜索任何内容"
- },
- "묶음 · 지우면 $": {
-  "en": "groups · deleting frees $",
-  "zh": "组 · 删除可释放 $"
- },
- "묶음마다 가장 오래된 것만 남기고 고르기": {
-  "en": "Select all but the oldest in each group",
-  "zh": "每组仅保留最旧的，其余选中"
- },
- "묶음마다 하나는 남겨 두세요": {
-  "en": "Keep at least one in each group",
-  "zh": "每组请至少保留一个"
- },
- "문서": {
-  "en": "Documents",
-  "zh": "文档"
- },
- "미리 보기": {
-  "en": "Preview",
-  "zh": "预览"
- },
- "바깥 창으로": {
-  "en": "Pop out window",
-  "zh": "弹出窗口"
- },
- "바꾸기": {
-  "en": "Replace",
-  "zh": "替换"
- },
- "바꿀 글자": {
-  "en": "Replace with",
-  "zh": "替换为"
- },
- "바꿀 형식": {
-  "en": "Target format",
-  "zh": "目标格式"
- },
- "바뀐 줄 $": {
-  "en": "Changed lines $",
-  "zh": "变化的行 $"
- },
- "바둑판(빼곡히)": {
-  "en": "Tiled (dense)",
-  "zh": "平铺（密集）"
- },
- "바이트": {
-  "en": "bytes",
-  "zh": "字节"
- },
- "방금": {
-  "en": "just now",
-  "zh": "刚刚"
- },
- "방법": {
-  "en": "Method",
-  "zh": "方式"
- },
- "배경": {
-  "en": "Background",
-  "zh": "背景"
- },
- "버튼을 누르고 화면 아무 곳이나 누르면 그 색을 뽑습니다. 뽑은 색은 아래에 모이고, 누르면 복사됩니다.": {
-  "en": "Press the button, then click anywhere on screen to pick that color. Picked colors collect below; click to copy.",
-  "zh": "按下按钮后点击屏幕任意位置即可取色。取到的颜色汇集在下方，点击即可复制。"
- },
- "번": {
-  "en": " times",
-  "zh": " 次"
- },
- "번호 붙이기": {
-  "en": "Add numbers",
-  "zh": "添加编号"
- },
- "복사": {
-  "en": "Copy",
-  "zh": "复制"
- },
- "복사하지 못했습니다": {
-  "en": "Couldn't copy",
-  "zh": "复制失败"
- },
- "복사한 글을 300개까지 기억합니다. 누르면 다시 복사됩니다. 📌 를 누른 것은 지워지지 않습니다.": {
-  "en": "Remembers up to 300 copied texts. Click to copy again. Items pinned with 📌 are never cleared.",
-  "zh": "最多记住 300 条复制的文字。点击即可再次复制。按 📌 固定的项目不会被清除。"
- },
- "복사한 기록": {
-  "en": "Clipboard history",
-  "zh": "剪贴板记录"
- },
- "복사했습니다": {
-  "en": "Copied",
-  "zh": "已复制"
- },
- "분": {
-  "en": "min",
-  "zh": "分钟"
- },
- "분 전": {
-  "en": "min ago",
-  "zh": "分钟前"
- },
- "붓 크기": {
-  "en": "Brush size",
-  "zh": "画笔大小"
- },
- "비교": {
-  "en": "Compare",
-  "zh": "比较"
- },
- "비교하는 중…": {
-  "en": "Comparing…",
-  "zh": "正在比较…"
- },
- "비어 있습니다": {
-  "en": "Empty",
-  "zh": "空"
- },
- "비우면 전체": {
-  "en": "Leave blank for all",
-  "zh": "留空为全部"
- },
- "비움": {
-  "en": "Emptied",
-  "zh": "已清空"
- },
- "비율": {
-  "en": "Ratio",
-  "zh": "比例"
- },
- "뽑음": {
-  "en": "Picked",
-  "zh": "已取"
- },
- "사진": {
-  "en": "Photo",
-  "zh": "照片"
- },
- "사진 고르기": {
-  "en": "Choose photos",
-  "zh": "选择照片"
- },
- "사진 둘레에서 이어진 비슷한 색을 지웁니다. 배경이 복잡하거나 제품 색이 배경과 비슷하면 잘 안 됩니다. 덜 지워지면 값을 올리고, 제품까지 먹히면 내리세요.": {
-  "en": "Removes similar colors connected from the photo's edges. Doesn't work well with busy backgrounds or products colored like the background. Raise the value if too little is removed; lower it if the product gets eaten.",
-  "zh": "去除照片四周相连的相似颜色。背景复杂或产品颜色与背景相近时效果不佳。去除不足请调高数值，产品被去除时请调低。"
- },
- "사진 속 글자 · 로고 지우기 · 모자이크": {
-  "en": "Remove text · logos from photos · Mosaic",
-  "zh": "去除照片中的文字 · 标志 · 马赛克"
- },
- "사진 속 위치 · 날짜 지우기": {
-  "en": "Remove location · date from photos",
-  "zh": "去除照片中的位置 · 日期"
- },
- "사진 속에 숨은 정보(찍은 날짜 · 기종 ·": {
-  "en": "Hidden info in photos (date taken · model ·",
-  "zh": "照片中的隐藏信息（拍摄日期 · 机型 ·"
- },
- "사진 여러 장에 「대외비」 · 「휴롬」 · 「샘플」 같은 글자를 한꺼번에 얹습니다. 바깥에 보내는 시안 · 제품 사진에 쓰세요. 원본 옆에 「_워터마크」 파일을 만듭니다.": {
-  "en": "Stamp text like \"Confidential\" · \"Hurom\" · \"Sample\" on many photos at once. Use for drafts · product photos sent outside. Creates \"_watermark\" files next to the originals.",
-  "zh": "一次性在多张照片上添加“机密” · “惠人” · “样品”等文字。可用于对外发送的设计稿 · 产品照片。在原文件旁生成“_水印”文件。"
- },
- "사진 여러 장에 글자 얹기": {
-  "en": "Add text to many photos",
-  "zh": "给多张照片加文字"
- },
- "사진 여러 장을 같은 비율로 한꺼번에 자르고 돌립니다. 쇼핑몰 · SNS 규격 맞출 때 쓰세요. 원본 옆에 「_자름」 파일을 만듭니다.": {
-  "en": "Crop and rotate many photos to the same ratio at once. Use to fit shop · SNS sizes. Creates \"_cropped\" files next to the originals.",
-  "zh": "一次性按相同比例裁剪并旋转多张照片。适用于网店 · 社交媒体尺寸。在原文件旁生成“_裁剪”文件。"
- },
- "사진 크기 줄이기": {
-  "en": "Resize photos",
-  "zh": "缩小照片"
- },
- "사진 크기와 용량을 줄입니다. 원본은 그대로 두고 옆에 「_작게」 파일을 만듭니다. 위치 정보(EXIF)도 같이 빠집니다.": {
-  "en": "Reduces photo size and file size. The original is kept and a \"_small\" file is created next to it. Location info (EXIF) is also removed.",
-  "zh": "缩小照片尺寸与文件大小。原文件保持不变，并在旁边生成“_缩小”文件。位置信息（EXIF）也会一并去除。"
- },
- "사진에서 지울 곳(글자 · 로고 · 날짜 도장 · 작은 티)을 붓으로 칠하고 [적용]을 누르면 둘레 색으로 메웁니다. 얼굴 · 전화번호 · 주소는": {
-  "en": "Paint over what to remove (text · logos · date stamps · small blemishes) with the brush and press [Apply] to fill with surrounding colors. For faces · phone numbers · addresses, use",
-  "zh": "用画笔涂抹照片中要去除的部分（文字 · 标志 · 日期印记 · 小瑕疵），按 [应用] 即以周围颜色填充。人脸 · 电话号码 · 地址请用"
- },
- "사진을 고르세요": {
-  "en": "Choose a photo",
-  "zh": "请选择照片"
- },
- "새 PDF 만들기": {
-  "en": "New PDF",
-  "zh": "新建 PDF"
- },
- "새 이름": {
-  "en": "New name",
-  "zh": "新名称"
- },
- "색": {
-  "en": "Color",
-  "zh": "颜色"
- },
- "색 · 코드": {
-  "en": "Colors · Codes",
-  "zh": "颜色 · 代码"
- },
- "색인이 끝나면 보입니다": {
-  "en": "Shown once indexing finishes",
-  "zh": "索引完成后显示"
- },
- "서명": {
-  "en": "Signature",
-  "zh": "签名"
- },
- "서명 · 도장": {
-  "en": "Signature · Stamp",
-  "zh": "签名 · 印章"
- },
- "세는 중…": {
-  "en": "Counting…",
-  "zh": "正在统计…"
- },
- "세로": {
-  "en": "Portrait",
-  "zh": "纵向"
- },
- "세척은 쉽게, 맛은 진하게 — 휴롬 이지 원액기": {
-  "en": "Easy to clean, rich in taste — Hurom Easy Juicer",
-  "zh": "清洗更轻松，口感更浓郁 — 惠人易洗原汁机"
- },
- "소문자": {
-  "en": "lowercase",
-  "zh": "小写"
- },
- "숨은 정보가 없습니다": {
-  "en": "No hidden info",
-  "zh": "没有隐藏信息"
- },
- "쉬는 시간이 끝났습니다.": {
-  "en": "Break is over.",
-  "zh": "休息结束。"
- },
- "시간 전": {
-  "en": "h ago",
-  "zh": "小时前"
- },
- "시작 번호": {
-  "en": "Start number",
-  "zh": "起始编号"
- },
- "실패:": {
-  "en": "Failed:",
-  "zh": "失败："
- },
- "아래/오른쪽": {
-  "en": "Bottom/Right",
-  "zh": "下/右"
- },
- "아직 복사한 글이 없습니다. 아무 글이나 Ctrl+C 해 보세요.": {
-  "en": "Nothing copied yet. Try Ctrl+C on any text.",
-  "zh": "还没有复制的文字。试试对任意文字按 Ctrl+C。"
- },
- "아직 뽑은 색이 없습니다": {
-  "en": "No colors picked yet",
-  "zh": "还没有取色"
- },
- "아직 연 PDF 가 없습니다": {
-  "en": "No PDFs opened yet",
-  "zh": "还没有打开过 PDF"
- },
- "아직 캡처가 없습니다": {
-  "en": "No captures yet",
-  "zh": "还没有截图"
- },
- "안 끝난 할 일": {
-  "en": "Open to-dos",
-  "zh": "未完成待办"
- },
- "안 함": {
-  "en": "None",
-  "zh": "无"
- },
- "앞에 붙이기": {
-  "en": "Prepend",
-  "zh": "添加前缀"
- },
- "양쪽을 고르세요": {
-  "en": "Choose both sides",
-  "zh": "请选择两侧"
- },
- "어느 폴더가 자리를 많이 차지하는지 봅니다. 폴더를 누르면 안으로 들어갑니다.": {
-  "en": "See which folders take up the most space. Click a folder to go inside.",
-  "zh": "查看哪些文件夹占用空间最多。点击文件夹可进入。"
- },
- "어디서든": {
-  "en": "Anywhere",
-  "zh": "任意位置"
- },
- "언어": {
-  "en": "Language",
-  "zh": "语言"
- },
- "얼마나 비슷한 색까지": {
-  "en": "Color tolerance",
-  "zh": "颜色相似度"
- },
- "없습니다": {
-  "en": "None",
-  "zh": "无"
- },
- "에 저장되고 클립보드에도 들어갑니다. 바로 Ctrl+V 로 붙여 넣으세요.": {
-  "en": " and copied to the clipboard. Paste right away with Ctrl+V.",
-  "zh": "，并已复制到剪贴板。可直接按 Ctrl+V 粘贴。"
- },
- "여기에 글이 나옵니다": {
-  "en": "Text appears here",
-  "zh": "文字将显示在这里"
- },
- "여러 파일 이름을 한꺼번에 바꿉니다. 바꾸기 전에 새 이름을 미리 보여 드립니다.": {
-  "en": "Rename many files at once. New names are previewed before renaming.",
-  "zh": "一次性重命名多个文件。重命名前先预览新名称。"
- },
- "열 수 없습니다:": {
-  "en": "Can't open:",
-  "zh": "无法打开："
- },
- "열기": {
-  "en": "Open",
-  "zh": "打开"
- },
- "열어 둔 채로 원본을 지우거나 옮길 수 있습니다": {
-  "en": "you can delete or move the original while it's open",
-  "zh": "打开期间可删除或移动原文件"
- },
- "열지 못했습니다:": {
-  "en": "Couldn't open:",
-  "zh": "打开失败："
- },
- "영어": {
-  "en": "English",
-  "zh": "英语"
- },
- "예) 2, 4-5": {
-  "en": "e.g. 2, 4-5",
-  "zh": "例：2, 4-5"
- },
- "예) 3,1,2 · 5-1(거꾸로)": {
-  "en": "e.g. 3,1,2 · 5-1 (reverse)",
-  "zh": "例：3,1,2 · 5-1（倒序）"
- },
- "예: 견적 2026 pdf": {
-  "en": "e.g. quote 2026 pdf",
-  "zh": "例：报价 2026 pdf"
- },
- "오늘 집중": {
-  "en": "Today's focus",
-  "zh": "今日专注"
- },
- "오른쪽": {
-  "en": "Right",
-  "zh": "右"
- },
- "오른쪽 90°": {
-  "en": "Right 90°",
-  "zh": "向右 90°"
- },
- "오른쪽 고르기": {
-  "en": "Choose right",
-  "zh": "选择右侧"
- },
- "오른쪽 아래": {
-  "en": "Bottom right",
-  "zh": "右下"
- },
- "오른쪽에만": {
-  "en": "Right only",
-  "zh": "仅右侧"
- },
- "옮길 파일이 없습니다(이미 정리됨)": {
-  "en": "No files to move (already organized)",
-  "zh": "没有要移动的文件（已整理）"
- },
- "왼쪽 90°": {
-  "en": "Left 90°",
-  "zh": "向左 90°"
- },
- "왼쪽 고르기": {
-  "en": "Choose left",
-  "zh": "选择左侧"
- },
- "왼쪽: $": {
-  "en": "Left: $",
-  "zh": "左侧：$"
- },
- "왼쪽에만": {
-  "en": "Left only",
-  "zh": "仅左侧"
- },
- "왼쪽에만 $": {
-  "en": "Left only $",
-  "zh": "仅左侧 $"
- },
- "용량 줄이기": {
-  "en": "Compress",
-  "zh": "压缩"
- },
- "워터마크": {
-  "en": "Watermark",
-  "zh": "水印"
- },
- "원본은 그대로 두고 옆에 새 파일을 만듭니다. 쪽은 「1-3, 5, 8-끝」처럼 씁니다(비우면 전체).": {
-  "en": "The original is kept and a new file is created next to it. Pages: like \"1-3, 5, 8-끝\" (blank = all).",
-  "zh": "原文件保持不变，在旁边生成新文件。页码写法如“1-3, 5, 8-끝”（留空为全部）。"
- },
- "위/왼쪽": {
-  "en": "Top/Left",
-  "zh": "上/左"
- },
- "위치": {
-  "en": "Location",
-  "zh": "位置"
- },
- "위치 정보 있음": {
-  "en": "Has location info",
-  "zh": "含位置信息"
- },
- "윈도우 기본": {
-  "en": "Windows default",
-  "zh": "Windows 默认"
- },
- "윈도우 켤 때 시작": {
-  "en": "Start with Windows",
-  "zh": "开机自启动"
- },
- "윈도우 켤 때 시작합니다": {
-  "en": "Will start with Windows",
-  "zh": "已设置开机自启动"
- },
- "으로 가니 되살릴 수 있습니다. 1KB 보다 작은 파일은 뺍니다.": {
-  "en": " Recycle Bin, so they can be restored. Files under 1 KB are skipped.",
-  "zh": "回收站，可以恢复。小于 1 KB 的文件除外。"
- },
- "이 PC 에 깔린 글꼴 $": {
-  "en": "Fonts on this PC $",
-  "zh": "本机已安装字体 $"
- },
- "이 창에서는 색 뽑기가 안 됩니다": {
-  "en": "Color picking doesn't work in this window",
-  "zh": "此窗口无法取色"
- },
- "이름 바꾸기": {
-  "en": "Rename",
-  "zh": "重命名"
- },
- "이름 한꺼번에 바꾸기": {
-  "en": "Batch rename",
-  "zh": "批量重命名"
- },
- "이상": {
-  "en": "+",
-  "zh": "以上"
- },
- "일 전": {
-  "en": "d ago",
-  "zh": "天前"
- },
- "일본어": {
-  "en": "Japanese",
-  "zh": "日语"
- },
- "일부 실패": {
-  "en": "Some failed",
-  "zh": "部分失败"
- },
- "읽는 중…": {
-  "en": "Reading…",
-  "zh": "正在读取…"
- },
- "자": {
-  "en": " chars",
-  "zh": " 字"
- },
- "자동 시작을 껐습니다": {
-  "en": "Auto-start turned off",
-  "zh": "已关闭自启动"
- },
- "자르기": {
-  "en": "Crop",
-  "zh": "裁剪"
- },
- "자리": {
-  "en": "Position",
-  "zh": "位置"
- },
- "자릿수": {
-  "en": "Digits",
-  "zh": "位数"
- },
- "작게": {
-  "en": "Small",
-  "zh": "小"
- },
- "잡을 영역을 고르세요": {
-  "en": "Select the area to capture",
-  "zh": "请选择截图区域"
- },
- "장": {
-  "en": " pages",
-  "zh": " 张"
- },
- "장 (이름을 누르면 미리 보기)": {
-  "en": " (click a name to preview)",
-  "zh": " 张（点击名称预览）"
- },
- "장을 PDF 로 묶었습니다: $": {
-  "en": " merged into PDF: $",
-  "zh": " 张已合并为 PDF：$"
- },
- "저장": {
-  "en": "Save",
-  "zh": "保存"
- },
- "저장:": {
-  "en": "Saved:",
-  "zh": "已保存："
- },
- "저장하고 클립보드에 넣었습니다": {
-  "en": "Saved and copied to clipboard",
-  "zh": "已保存并复制到剪贴板"
- },
- "적용": {
-  "en": "Apply",
-  "zh": "应用"
- },
- "적용했습니다": {
-  "en": "Applied",
-  "zh": "已应用"
- },
- "정규식": {
-  "en": "Regex",
-  "zh": "正则表达式"
- },
- "정리하기": {
-  "en": "Organize",
-  "zh": "整理"
- },
- "정보 지운 사본 만들기(JPG)": {
-  "en": "Make a copy without info (JPG)",
-  "zh": "生成去除信息的副本（JPG）"
- },
- "제조사": {
-  "en": "Make",
-  "zh": "制造商"
- },
- "제품 사진 배경 빼기(투명 PNG)": {
-  "en": "Remove product photo background (transparent PNG)",
-  "zh": "去除产品照片背景（透明 PNG）"
- },
- "조리개": {
-  "en": "Aperture",
-  "zh": "光圈"
- },
- "종류별로 자동 정리": {
-  "en": "Auto-sort by type",
-  "zh": "按类型自动整理"
- },
- "좌우 뒤집기": {
-  "en": "Flip horizontal",
-  "zh": "水平翻转"
- },
- "주소나 글을 쓰면 QR 코드가 바로 만들어집니다. 그림으로 저장하거나 복사해 쓰세요.": {
-  "en": "Type a URL or text and a QR code is made instantly. Save as image or copy.",
-  "zh": "输入网址或文字即可立即生成二维码。可保存为图片或复制使用。"
- },
- "줄 읽음 ($": {
-  "en": " lines read ($",
-  "zh": " 行已读取（$"
- },
- "줄였습니다": {
-  "en": "Reduced",
-  "zh": "已缩小"
- },
- "줄이기": {
-  "en": "Reduce",
-  "zh": "缩小"
- },
- "줄이는 중…": {
-  "en": "Reducing…",
-  "zh": "正在缩小…"
- },
- "중국어": {
-  "en": "Chinese",
-  "zh": "中文"
- },
- "지금 이름": {
-  "en": "Current name",
-  "zh": "当前名称"
- },
- "지도": {
-  "en": "Map",
-  "zh": "地图"
- },
- "지우기": {
-  "en": "Delete",
-  "zh": "删除"
- },
- "지우기(둘레로 메우기)": {
-  "en": "Remove (fill from surroundings)",
-  "zh": "去除（用周围填充）"
- },
- "지울 곳을 먼저 칠하세요": {
-  "en": "Paint the area to remove first",
-  "zh": "请先涂抹要去除的区域"
- },
- "지울 쪽": {
-  "en": "Pages to delete",
-  "zh": "要删除的页"
- },
- "지울 쪽을 쓰세요": {
-  "en": "Enter pages to delete",
-  "zh": "请输入要删除的页"
- },
- "진하기": {
-  "en": "Opacity",
-  "zh": "浓度"
- },
- "집중": {
-  "en": "Focus",
-  "zh": "专注"
- },
- "집중 25분": {
-  "en": "Focus 25 min",
-  "zh": "专注 25 分钟"
- },
- "집중 시간이 끝났습니다. 잠깐 쉬세요.": {
-  "en": "Focus time is over. Take a short break.",
-  "zh": "专注时间结束，稍作休息吧。"
- },
- "집중 타이머": {
-  "en": "Focus timer",
-  "zh": "专注计时器"
- },
- "쪽": {
-  "en": "p.",
-  "zh": "页"
- },
- "쪽 돌리기": {
-  "en": "Rotate pages",
-  "zh": "旋转页面"
- },
- "쪽 번호": {
-  "en": "Page numbers",
-  "zh": "页码"
- },
- "쪽 번호를 확인하세요": {
-  "en": "Check the page numbers",
-  "zh": "请检查页码"
- },
- "쪽 뽑기 · 순서 바꾸기": {
-  "en": "Extract · reorder pages",
-  "zh": "提取 · 调整页面顺序"
- },
- "쪽 지우기": {
-  "en": "Delete pages",
-  "zh": "删除页面"
- },
- "쪽(비우면 마지막 쪽)": {
-  "en": "Page (blank = last page)",
-  "zh": "页（留空为最后一页）"
- },
- "쪽마다 파일 하나": {
-  "en": "One file per page",
-  "zh": "每页一个文件"
- },
- "쪽번호": {
-  "en": "Page no.",
-  "zh": "页码"
- },
- "쪽으로 합쳤습니다: $": {
-  "en": " pages merged: $",
-  "zh": " 页已合并：$"
- },
- "쪽지움": {
-  "en": "Pages deleted",
-  "zh": "已删页"
- },
- "찍는 중…": {
-  "en": "Capturing…",
-  "zh": "正在截图…"
- },
- "찍은 그림은": {
-  "en": "Captured images are",
-  "zh": "截取的图片"
- },
- "찍은 날짜": {
-  "en": "Date taken",
-  "zh": "拍摄日期"
- },
- "착즙의 기준, 휴롬 원액기 — 통째로 천천히 눌러 짜서 영양은 그대로": {
-  "en": "The standard of juicing, Hurom Slow Juicer — whole ingredients slowly pressed, nutrients intact",
-  "zh": "榨汁的标准，惠人原汁机 — 整颗慢压，营养不流失"
- },
- "찾기 색인": {
-  "en": "Search index",
-  "zh": "搜索索引"
- },
- "찾기 색인 만드는 중…": {
-  "en": "Building search index…",
-  "zh": "正在建立搜索索引…"
- },
- "찾는 중…": {
-  "en": "Searching…",
-  "zh": "正在搜索…"
- },
- "찾은 파일이 없습니다": {
-  "en": "No files found",
-  "zh": "未找到文件"
- },
- "찾을 글자": {
-  "en": "Find",
-  "zh": "查找内容"
- },
- "첫 장 미리 보기 · $": {
-  "en": "First page preview · $",
-  "zh": "首页预览 · $"
- },
- "초 뒤에 찍습니다": {
-  "en": "s until capture",
-  "zh": "秒后截图"
- },
- "최근 캡처": {
-  "en": "Recent captures",
-  "zh": "最近截图"
- },
- "최근 파일": {
-  "en": "Recent files",
-  "zh": "最近文件"
- },
- "칠한 것 지우기": {
-  "en": "Clear painting",
-  "zh": "清除涂抹"
- },
- "칸 · $": {
-  "en": "cells · $",
-  "zh": "格 · $"
- },
- "캡처 · 사진 · 스캔 속 글자를 복사할 수 있는 글로 바꿉니다. 윈도우에 들어 있는 글자 읽기를 써서 인터넷으로 나가지 않습니다.": {
-  "en": "Turns text in captures · photos · scans into copyable text. Uses Windows' built-in text recognition, so nothing goes online.",
-  "zh": "将截图 · 照片 · 扫描件中的文字转换为可复制的文本。使用 Windows 内置文字识别，不经过网络。"
- },
- "크기": {
-  "en": "Size",
-  "zh": "大小"
- },
- "클립보드에 넣었습니다": {
-  "en": "Copied to clipboard",
-  "zh": "已复制到剪贴板"
- },
- "투명 PNG": {
-  "en": "Transparent PNG",
-  "zh": "透明 PNG"
- },
- "팁: 지울 곳보다 조금 넓게 칠하세요. 무늬가 복잡한 곳의 큰 워터마크는 자국이 남을 수 있으니 몇 번 나눠 적용하면 낫습니다. 남의 사진의 저작권 표시를 지워 쓰는 데는 쓰지 마세요.": {
-  "en": "Tip: Paint slightly wider than the area. Large watermarks over complex patterns may leave marks — applying in several passes helps. Don't use this to remove copyright marks from others' photos.",
-  "zh": "提示：涂抹范围请略大于要去除的部分。复杂图案上的大水印可能留下痕迹，分几次应用效果更好。请勿用于去除他人照片的版权标记。"
- },
- "파일": {
-  "en": "File",
-  "zh": "文件"
- },
- "파일 $": {
-  "en": "Files $",
-  "zh": "文件 $"
- },
- "파일 고르기": {
-  "en": "Choose file",
-  "zh": "选择文件"
- },
- "파일 두 개(글)": {
-  "en": "Two files (text)",
-  "zh": "两个文件（文本）"
- },
- "파일 이름으로 바로 찾기": {
-  "en": "Find files by name instantly",
-  "zh": "按名称即时查找文件"
- },
- "파일이 너무 깁니다": {
-  "en": "File is too long",
-  "zh": "文件过长"
- },
- "편집 도구": {
-  "en": "Edit tools",
-  "zh": "编辑工具"
- },
- "폴더": {
-  "en": "Folder",
-  "zh": "文件夹"
- },
- "폴더 고르고 찾기": {
-  "en": "Choose folder & search",
-  "zh": "选择文件夹并查找"
- },
- "폴더 고르기": {
-  "en": "Choose folder",
-  "zh": "选择文件夹"
- },
- "폴더 두 개": {
-  "en": "Two folders",
-  "zh": "两个文件夹"
- },
- "폴더 열기": {
-  "en": "Open folder",
-  "zh": "打开文件夹"
- },
- "폴더 용량 보기": {
-  "en": "Folder sizes",
-  "zh": "文件夹容量"
- },
- "폴더에 흩어진 파일을 종류별(문서 · 엑셀 · 발표 · 사진 · 영상 · 압축 · 설치파일 · 기타) 하위 폴더로 옮깁니다. 먼저 보여 드리고, 누르면 옮깁니다.": {
-  "en": "Moves scattered files into subfolders by type (Documents · Excel · Presentations · Photos · Videos · Archives · Installers · Other). Shows a preview first; click to move.",
-  "zh": "将文件夹中零散的文件按类型（文档 · Excel · 演示 · 照片 · 视频 · 压缩包 · 安装程序 · 其他）移入子文件夹。先预览，点击后移动。"
- },
- "품질": {
-  "en": "Quality",
-  "zh": "质量"
- },
- "프로그램": {
-  "en": "Programs",
-  "zh": "程序"
- },
- "하는 중…": {
-  "en": "Working…",
-  "zh": "正在处理…"
- },
- "한 쪽씩 나누기": {
-  "en": "Split into single pages",
-  "zh": "拆分为单页"
- },
- "한국어": {
-  "en": "Korean",
-  "zh": "韩语"
- },
- "할 일만": {
-  "en": "To-dos only",
-  "zh": "仅待办"
- },
- "합계 $": {
-  "en": "Total $",
-  "zh": "合计 $"
- },
- "합치기": {
-  "en": "Merge",
-  "zh": "合并"
- },
- "합침": {
-  "en": "Merged",
-  "zh": "已合并"
- },
- "형식": {
-  "en": "Format",
-  "zh": "格式"
- },
- "홈": {
-  "en": "Home",
-  "zh": "首页"
- },
- "화면 색 뽑기": {
-  "en": "Screen color picker",
-  "zh": "屏幕取色"
- },
- "화면 찍기": {
-  "en": "Screen capture",
-  "zh": "屏幕截图"
- },
- "휴PDF": {
-  "en": "HuPDF",
-  "zh": "休PDF"
- },
- "휴PDF 편집 도구": {
-  "en": "HuPDF Edit Tools",
-  "zh": "休PDF 编辑工具"
- },
- "휴QR": {
-  "en": "HuQR",
-  "zh": "休二维码"
- },
- "휴QR.png": {
-  "en": "HuQR.png",
-  "zh": "休二维码.png"
- },
- "휴글꼴보기": {
-  "en": "HuFonts",
-  "zh": "休字体"
- },
- "휴글자뽑기": {
-  "en": "HuOCR",
-  "zh": "休文字识别"
- },
- "휴노트": {
-  "en": "HuNote",
-  "zh": "休笔记"
- },
- "휴런처": {
-  "en": "HuLauncher",
-  "zh": "休启动器"
- },
- "휴런처 끝내기": {
-  "en": "Quit HuLauncher",
-  "zh": "退出休启动器"
- },
- "휴런처를 끝낼까요? (Alt+Space 도 꺼집니다)": {
-  "en": "Quit HuLauncher? (Alt+Space will also stop)",
-  "zh": "退出休启动器吗？（Alt+Space 也将失效）"
- },
- "휴롬 공식 홈페이지 열기": {
-  "en": "Open Hurom official website",
-  "zh": "打开惠人官方网站"
- },
- "휴롬 공식몰 바로가기 →": {
-  "en": "Go to Hurom official store →",
-  "zh": "前往惠人官方商城 →"
- },
- "휴롬 착즙기 Hurom Juicer 1234": {
-  "en": "Hurom Juicer 1234",
-  "zh": "惠人原汁机 Hurom Juicer 1234"
- },
- "휴배경지우기": {
-  "en": "HuCutout",
-  "zh": "休抠图"
- },
- "휴복사기록": {
-  "en": "HuClipboard",
-  "zh": "休剪贴板"
- },
- "휴사진자르기": {
-  "en": "HuCrop",
-  "zh": "休裁剪"
- },
- "휴사진정보": {
-  "en": "HuPhotoInfo",
-  "zh": "休照片信息"
- },
- "휴사진줄이기": {
-  "en": "HuResize",
-  "zh": "休缩图"
- },
- "휴식": {
-  "en": "Break",
-  "zh": "休息"
- },
- "휴식 5분": {
-  "en": "Break 5 min",
-  "zh": "休息 5 分钟"
- },
- "휴용량보기": {
-  "en": "HuDiskUsage",
-  "zh": "休容量"
- },
- "휴워터마크넣기": {
-  "en": "HuWatermark",
-  "zh": "休加水印"
- },
- "휴워터마크지우기": {
-  "en": "HuUnmark",
-  "zh": "休去水印"
- },
- "휴이름바꾸기": {
-  "en": "HuRename",
-  "zh": "休重命名"
- },
- "휴중복찾기": {
-  "en": "HuDupes",
-  "zh": "休查重"
- },
- "휴지통": {
-  "en": "Recycle Bin",
-  "zh": "回收站"
- },
- "휴집중타이머": {
-  "en": "HuFocus",
-  "zh": "休专注"
- },
- "휴찾기": {
-  "en": "HuFind",
-  "zh": "休查找"
- },
- "휴캡처": {
-  "en": "HuCapture",
-  "zh": "休截图"
- },
- "휴컬러": {
-  "en": "HuColor",
-  "zh": "休取色"
- },
- "휴파일비교": {
-  "en": "HuCompare",
-  "zh": "休比较"
- },
- "휴폴더정리": {
-  "en": "HuTidy",
-  "zh": "休整理"
- },
- "휴형식변환": {
-  "en": "HuConvert",
-  "zh": "休格式转换"
- },
- "흐리게": {
-  "en": "Blur",
-  "zh": "模糊"
- },
- "흰 배경 · 단색 배경 위에 찍은 제품 사진의 배경을 빼고": {
-  "en": "Removes the background from product photos shot on white · solid backgrounds and",
-  "zh": "去除在白色 · 纯色背景上拍摄的产品照片背景，"
- },
- "💧 화면에서 색 뽑기": {
-  "en": "💧 Pick color from screen",
-  "zh": "💧 从屏幕取色"
- },
- "🖥️ 전체 화면": {
-  "en": "🖥️ Full screen",
-  "zh": "🖥️ 全屏"
- }
+"% 지움": {
+"en": "% removed",
+"zh": "% 已去除"
+},
+")를 보고, 화질 손실 없이 지운 새 파일을 만듭니다. 바깥에 사진을 보내기 전에 쓰세요.": {
+"en": ") and creates a new file without them, with no quality loss. Use before sending photos outside.",
+"zh": "），并无损画质地生成去除后的新文件。向外发送照片前使用。"
+},
+". 찾기(Ctrl+F) · 확대 · 인쇄 · 그리기 · 형광펜 · 소리 내 읽기는 뷰어 위 막대에 있습니다.": {
+"en": ". Find (Ctrl+F) · Zoom · Print · Draw · Highlight · Read aloud are on the viewer toolbar.",
+"zh": "。查找（Ctrl+F）· 缩放 · 打印 · 绘图 · 荧光笔 · 朗读位于查看器上方工具栏。"
+},
+"1:1 (정사각)": {
+"en": "1:1 (Square)",
+"zh": "1:1（正方形）"
+},
+"25분 집중 · 5분 휴식. 창을 닫아도 휴런처가 켜져 있으면 알림이 옵니다(창을 다시 열면 이어서 셉니다).": {
+"en": "25 min focus · 5 min break. You'll be notified even if the window is closed, as long as HuLauncher is running (reopen to resume).",
+"zh": "专注 25 分钟 · 休息 5 分钟。关闭窗口后只要休启动器在运行仍会提醒（重新打开窗口继续计时）。"
+},
+"4:5 (인스타 세로)": {
+"en": "4:5 (Instagram portrait)",
+"zh": "4:5（Instagram 竖图）"
+},
+"9:16 (세로 영상)": {
+"en": "9:16 (Vertical video)",
+"zh": "9:16（竖屏视频）"
+},
+"A4 세로": {
+"en": "A4 Portrait",
+"zh": "A4 纵向"
+},
+"GPS 위치": {
+"en": "GPS location",
+"zh": "GPS 位置"
+},
+"HUROM · 대외비": {
+"en": "HUROM · Confidential",
+"zh": "HUROM · 机密"
+},
+"JPG 가 아님": {
+"en": "Not a JPG",
+"zh": "不是 JPG"
+},
+"JPG 사진을 고르세요": {
+"en": "Choose a JPG photo",
+"zh": "请选择 JPG 照片"
+},
+"PDF 고르기": {
+"en": "Choose PDF",
+"zh": "选择 PDF"
+},
+"PDF 도구를 불러오지 못했습니다": {
+"en": "Couldn't load PDF tools",
+"zh": "无法加载 PDF 工具"
+},
+"PDF 를 두 개 이상 고르세요": {
+"en": "Choose two or more PDFs",
+"zh": "请选择两个以上的 PDF"
+},
+"PDF 를 먼저 고르세요": {
+"en": "Choose a PDF first",
+"zh": "请先选择 PDF"
+},
+"PDF 를 탭으로 여러 개 열어 봅니다. 열면 내용을 메모리에 올리고 파일을 바로 놓아 주므로": {
+"en": "Open multiple PDFs in tabs. Content is loaded into memory and the file is released right away, so",
+"zh": "以标签页打开多个 PDF。打开后内容载入内存并立即释放文件，因此"
+},
+"PDF 만들기": {
+"en": "Create PDF",
+"zh": "创建 PDF"
+},
+"PDF 보기 · 탭 · 최근 파일": {
+"en": "PDF viewer · Tabs · Recent files",
+"zh": "PDF 查看 · 标签页 · 最近文件"
+},
+"PNG 저장": {
+"en": "Save PNG",
+"zh": "保存 PNG"
+},
+"PNG(배경 투명 추천)를 오른쪽 아래에": {
+"en": "PNG (transparent background recommended) at bottom right",
+"zh": "PNG（建议透明背景）放在右下角"
+},
+"QR 코드 만들기": {
+"en": "Create QR code",
+"zh": "生成二维码"
+},
+"_고침": {
+"en": "_fixed",
+"zh": "_修复"
+},
+"_묶음.pdf": {
+"en": "_merged.pdf",
+"zh": "_合并.pdf"
+},
+"_배경없음.png": {
+"en": "_nobg.png",
+"zh": "_无背景.png"
+},
+"_워터마크": {
+"en": "_watermark",
+"zh": "_水印"
+},
+"_자름": {
+"en": "_cropped",
+"zh": "_裁剪"
+},
+"_작게": {
+"en": "_small",
+"zh": "_缩小"
+},
+"x=x.trim();const m=x.match(/^(\\d+)\\s*-\\s*(\\d+|끝)?$/);if(m)": {
+"en": "x=x.trim();const m=x.match(/^(\\d+)\\s*-\\s*(\\d+|끝)?$/);if(m)",
+"zh": "x=x.trim();const m=x.match(/^(\\d+)\\s*-\\s*(\\d+|끝)?$/);if(m)"
+},
+"·   오른쪽: $": {
+"en": "·   Right: $",
+"zh": "·   右侧：$"
+},
+"· ↑↓ 로 순서": {
+"en": "· ↑↓ to reorder",
+"zh": "· ↑↓ 调整顺序"
+},
+"· 같음 $": {
+"en": "· Same $",
+"zh": "· 相同 $"
+},
+"· 남은 할 일 $": {
+"en": "· Remaining to-dos $",
+"zh": "· 剩余待办 $"
+},
+"· 다름 $": {
+"en": "· Different $",
+"zh": "· 不同 $"
+},
+"· 빨강 = 왼쪽에만, 초록 = 오른쪽에만": {
+"en": "· Red = left only, Green = right only",
+"zh": "· 红 = 仅左侧，绿 = 仅右侧"
+},
+"· 오른쪽에만 $": {
+"en": "· Right only $",
+"zh": "· 仅右侧 $"
+},
+"· 휴런처": {
+"en": "· HuLauncher",
+"zh": "· 休启动器"
+},
+"← 보기로": {
+"en": "← Back to view",
+"zh": "← 返回查看"
+},
+"⏲️ 3초 뒤 전체 화면": {
+"en": "⏲️ Full screen in 3s",
+"zh": "⏲️ 3 秒后全屏"
+},
+"⏸ 멈춤": {
+"en": "⏸ Pause",
+"zh": "⏸ 暂停"
+},
+"▶ 시작": {
+"en": "▶ Start",
+"zh": "▶ 开始"
+},
+"✂️ 영역 고르기": {
+"en": "✂️ Select area",
+"zh": "✂️ 选择区域"
+},
+"⬆ 위로": {
+"en": "⬆ Up",
+"zh": "⬆ 上一级"
+},
+"가로": {
+"en": "Landscape",
+"zh": "横向"
+},
+"가운데": {
+"en": "Center",
+"zh": "居中"
+},
+"가운데 비스듬히": {
+"en": "Center diagonal",
+"zh": "居中斜向"
+},
+"가장자리 부드럽게": {
+"en": "Soften edges",
+"zh": "边缘柔化"
+},
+"같은 것 숨기기": {
+"en": "Hide identical",
+"zh": "隐藏相同项"
+},
+"같은 비율로 자르기 · 돌리기": {
+"en": "Crop · rotate to same ratio",
+"zh": "按相同比例裁剪 · 旋转"
+},
+"같은 파일 찾아 지우기": {
+"en": "Find & delete duplicate files",
+"zh": "查找并删除重复文件"
+},
+"같은 파일이 없습니다": {
+"en": "No duplicate files",
+"zh": "没有重复文件"
+},
+"같음": {
+"en": "Same",
+"zh": "相同"
+},
+"개": {
+"en": " items",
+"zh": " 个"
+},
+"개 바꿨습니다": {
+"en": " renamed",
+"zh": " 个已重命名"
+},
+"개 바뀜": {
+"en": " changed",
+"zh": " 个已更改"
+},
+"개 옮김, 못 옮긴 것: $": {
+"en": " moved, failed: $",
+"zh": " 个已移动，未能移动：$"
+},
+"개 파일": {
+"en": " files",
+"zh": " 个文件"
+},
+"개$": {
+"en": " items$",
+"zh": " 个$"
+},
+"개를 $": {
+"en": " to $",
+"zh": " 个到 $"
+},
+"개를 내 글로 미리 봅니다. 문서 · 발표 자료 글꼴 고를 때 쓰세요.": {
+"en": " fonts previewed in your own text. Use when choosing fonts for documents · presentations.",
+"zh": " 个字体，用你的文字预览。为文档 · 演示文稿选字体时使用。"
+},
+"개를 만들었습니다": {
+"en": " created",
+"zh": " 个已创建"
+},
+"개를 옮깁니다": {
+"en": " to move",
+"zh": " 个待移动"
+},
+"개를 이름으로 바로 찾습니다. 낱말을 띄어 쓰면 모두 들어간 것만 나옵니다.": {
+"en": " indexed — find by name instantly. Separate words with spaces to match all.",
+"zh": " 个，按名称即时查找。用空格分隔多个词则只显示全部包含的结果。"
+},
+"개를 정리했습니다": {
+"en": " organized",
+"zh": " 个已整理"
+},
+"개를 휴지통으로 보낼까요?": {
+"en": " — move to Recycle Bin?",
+"zh": " 个，移到回收站吗？"
+},
+"개를 휴지통으로 보냈습니다": {
+"en": " moved to Recycle Bin",
+"zh": " 个已移到回收站"
+},
+"고른 PDF 를 위 순서대로 하나로": {
+"en": "Merge selected PDFs in the order above",
+"zh": "将所选 PDF 按上方顺序合并"
+},
+"고른 것 휴지통으로": {
+"en": "Move selected to Recycle Bin",
+"zh": "将所选移到回收站"
+},
+"고른 그림을 한 쪽에 한 장씩": {
+"en": "Selected images, one per page",
+"zh": "所选图片，每页一张"
+},
+"고른 파일 $": {
+"en": "Selected files $",
+"zh": "已选文件 $"
+},
+"고른 파일이 없습니다": {
+"en": "No files selected",
+"zh": "未选择文件"
+},
+"고정 안 한 것 모두 지우기": {
+"en": "Clear all unpinned",
+"zh": "清除所有未固定项"
+},
+"고정하지 않은 기록을 모두 지울까요?": {
+"en": "Clear all unpinned history?",
+"zh": "清除所有未固定的记录吗？"
+},
+"고치는 중…": {
+"en": "Fixing…",
+"zh": "正在修复…"
+},
+"과일 · 채소 그대로, 휴롬과 함께하는 건강한 하루": {
+"en": "Fruits · vegetables as they are — a healthy day with Hurom",
+"zh": "果蔬原味，与惠人共享健康每一天"
+},
+"구조 정리 — 글 위주 PDF 에 효과, 사진 많은 PDF 는 조금만": {
+"en": "Restructure — works for text-heavy PDFs, less for photo-heavy ones",
+"zh": "整理结构 — 对文字为主的 PDF 有效，图片多的 PDF 效果有限"
+},
+"그대로": {
+"en": "Keep",
+"zh": "不变"
+},
+"그림 → PDF": {
+"en": "Images → PDF",
+"zh": "图片 → PDF"
+},
+"그림 고르기": {
+"en": "Choose images",
+"zh": "选择图片"
+},
+"그림 복사": {
+"en": "Copy image",
+"zh": "复制图片"
+},
+"그림 속 글자를 글로": {
+"en": "Image text to editable text",
+"zh": "图片文字转文本"
+},
+"그림 형식 바꾸기": {
+"en": "Convert image format",
+"zh": "转换图片格式"
+},
+"그림 형식을 한꺼번에 바꿉니다(PNG · JPG · WebP · BMP). 원본 옆에 새 파일을 만듭니다.": {
+"en": "Batch-convert image formats (PNG · JPG · WebP · BMP). New files are created next to the originals.",
+"zh": "批量转换图片格式（PNG · JPG · WebP · BMP）。在原文件旁生成新文件。"
+},
+"그림을 먼저 고르세요": {
+"en": "Choose images first",
+"zh": "请先选择图片"
+},
+"글 복사": {
+"en": "Copy text",
+"zh": "复制文字"
+},
+"글꼴 미리 보기": {
+"en": "Font preview",
+"zh": "字体预览"
+},
+"글꼴 이름 찾기": {
+"en": "Search font names",
+"zh": "搜索字体名称"
+},
+"글이 너무 깁니다(약 210바이트까지)": {
+"en": "Text too long (max ~210 bytes)",
+"zh": "文字过长（约 210 字节以内）"
+},
+"글자를 찾지 못했습니다": {
+"en": "No text found",
+"zh": "未识别到文字"
+},
+"기록에서 찾기": {
+"en": "Search history",
+"zh": "搜索记录"
+},
+"기본": {
+"en": "Default",
+"zh": "默认"
+},
+"기종": {
+"en": "Model",
+"zh": "机型"
+},
+"기준": {
+"en": "Anchor",
+"zh": "基准"
+},
+"긴 쪽": {
+"en": "Long side",
+"zh": "长边"
+},
+"긴 휴식 15분": {
+"en": "Long break 15 min",
+"zh": "长休息 15 分钟"
+},
+"끝": {
+"en": "End",
+"zh": "末尾"
+},
+"끝났습니다": {
+"en": "Done",
+"zh": "已完成"
+},
+"나누기": {
+"en": "Split",
+"zh": "拆分"
+},
+"날짜": {
+"en": "Date",
+"zh": "日期"
+},
+"내 PC 의 PDF": {
+"en": "PDFs on this PC",
+"zh": "本机 PDF"
+},
+"내 시간으로": {
+"en": "My time",
+"zh": "自定义时间"
+},
+"내 팔레트": {
+"en": "My palette",
+"zh": "我的调色板"
+},
+"내 폴더(문서 · 바탕화면 · 다운로드 · OneDrive)의 파일 $": {
+"en": "Files in my folders (Documents · Desktop · Downloads · OneDrive) $",
+"zh": "我的文件夹（文档 · 桌面 · 下载 · OneDrive）中的文件 $"
+},
+"내용 다름": {
+"en": "Content differs",
+"zh": "内容不同"
+},
+"내용이 똑같은 파일을 찾습니다(이름이 달라도). 지우면": {
+"en": "Finds files with identical content (even if names differ). Deleted files go to the",
+"zh": "查找内容完全相同的文件（即使名称不同）。删除的文件会进入"
+},
+"넣기": {
+"en": "Insert",
+"zh": "插入"
+},
+"누르면 열기": {
+"en": "Click to open",
+"zh": "点击打开"
+},
+"대문자": {
+"en": "UPPERCASE",
+"zh": "大写"
+},
+"대소문자 그대로": {
+"en": "Keep case",
+"zh": "保持大小写"
+},
+"대외비": {
+"en": "Confidential",
+"zh": "机密"
+},
+"도구": {
+"en": "Tools",
+"zh": "工具"
+},
+"도구 이름이나 파일 이름을 쓰세요  (↑↓ 고르기 · Enter 열기)": {
+"en": "Type a tool or file name  (↑↓ select · Enter open)",
+"zh": "输入工具或文件名称  （↑↓ 选择 · Enter 打开）"
+},
+"도장 그림 고르고 찍기": {
+"en": "Choose stamp image and apply",
+"zh": "选择印章图片并盖章"
+},
+"도장 그림을 고르지 않았습니다": {
+"en": "No stamp image chosen",
+"zh": "未选择印章图片"
+},
+"돌리기": {
+"en": "Rotate",
+"zh": "旋转"
+},
+"돌림": {
+"en": "Rotated",
+"zh": "已旋转"
+},
+"되돌리기": {
+"en": "Undo",
+"zh": "撤销"
+},
+"되돌릴 것이 없습니다": {
+"en": "Nothing to undo",
+"zh": "没有可撤销的操作"
+},
+"두 글 파일에서 달라진 줄을 보여 주거나, 두 폴더에서 어느 파일이 다르거나 한쪽에만 있는지 찾습니다.": {
+"en": "Shows changed lines between two text files, or which files differ or exist only on one side between two folders.",
+"zh": "显示两个文本文件中变化的行，或找出两个文件夹中不同或仅在一侧存在的文件。"
+},
+"두 파일 · 폴더 다른 곳": {
+"en": "Compare two files · folders",
+"zh": "比较两个文件 · 文件夹"
+},
+"두 파일이 같습니다": {
+"en": "The two files are identical",
+"zh": "两个文件相同"
+},
+"뒤에 붙이기": {
+"en": "Append",
+"zh": "添加后缀"
+},
+"떠오른 것을 바로 적어 두세요. 「- 」로 시작하면 할 일이 됩니다.": {
+"en": "Jot down ideas right away. Start with \"- \" to make a to-do.",
+"zh": "随手记下想法。以“- ”开头即为待办。"
+},
+"또는 캡처한 뒤 이 화면에서": {
+"en": "or after capturing, on this screen",
+"zh": "或截图后在此界面"
+},
+"렌즈": {
+"en": "Lens",
+"zh": "镜头"
+},
+"로 가리세요. 원본은 그대로 두고 옆에 「_고침」 파일을 만듭니다.": {
+"en": ". The original is kept and a \"_fixed\" file is created next to it.",
+"zh": "遮盖。原文件保持不变，并在旁边生成“_修复”文件。"
+},
+"로 만듭니다. 상세페이지 · 발표 자료에 쓰세요. 원본 옆에 「_배경없음.png」를 만듭니다.": {
+"en": ". Use for product pages · presentations. Creates \"_nobg.png\" next to the original.",
+"zh": "。可用于详情页 · 演示文稿。在原文件旁生成“_无背景.png”。"
+},
+"를 누르면 이 창이 뜹니다.": {
+"en": " to open this window.",
+"zh": " 即可打开此窗口。"
+},
+"매일 아침 한 잔의 건강, 휴롬 슬로우 주서": {
+"en": "A healthy glass every morning — Hurom Slow Juicer",
+"zh": "每天早上一杯健康，惠人慢速原汁机"
+},
+"메모 · 할 일": {
+"en": "Notes · To-dos",
+"zh": "笔记 · 待办"
+},
+"메모 또는 「- 할 일」 쓰고 Enter": {
+"en": "Type a note or \"- to-do\" and press Enter",
+"zh": "输入笔记或“- 待办”后按 Enter"
+},
+"메모만": {
+"en": "Notes only",
+"zh": "仅笔记"
+},
+"모두": {
+"en": "All",
+"zh": "全部"
+},
+"모두 저장": {
+"en": "Save all",
+"zh": "全部保存"
+},
+"모두 지우기": {
+"en": "Clear all",
+"zh": "全部清除"
+},
+"모든 쪽 가운데 비스듬히": {
+"en": "Center diagonal on all pages",
+"zh": "所有页面居中斜向"
+},
+"모든 쪽 아래": {
+"en": "Bottom of all pages",
+"zh": "所有页面底部"
+},
+"모든 쪽을 지울 수는 없습니다": {
+"en": "Can't delete all pages",
+"zh": "不能删除所有页面"
+},
+"모자이크": {
+"en": "Mosaic",
+"zh": "马赛克"
+},
+"못 읽음:": {
+"en": "Unreadable:",
+"zh": "无法读取："
+},
+"무엇이든 찾기": {
+"en": "Search anything",
+"zh": "搜索任何内容"
+},
+"묶음 · 지우면 $": {
+"en": "groups · deleting frees $",
+"zh": "组 · 删除可释放 $"
+},
+"묶음마다 가장 오래된 것만 남기고 고르기": {
+"en": "Select all but the oldest in each group",
+"zh": "每组仅保留最旧的，其余选中"
+},
+"묶음마다 하나는 남겨 두세요": {
+"en": "Keep at least one in each group",
+"zh": "每组请至少保留一个"
+},
+"문서": {
+"en": "Documents",
+"zh": "文档"
+},
+"미리 보기": {
+"en": "Preview",
+"zh": "预览"
+},
+"바깥 창으로": {
+"en": "Pop out window",
+"zh": "弹出窗口"
+},
+"바꾸기": {
+"en": "Replace",
+"zh": "替换"
+},
+"바꿀 글자": {
+"en": "Replace with",
+"zh": "替换为"
+},
+"바꿀 형식": {
+"en": "Target format",
+"zh": "目标格式"
+},
+"바뀐 줄 $": {
+"en": "Changed lines $",
+"zh": "变化的行 $"
+},
+"바둑판(빼곡히)": {
+"en": "Tiled (dense)",
+"zh": "平铺（密集）"
+},
+"바이트": {
+"en": "bytes",
+"zh": "字节"
+},
+"방금": {
+"en": "just now",
+"zh": "刚刚"
+},
+"방법": {
+"en": "Method",
+"zh": "方式"
+},
+"배경": {
+"en": "Background",
+"zh": "背景"
+},
+"버튼을 누르고 화면 아무 곳이나 누르면 그 색을 뽑습니다. 뽑은 색은 아래에 모이고, 누르면 복사됩니다.": {
+"en": "Press the button, then click anywhere on screen to pick that color. Picked colors collect below; click to copy.",
+"zh": "按下按钮后点击屏幕任意位置即可取色。取到的颜色汇集在下方，点击即可复制。"
+},
+"번": {
+"en": " times",
+"zh": " 次"
+},
+"번호 붙이기": {
+"en": "Add numbers",
+"zh": "添加编号"
+},
+"복사": {
+"en": "Copy",
+"zh": "复制"
+},
+"복사하지 못했습니다": {
+"en": "Couldn't copy",
+"zh": "复制失败"
+},
+"복사한 글을 300개까지 기억합니다. 누르면 다시 복사됩니다. 📌 를 누른 것은 지워지지 않습니다.": {
+"en": "Remembers up to 300 copied texts. Click to copy again. Items pinned with 📌 are never cleared.",
+"zh": "最多记住 300 条复制的文字。点击即可再次复制。按 📌 固定的项目不会被清除。"
+},
+"복사한 기록": {
+"en": "Clipboard history",
+"zh": "剪贴板记录"
+},
+"복사했습니다": {
+"en": "Copied",
+"zh": "已复制"
+},
+"분": {
+"en": "min",
+"zh": "分钟"
+},
+"분 전": {
+"en": "min ago",
+"zh": "分钟前"
+},
+"붓 크기": {
+"en": "Brush size",
+"zh": "画笔大小"
+},
+"비교": {
+"en": "Compare",
+"zh": "比较"
+},
+"비교하는 중…": {
+"en": "Comparing…",
+"zh": "正在比较…"
+},
+"비어 있습니다": {
+"en": "Empty",
+"zh": "空"
+},
+"비우면 전체": {
+"en": "Leave blank for all",
+"zh": "留空为全部"
+},
+"비움": {
+"en": "Emptied",
+"zh": "已清空"
+},
+"비율": {
+"en": "Ratio",
+"zh": "比例"
+},
+"뽑음": {
+"en": "Picked",
+"zh": "已取"
+},
+"사진": {
+"en": "Photo",
+"zh": "照片"
+},
+"사진 고르기": {
+"en": "Choose photos",
+"zh": "选择照片"
+},
+"사진 둘레에서 이어진 비슷한 색을 지웁니다. 배경이 복잡하거나 제품 색이 배경과 비슷하면 잘 안 됩니다. 덜 지워지면 값을 올리고, 제품까지 먹히면 내리세요.": {
+"en": "Removes similar colors connected from the photo's edges. Doesn't work well with busy backgrounds or products colored like the background. Raise the value if too little is removed; lower it if the product gets eaten.",
+"zh": "去除照片四周相连的相似颜色。背景复杂或产品颜色与背景相近时效果不佳。去除不足请调高数值，产品被去除时请调低。"
+},
+"사진 속 글자 · 로고 지우기 · 모자이크": {
+"en": "Remove text · logos from photos · Mosaic",
+"zh": "去除照片中的文字 · 标志 · 马赛克"
+},
+"사진 속 위치 · 날짜 지우기": {
+"en": "Remove location · date from photos",
+"zh": "去除照片中的位置 · 日期"
+},
+"사진 속에 숨은 정보(찍은 날짜 · 기종 ·": {
+"en": "Hidden info in photos (date taken · model ·",
+"zh": "照片中的隐藏信息（拍摄日期 · 机型 ·"
+},
+"사진 여러 장에 「대외비」 · 「휴롬」 · 「샘플」 같은 글자를 한꺼번에 얹습니다. 바깥에 보내는 시안 · 제품 사진에 쓰세요. 원본 옆에 「_워터마크」 파일을 만듭니다.": {
+"en": "Stamp text like \"Confidential\" · \"Hurom\" · \"Sample\" on many photos at once. Use for drafts · product photos sent outside. Creates \"_watermark\" files next to the originals.",
+"zh": "一次性在多张照片上添加“机密” · “惠人” · “样品”等文字。可用于对外发送的设计稿 · 产品照片。在原文件旁生成“_水印”文件。"
+},
+"사진 여러 장에 글자 얹기": {
+"en": "Add text to many photos",
+"zh": "给多张照片加文字"
+},
+"사진 여러 장을 같은 비율로 한꺼번에 자르고 돌립니다. 쇼핑몰 · SNS 규격 맞출 때 쓰세요. 원본 옆에 「_자름」 파일을 만듭니다.": {
+"en": "Crop and rotate many photos to the same ratio at once. Use to fit shop · SNS sizes. Creates \"_cropped\" files next to the originals.",
+"zh": "一次性按相同比例裁剪并旋转多张照片。适用于网店 · 社交媒体尺寸。在原文件旁生成“_裁剪”文件。"
+},
+"사진 크기 줄이기": {
+"en": "Resize photos",
+"zh": "缩小照片"
+},
+"사진 크기와 용량을 줄입니다. 원본은 그대로 두고 옆에 「_작게」 파일을 만듭니다. 위치 정보(EXIF)도 같이 빠집니다.": {
+"en": "Reduces photo size and file size. The original is kept and a \"_small\" file is created next to it. Location info (EXIF) is also removed.",
+"zh": "缩小照片尺寸与文件大小。原文件保持不变，并在旁边生成“_缩小”文件。位置信息（EXIF）也会一并去除。"
+},
+"사진에서 지울 곳(글자 · 로고 · 날짜 도장 · 작은 티)을 붓으로 칠하고 [적용]을 누르면 둘레 색으로 메웁니다. 얼굴 · 전화번호 · 주소는": {
+"en": "Paint over what to remove (text · logos · date stamps · small blemishes) with the brush and press [Apply] to fill with surrounding colors. For faces · phone numbers · addresses, use",
+"zh": "用画笔涂抹照片中要去除的部分（文字 · 标志 · 日期印记 · 小瑕疵），按 [应用] 即以周围颜色填充。人脸 · 电话号码 · 地址请用"
+},
+"사진을 고르세요": {
+"en": "Choose a photo",
+"zh": "请选择照片"
+},
+"새 PDF 만들기": {
+"en": "New PDF",
+"zh": "新建 PDF"
+},
+"새 이름": {
+"en": "New name",
+"zh": "新名称"
+},
+"색": {
+"en": "Color",
+"zh": "颜色"
+},
+"색 · 코드": {
+"en": "Colors · Codes",
+"zh": "颜色 · 代码"
+},
+"색인이 끝나면 보입니다": {
+"en": "Shown once indexing finishes",
+"zh": "索引完成后显示"
+},
+"서명": {
+"en": "Signature",
+"zh": "签名"
+},
+"서명 · 도장": {
+"en": "Signature · Stamp",
+"zh": "签名 · 印章"
+},
+"세는 중…": {
+"en": "Counting…",
+"zh": "正在统计…"
+},
+"세로": {
+"en": "Portrait",
+"zh": "纵向"
+},
+"세척은 쉽게, 맛은 진하게 — 휴롬 이지 원액기": {
+"en": "Easy to clean, rich in taste — Hurom Easy Juicer",
+"zh": "清洗更轻松，口感更浓郁 — 惠人易洗原汁机"
+},
+"소문자": {
+"en": "lowercase",
+"zh": "小写"
+},
+"숨은 정보가 없습니다": {
+"en": "No hidden info",
+"zh": "没有隐藏信息"
+},
+"쉬는 시간이 끝났습니다.": {
+"en": "Break is over.",
+"zh": "休息结束。"
+},
+"시간 전": {
+"en": "h ago",
+"zh": "小时前"
+},
+"시작 번호": {
+"en": "Start number",
+"zh": "起始编号"
+},
+"실패:": {
+"en": "Failed:",
+"zh": "失败："
+},
+"아래/오른쪽": {
+"en": "Bottom/Right",
+"zh": "下/右"
+},
+"아직 복사한 글이 없습니다. 아무 글이나 Ctrl+C 해 보세요.": {
+"en": "Nothing copied yet. Try Ctrl+C on any text.",
+"zh": "还没有复制的文字。试试对任意文字按 Ctrl+C。"
+},
+"아직 뽑은 색이 없습니다": {
+"en": "No colors picked yet",
+"zh": "还没有取色"
+},
+"아직 연 PDF 가 없습니다": {
+"en": "No PDFs opened yet",
+"zh": "还没有打开过 PDF"
+},
+"아직 캡처가 없습니다": {
+"en": "No captures yet",
+"zh": "还没有截图"
+},
+"안 끝난 할 일": {
+"en": "Open to-dos",
+"zh": "未完成待办"
+},
+"안 함": {
+"en": "None",
+"zh": "无"
+},
+"앞에 붙이기": {
+"en": "Prepend",
+"zh": "添加前缀"
+},
+"양쪽을 고르세요": {
+"en": "Choose both sides",
+"zh": "请选择两侧"
+},
+"어느 폴더가 자리를 많이 차지하는지 봅니다. 폴더를 누르면 안으로 들어갑니다.": {
+"en": "See which folders take up the most space. Click a folder to go inside.",
+"zh": "查看哪些文件夹占用空间最多。点击文件夹可进入。"
+},
+"어디서든": {
+"en": "Anywhere",
+"zh": "任意位置"
+},
+"언어": {
+"en": "Language",
+"zh": "语言"
+},
+"얼마나 비슷한 색까지": {
+"en": "Color tolerance",
+"zh": "颜色相似度"
+},
+"없습니다": {
+"en": "None",
+"zh": "无"
+},
+"에 저장되고 클립보드에도 들어갑니다. 바로 Ctrl+V 로 붙여 넣으세요.": {
+"en": " and copied to the clipboard. Paste right away with Ctrl+V.",
+"zh": "，并已复制到剪贴板。可直接按 Ctrl+V 粘贴。"
+},
+"여기에 글이 나옵니다": {
+"en": "Text appears here",
+"zh": "文字将显示在这里"
+},
+"여러 파일 이름을 한꺼번에 바꿉니다. 바꾸기 전에 새 이름을 미리 보여 드립니다.": {
+"en": "Rename many files at once. New names are previewed before renaming.",
+"zh": "一次性重命名多个文件。重命名前先预览新名称。"
+},
+"열 수 없습니다:": {
+"en": "Can't open:",
+"zh": "无法打开："
+},
+"열기": {
+"en": "Open",
+"zh": "打开"
+},
+"열어 둔 채로 원본을 지우거나 옮길 수 있습니다": {
+"en": "you can delete or move the original while it's open",
+"zh": "打开期间可删除或移动原文件"
+},
+"열지 못했습니다:": {
+"en": "Couldn't open:",
+"zh": "打开失败："
+},
+"영어": {
+"en": "English",
+"zh": "英语"
+},
+"예) 2, 4-5": {
+"en": "e.g. 2, 4-5",
+"zh": "例：2, 4-5"
+},
+"예) 3,1,2 · 5-1(거꾸로)": {
+"en": "e.g. 3,1,2 · 5-1 (reverse)",
+"zh": "例：3,1,2 · 5-1（倒序）"
+},
+"예: 견적 2026 pdf": {
+"en": "e.g. quote 2026 pdf",
+"zh": "例：报价 2026 pdf"
+},
+"오늘 집중": {
+"en": "Today's focus",
+"zh": "今日专注"
+},
+"오른쪽": {
+"en": "Right",
+"zh": "右"
+},
+"오른쪽 90°": {
+"en": "Right 90°",
+"zh": "向右 90°"
+},
+"오른쪽 고르기": {
+"en": "Choose right",
+"zh": "选择右侧"
+},
+"오른쪽 아래": {
+"en": "Bottom right",
+"zh": "右下"
+},
+"오른쪽에만": {
+"en": "Right only",
+"zh": "仅右侧"
+},
+"옮길 파일이 없습니다(이미 정리됨)": {
+"en": "No files to move (already organized)",
+"zh": "没有要移动的文件（已整理）"
+},
+"왼쪽 90°": {
+"en": "Left 90°",
+"zh": "向左 90°"
+},
+"왼쪽 고르기": {
+"en": "Choose left",
+"zh": "选择左侧"
+},
+"왼쪽: $": {
+"en": "Left: $",
+"zh": "左侧：$"
+},
+"왼쪽에만": {
+"en": "Left only",
+"zh": "仅左侧"
+},
+"왼쪽에만 $": {
+"en": "Left only $",
+"zh": "仅左侧 $"
+},
+"용량 줄이기": {
+"en": "Compress",
+"zh": "压缩"
+},
+"워터마크": {
+"en": "Watermark",
+"zh": "水印"
+},
+"원본은 그대로 두고 옆에 새 파일을 만듭니다. 쪽은 「1-3, 5, 8-끝」처럼 씁니다(비우면 전체).": {
+"en": "The original is kept and a new file is created next to it. Pages: like \"1-3, 5, 8-끝\" (blank = all).",
+"zh": "原文件保持不变，在旁边生成新文件。页码写法如“1-3, 5, 8-끝”（留空为全部）。"
+},
+"위/왼쪽": {
+"en": "Top/Left",
+"zh": "上/左"
+},
+"위치": {
+"en": "Location",
+"zh": "位置"
+},
+"위치 정보 있음": {
+"en": "Has location info",
+"zh": "含位置信息"
+},
+"윈도우 기본": {
+"en": "Windows default",
+"zh": "Windows 默认"
+},
+"윈도우 켤 때 시작": {
+"en": "Start with Windows",
+"zh": "开机自启动"
+},
+"윈도우 켤 때 시작합니다": {
+"en": "Will start with Windows",
+"zh": "已设置开机自启动"
+},
+"으로 가니 되살릴 수 있습니다. 1KB 보다 작은 파일은 뺍니다.": {
+"en": " Recycle Bin, so they can be restored. Files under 1 KB are skipped.",
+"zh": "回收站，可以恢复。小于 1 KB 的文件除外。"
+},
+"이 PC 에 깔린 글꼴 $": {
+"en": "Fonts on this PC $",
+"zh": "本机已安装字体 $"
+},
+"이 창에서는 색 뽑기가 안 됩니다": {
+"en": "Color picking doesn't work in this window",
+"zh": "此窗口无法取色"
+},
+"이름 바꾸기": {
+"en": "Rename",
+"zh": "重命名"
+},
+"이름 한꺼번에 바꾸기": {
+"en": "Batch rename",
+"zh": "批量重命名"
+},
+"이상": {
+"en": "+",
+"zh": "以上"
+},
+"일 전": {
+"en": "d ago",
+"zh": "天前"
+},
+"일본어": {
+"en": "Japanese",
+"zh": "日语"
+},
+"일부 실패": {
+"en": "Some failed",
+"zh": "部分失败"
+},
+"읽는 중…": {
+"en": "Reading…",
+"zh": "正在读取…"
+},
+"자": {
+"en": " chars",
+"zh": " 字"
+},
+"자동 시작을 껐습니다": {
+"en": "Auto-start turned off",
+"zh": "已关闭自启动"
+},
+"자르기": {
+"en": "Crop",
+"zh": "裁剪"
+},
+"자리": {
+"en": "Position",
+"zh": "位置"
+},
+"자릿수": {
+"en": "Digits",
+"zh": "位数"
+},
+"작게": {
+"en": "Small",
+"zh": "小"
+},
+"잡을 영역을 고르세요": {
+"en": "Select the area to capture",
+"zh": "请选择截图区域"
+},
+"장": {
+"en": " pages",
+"zh": " 张"
+},
+"장 (이름을 누르면 미리 보기)": {
+"en": " (click a name to preview)",
+"zh": " 张（点击名称预览）"
+},
+"장을 PDF 로 묶었습니다: $": {
+"en": " merged into PDF: $",
+"zh": " 张已合并为 PDF：$"
+},
+"저장": {
+"en": "Save",
+"zh": "保存"
+},
+"저장:": {
+"en": "Saved:",
+"zh": "已保存："
+},
+"저장하고 클립보드에 넣었습니다": {
+"en": "Saved and copied to clipboard",
+"zh": "已保存并复制到剪贴板"
+},
+"적용": {
+"en": "Apply",
+"zh": "应用"
+},
+"적용했습니다": {
+"en": "Applied",
+"zh": "已应用"
+},
+"정규식": {
+"en": "Regex",
+"zh": "正则表达式"
+},
+"정리하기": {
+"en": "Organize",
+"zh": "整理"
+},
+"정보 지운 사본 만들기(JPG)": {
+"en": "Make a copy without info (JPG)",
+"zh": "生成去除信息的副本（JPG）"
+},
+"제조사": {
+"en": "Make",
+"zh": "制造商"
+},
+"제품 사진 배경 빼기(투명 PNG)": {
+"en": "Remove product photo background (transparent PNG)",
+"zh": "去除产品照片背景（透明 PNG）"
+},
+"조리개": {
+"en": "Aperture",
+"zh": "光圈"
+},
+"종류별로 자동 정리": {
+"en": "Auto-sort by type",
+"zh": "按类型自动整理"
+},
+"좌우 뒤집기": {
+"en": "Flip horizontal",
+"zh": "水平翻转"
+},
+"주소나 글을 쓰면 QR 코드가 바로 만들어집니다. 그림으로 저장하거나 복사해 쓰세요.": {
+"en": "Type a URL or text and a QR code is made instantly. Save as image or copy.",
+"zh": "输入网址或文字即可立即生成二维码。可保存为图片或复制使用。"
+},
+"줄 읽음 ($": {
+"en": " lines read ($",
+"zh": " 行已读取（$"
+},
+"줄였습니다": {
+"en": "Reduced",
+"zh": "已缩小"
+},
+"줄이기": {
+"en": "Reduce",
+"zh": "缩小"
+},
+"줄이는 중…": {
+"en": "Reducing…",
+"zh": "正在缩小…"
+},
+"중국어": {
+"en": "Chinese",
+"zh": "中文"
+},
+"지금 이름": {
+"en": "Current name",
+"zh": "当前名称"
+},
+"지도": {
+"en": "Map",
+"zh": "地图"
+},
+"지우기": {
+"en": "Delete",
+"zh": "删除"
+},
+"지우기(둘레로 메우기)": {
+"en": "Remove (fill from surroundings)",
+"zh": "去除（用周围填充）"
+},
+"지울 곳을 먼저 칠하세요": {
+"en": "Paint the area to remove first",
+"zh": "请先涂抹要去除的区域"
+},
+"지울 쪽": {
+"en": "Pages to delete",
+"zh": "要删除的页"
+},
+"지울 쪽을 쓰세요": {
+"en": "Enter pages to delete",
+"zh": "请输入要删除的页"
+},
+"진하기": {
+"en": "Opacity",
+"zh": "浓度"
+},
+"집중": {
+"en": "Focus",
+"zh": "专注"
+},
+"집중 25분": {
+"en": "Focus 25 min",
+"zh": "专注 25 分钟"
+},
+"집중 시간이 끝났습니다. 잠깐 쉬세요.": {
+"en": "Focus time is over. Take a short break.",
+"zh": "专注时间结束，稍作休息吧。"
+},
+"집중 타이머": {
+"en": "Focus timer",
+"zh": "专注计时器"
+},
+"쪽": {
+"en": "p.",
+"zh": "页"
+},
+"쪽 돌리기": {
+"en": "Rotate pages",
+"zh": "旋转页面"
+},
+"쪽 번호": {
+"en": "Page numbers",
+"zh": "页码"
+},
+"쪽 번호를 확인하세요": {
+"en": "Check the page numbers",
+"zh": "请检查页码"
+},
+"쪽 뽑기 · 순서 바꾸기": {
+"en": "Extract · reorder pages",
+"zh": "提取 · 调整页面顺序"
+},
+"쪽 지우기": {
+"en": "Delete pages",
+"zh": "删除页面"
+},
+"쪽(비우면 마지막 쪽)": {
+"en": "Page (blank = last page)",
+"zh": "页（留空为最后一页）"
+},
+"쪽마다 파일 하나": {
+"en": "One file per page",
+"zh": "每页一个文件"
+},
+"쪽번호": {
+"en": "Page no.",
+"zh": "页码"
+},
+"쪽으로 합쳤습니다: $": {
+"en": " pages merged: $",
+"zh": " 页已合并：$"
+},
+"쪽지움": {
+"en": "Pages deleted",
+"zh": "已删页"
+},
+"찍는 중…": {
+"en": "Capturing…",
+"zh": "正在截图…"
+},
+"찍은 그림은": {
+"en": "Captured images are",
+"zh": "截取的图片"
+},
+"찍은 날짜": {
+"en": "Date taken",
+"zh": "拍摄日期"
+},
+"착즙의 기준, 휴롬 원액기 — 통째로 천천히 눌러 짜서 영양은 그대로": {
+"en": "The standard of juicing, Hurom Slow Juicer — whole ingredients slowly pressed, nutrients intact",
+"zh": "榨汁的标准，惠人原汁机 — 整颗慢压，营养不流失"
+},
+"찾기 색인": {
+"en": "Search index",
+"zh": "搜索索引"
+},
+"찾기 색인 만드는 중…": {
+"en": "Building search index…",
+"zh": "正在建立搜索索引…"
+},
+"찾는 중…": {
+"en": "Searching…",
+"zh": "正在搜索…"
+},
+"찾은 파일이 없습니다": {
+"en": "No files found",
+"zh": "未找到文件"
+},
+"찾을 글자": {
+"en": "Find",
+"zh": "查找内容"
+},
+"첫 장 미리 보기 · $": {
+"en": "First page preview · $",
+"zh": "首页预览 · $"
+},
+"초 뒤에 찍습니다": {
+"en": "s until capture",
+"zh": "秒后截图"
+},
+"최근 캡처": {
+"en": "Recent captures",
+"zh": "最近截图"
+},
+"최근 파일": {
+"en": "Recent files",
+"zh": "最近文件"
+},
+"칠한 것 지우기": {
+"en": "Clear painting",
+"zh": "清除涂抹"
+},
+"칸 · $": {
+"en": "cells · $",
+"zh": "格 · $"
+},
+"캡처 · 사진 · 스캔 속 글자를 복사할 수 있는 글로 바꿉니다. 윈도우에 들어 있는 글자 읽기를 써서 인터넷으로 나가지 않습니다.": {
+"en": "Turns text in captures · photos · scans into copyable text. Uses Windows' built-in text recognition, so nothing goes online.",
+"zh": "将截图 · 照片 · 扫描件中的文字转换为可复制的文本。使用 Windows 内置文字识别，不经过网络。"
+},
+"크기": {
+"en": "Size",
+"zh": "大小"
+},
+"클립보드에 넣었습니다": {
+"en": "Copied to clipboard",
+"zh": "已复制到剪贴板"
+},
+"투명 PNG": {
+"en": "Transparent PNG",
+"zh": "透明 PNG"
+},
+"팁: 지울 곳보다 조금 넓게 칠하세요. 무늬가 복잡한 곳의 큰 워터마크는 자국이 남을 수 있으니 몇 번 나눠 적용하면 낫습니다. 남의 사진의 저작권 표시를 지워 쓰는 데는 쓰지 마세요.": {
+"en": "Tip: Paint slightly wider than the area. Large watermarks over complex patterns may leave marks — applying in several passes helps. Don't use this to remove copyright marks from others' photos.",
+"zh": "提示：涂抹范围请略大于要去除的部分。复杂图案上的大水印可能留下痕迹，分几次应用效果更好。请勿用于去除他人照片的版权标记。"
+},
+"파일": {
+"en": "File",
+"zh": "文件"
+},
+"파일 $": {
+"en": "Files $",
+"zh": "文件 $"
+},
+"파일 고르기": {
+"en": "Choose file",
+"zh": "选择文件"
+},
+"파일 두 개(글)": {
+"en": "Two files (text)",
+"zh": "两个文件（文本）"
+},
+"파일 이름으로 바로 찾기": {
+"en": "Find files by name instantly",
+"zh": "按名称即时查找文件"
+},
+"파일이 너무 깁니다": {
+"en": "File is too long",
+"zh": "文件过长"
+},
+"편집 도구": {
+"en": "Edit tools",
+"zh": "编辑工具"
+},
+"폴더": {
+"en": "Folder",
+"zh": "文件夹"
+},
+"폴더 고르고 찾기": {
+"en": "Choose folder & search",
+"zh": "选择文件夹并查找"
+},
+"폴더 고르기": {
+"en": "Choose folder",
+"zh": "选择文件夹"
+},
+"폴더 두 개": {
+"en": "Two folders",
+"zh": "两个文件夹"
+},
+"폴더 열기": {
+"en": "Open folder",
+"zh": "打开文件夹"
+},
+"폴더 용량 보기": {
+"en": "Folder sizes",
+"zh": "文件夹容量"
+},
+"폴더에 흩어진 파일을 종류별(문서 · 엑셀 · 발표 · 사진 · 영상 · 압축 · 설치파일 · 기타) 하위 폴더로 옮깁니다. 먼저 보여 드리고, 누르면 옮깁니다.": {
+"en": "Moves scattered files into subfolders by type (Documents · Excel · Presentations · Photos · Videos · Archives · Installers · Other). Shows a preview first; click to move.",
+"zh": "将文件夹中零散的文件按类型（文档 · Excel · 演示 · 照片 · 视频 · 压缩包 · 安装程序 · 其他）移入子文件夹。先预览，点击后移动。"
+},
+"품질": {
+"en": "Quality",
+"zh": "质量"
+},
+"프로그램": {
+"en": "Apps",
+"zh": "程序"
+},
+"하는 중…": {
+"en": "Working…",
+"zh": "正在处理…"
+},
+"한 쪽씩 나누기": {
+"en": "Split into single pages",
+"zh": "拆分为单页"
+},
+"한국어": {
+"en": "Korean",
+"zh": "韩语"
+},
+"할 일만": {
+"en": "To-dos only",
+"zh": "仅待办"
+},
+"합계 $": {
+"en": "Total $",
+"zh": "合计 $"
+},
+"합치기": {
+"en": "Merge",
+"zh": "合并"
+},
+"합침": {
+"en": "Merged",
+"zh": "已合并"
+},
+"형식": {
+"en": "Format",
+"zh": "格式"
+},
+"홈": {
+"en": "Home",
+"zh": "首页"
+},
+"화면 색 뽑기": {
+"en": "Screen color picker",
+"zh": "屏幕取色"
+},
+"화면 찍기": {
+"en": "Screen capture",
+"zh": "屏幕截图"
+},
+"휴PDF": {
+"en": "HuPDF",
+"zh": "休PDF"
+},
+"휴PDF 편집 도구": {
+"en": "HuPDF Edit Tools",
+"zh": "休PDF 编辑工具"
+},
+"휴QR": {
+"en": "HuQR",
+"zh": "休二维码"
+},
+"휴QR.png": {
+"en": "HuQR.png",
+"zh": "休二维码.png"
+},
+"휴글꼴보기": {
+"en": "HuFonts",
+"zh": "休字体"
+},
+"휴글자뽑기": {
+"en": "HuOCR",
+"zh": "休文字识别"
+},
+"휴노트": {
+"en": "HuNote",
+"zh": "休笔记"
+},
+"휴런처": {
+"en": "HuLauncher",
+"zh": "休启动器"
+},
+"휴런처 끝내기": {
+"en": "Quit HuLauncher",
+"zh": "退出休启动器"
+},
+"휴런처를 끝낼까요? (Alt+Space 도 꺼집니다)": {
+"en": "Quit HuLauncher? (Alt+Space will also stop)",
+"zh": "退出休启动器吗？（Alt+Space 也将失效）"
+},
+"휴롬 공식 홈페이지 열기": {
+"en": "Open Hurom official website",
+"zh": "打开惠人官方网站"
+},
+"휴롬 공식몰 바로가기 →": {
+"en": "Go to Hurom official store →",
+"zh": "前往惠人官方商城 →"
+},
+"휴롬 착즙기 Hurom Juicer 1234": {
+"en": "Hurom Juicer 1234",
+"zh": "惠人原汁机 Hurom Juicer 1234"
+},
+"휴배경지우기": {
+"en": "HuCutout",
+"zh": "休抠图"
+},
+"휴복사기록": {
+"en": "HuClipboard",
+"zh": "休剪贴板"
+},
+"휴사진자르기": {
+"en": "HuCrop",
+"zh": "休裁剪"
+},
+"휴사진정보": {
+"en": "HuPhotoInfo",
+"zh": "休照片信息"
+},
+"휴사진줄이기": {
+"en": "HuResize",
+"zh": "休缩图"
+},
+"휴식": {
+"en": "Break",
+"zh": "休息"
+},
+"휴식 5분": {
+"en": "Break 5 min",
+"zh": "休息 5 分钟"
+},
+"휴용량보기": {
+"en": "HuDiskUsage",
+"zh": "休容量"
+},
+"휴워터마크넣기": {
+"en": "HuWatermark",
+"zh": "休加水印"
+},
+"휴워터마크지우기": {
+"en": "HuUnmark",
+"zh": "休去水印"
+},
+"휴이름바꾸기": {
+"en": "HuRename",
+"zh": "休重命名"
+},
+"휴중복찾기": {
+"en": "HuDupes",
+"zh": "休查重"
+},
+"휴지통": {
+"en": "Recycle Bin",
+"zh": "回收站"
+},
+"휴집중타이머": {
+"en": "HuFocus",
+"zh": "休专注"
+},
+"휴찾기": {
+"en": "HuFind",
+"zh": "休查找"
+},
+"휴캡처": {
+"en": "HuCapture",
+"zh": "休截图"
+},
+"휴컬러": {
+"en": "HuColor",
+"zh": "休取色"
+},
+"휴파일비교": {
+"en": "HuCompare",
+"zh": "休比较"
+},
+"휴폴더정리": {
+"en": "HuTidy",
+"zh": "休整理"
+},
+"휴형식변환": {
+"en": "HuConvert",
+"zh": "休格式转换"
+},
+"흐리게": {
+"en": "Blur",
+"zh": "模糊"
+},
+"흰 배경 · 단색 배경 위에 찍은 제품 사진의 배경을 빼고": {
+"en": "Removes the background from product photos shot on white · solid backgrounds and",
+"zh": "去除在白色 · 纯色背景上拍摄的产品照片背景，"
+},
+"💧 화면에서 색 뽑기": {
+"en": "💧 Pick color from screen",
+"zh": "💧 从屏幕取色"
+},
+"🖥️ 전체 화면": {
+"en": "🖥️ Full screen",
+"zh": "🖥️ 全屏"
+},
+"휴프로그램받기": {
+"en": "HuStore",
+"zh": "休应用下载"
+},
+"휴롬 프로그램 받기 · 설치": {
+"en": "Get & install Hurom apps",
+"zh": "下载并安装惠人程序"
+},
+"휴롬 사내 프로그램의 최신판을 GitHub 에서 바로 받아 설치합니다. [설치]를 누르면 설치 창이 뜹니다.": {
+"en": "Download the latest Hurom in-house apps straight from GitHub. Click [Install] to open the installer.",
+"zh": "直接从 GitHub 下载最新版惠人内部程序。点击［安装］即可打开安装程序。"
+},
+"최신판 확인 중…": {
+"en": "Checking latest versions…",
+"zh": "正在检查最新版本…"
+},
+"· 설치됨": {
+"en": "· Installed",
+"zh": "· 已安装"
+},
+"실행": {
+"en": "Run",
+"zh": "运行"
+},
+"최신판으로 다시 설치": {
+"en": "Reinstall latest",
+"zh": "重新安装最新版"
+},
+"설치": {
+"en": "Install",
+"zh": "安装"
+},
+"받는 중…": {
+"en": "Downloading…",
+"zh": "正在下载…"
+},
+"설치 창을 띄웠습니다": {
+"en": "Installer opened",
+"zh": "已打开安装程序"
+},
+"받은 zip 을 열었습니다": {
+"en": "Opened the downloaded zip",
+"zh": "已打开下载的 zip"
+},
+"받을 파일이 없습니다": {
+"en": "No file to download",
+"zh": "没有可下载的文件"
+},
+"설치되어 있지 않습니다": {
+"en": "Not installed",
+"zh": "未安装"
+},
+"모르는 프로그램입니다": {
+"en": "Unknown app",
+"zh": "未知程序"
+},
+"휴뷰": {
+"en": "HuView",
+"zh": "休看图"
+},
+"휴압축": {
+"en": "HuZip",
+"zh": "休压缩"
+},
+"Alt+Space 업무 도구 모음 (이 프로그램)": {
+"en": "Alt+Space work toolkit (this app)",
+"zh": "Alt+Space 办公工具集（本程序）"
+},
+"사진 · 3D 도면 보기": {
+"en": "Photo & 3D drawing viewer",
+"zh": "照片 · 3D 图纸查看"
+},
+"압축 · 풀기 (7z · zip · rar)": {
+"en": "Zip & unzip (7z · zip · rar)",
+"zh": "压缩 · 解压（7z · zip · rar）"
+}
 }

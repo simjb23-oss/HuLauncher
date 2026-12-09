@@ -198,6 +198,7 @@ func routes(mux *http.ServeMux, tok string) {
 	}
 	routes2(mux, api)
 	routes3(mux, api)
+	routesStore(api)
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" || r.URL.Query().Get("t") != tok {
 			http.Error(w, "forbidden", 403)

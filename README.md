@@ -4,8 +4,10 @@
 
 <p align="center"><b>한국어</b> · <a href="README.en.md">English</a> · <a href="README.zh.md">中文</a></p>
 
+<p align="center"><b>한국어</b> · <a href="README.en.md">English</a> · <a href="README.zh.md">中文</a></p>
+
 <p align="center"><b>Alt + Space</b> 한 번으로 부르는 휴롬 사내 업무 도구 모음<br>
-설치 없이 흩어져 있던 작은 프로그램 22개를 창 하나에 모았습니다.</p>
+작은 업무 도구 22개를 창 하나에 모았고, 휴롬 사내 프로그램도 여기서 바로 받습니다.</p>
 
 <p align="center">
   <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/simjb23-oss/HuLauncher?label=%EB%B0%9B%EA%B8%B0&color=78C500"></a>
@@ -24,6 +26,20 @@
 
 > 지우기: **설정 › 앱 › 설치된 앱 › 휴런처 › 제거**
 > 「Windows의 PC 보호」 창이 뜨면 **추가 정보 → 실행** 을 누르세요(사내 자체 서명이라 뜹니다).
+
+## ⬇️ 휴롬 프로그램 받기 (휴프로그램받기)
+
+휴런처 안의 **휴프로그램받기** 에서 휴롬 사내 프로그램의 **GitHub 최신판**을 바로 받아 설치합니다.
+
+| 프로그램 | 하는 일 | 저장소 |
+|---|---|---|
+| 🟢 휴런처 | Alt+Space 업무 도구 모음 | [HuLauncher](https://github.com/simjb23-oss/HuLauncher/releases/latest) |
+| 🖼️ 휴뷰 | 사진 · 3D 도면 보기 | [HuView](https://github.com/simjb23-oss/HuView/releases/latest) |
+| 🗜️ 휴압축 | 압축 · 풀기 (7z · zip · rar) | [HuZip](https://github.com/simjb23-oss/HuZip/releases/latest) |
+
+## 🌐 언어
+
+한국어 · English · 中文 — 윈도우 표시 언어에 맞춰 저절로 바뀌고, 화면 오른쪽 위에서 직접 고를 수도 있습니다. 설치 마법사도 세 언어로 나옵니다.
 
 ## 들어 있는 도구 (22개)
 
@@ -73,6 +89,8 @@ ISCC setup.iss        # → out\HuLauncher_Setup.exe
 | `tools*.go` | 도구별 처리 |
 | `tray.go` | 작업 표시줄 알림 영역 아이콘 |
 | `install.go` | 설치 없이 실행할 때(`--portable`) · 옛 판 정리 |
+| `store.go` | 휴프로그램받기 (GitHub 최신판 받기) |
+| `lang.go` · `i18n/` | 한 · 영 · 중 번역 (`python i18n/build.py` 로 화면에 넣기) |
 | `ui.html` | 화면 |
 | `setup.iss` | 설치 마법사 (한 · 영 · 중) |
 | `i18n/` | 번역 사전 · `python i18n/build.py` 로 화면에 넣기 |
@@ -82,6 +100,7 @@ ISCC setup.iss        # → out\HuLauncher_Setup.exe
 ## 바뀐 것
 
 - **1.4** — 영어 · 중국어 지원(화면 · 설치 마법사 · 알림)
+- **1.4** — 한국어 · English · 中文, 휴프로그램받기(GitHub 에서 휴롬 프로그램 받기)
 - **1.3** — 진짜 설치 마법사(Inno Setup), 작업 표시줄 아이콘, 프로그램 아이콘, 서명
 - **1.1** — 설치 파일로 배포, 휴롬 광고 띠
 - **1.0** — 첫 공개
