@@ -64,7 +64,12 @@ func save(name string, v any) {
 	}
 }
 
+var autostartExe string
+
 func main() {
+	if selfInstall() {
+		return
+	}
 	// 이미 켜져 있으면 그 창만 앞으로
 	mx, _ := syscall.UTF16PtrFromString("HuLauncher.Single")
 	_, _, e := kernel.NewProc("CreateMutexW").Call(0, 0, uintptr(unsafe.Pointer(mx)))
@@ -517,6 +522,9 @@ func setAutostart(on bool) error {
 	var c *exec.Cmd
 	if on {
 		exe, _ := os.Executable()
+		if autostartExe != "" {
+			exe = autostartExe
+		}
 		c = exec.Command("reg.exe", "add", `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, "/v", "HuLauncher", "/d", `"`+exe+`" --hidden`, "/f")
 	} else {
 		c = exec.Command("reg.exe", "delete", `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, "/v", "HuLauncher", "/f")
