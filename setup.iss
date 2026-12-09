@@ -1,5 +1,5 @@
 ﻿; 휴런처 설치 마법사 (Inno Setup 6) — ISCC setup.iss
-#define Ver "1.4.1"
+#define Ver "1.5"
 
 [Setup]
 ShowLanguageDialog=auto
@@ -69,3 +69,4 @@ Filename: "{app}\HuLauncher.exe"; Description: "{cm:RunNow}"; Flags: nowait post
 
 [UninstallRun]
 Filename: "{sys}\taskkill.exe"; Parameters: "/F /IM HuLauncher.exe"; Flags: runhidden; RunOnceId: "KillHuL"
+
