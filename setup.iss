@@ -1,5 +1,5 @@
 ﻿; 휴런처 설치 마법사 (Inno Setup 6) — ISCC setup.iss
-#define Ver "1.6"
+#define Ver "1.7.5"
 
 [Setup]
 ShowLanguageDialog=auto
@@ -9,7 +9,7 @@ AppName={cm:AppTitle}
 AppVersion={#Ver}
 AppVerName={cm:AppTitle} {#Ver}
 AppPublisher=휴롬
-VersionInfoVersion={#Ver}.0.0
+VersionInfoVersion={#Ver}
 VersionInfoCompany=휴롬
 VersionInfoDescription=HuLauncher Setup
 DefaultDirName={localappdata}\Programs\HuLauncher
@@ -23,7 +23,7 @@ UninstallDisplayName={cm:AppTitle}
 WizardStyle=modern
 Compression=lzma2
 SolidCompression=yes
-CloseApplications=force
+CloseApplications=no
 DisableProgramGroupPage=yes
 
 [Languages]
@@ -73,6 +73,15 @@ Filename: "{sys}\taskkill.exe"; Parameters: "/F /IM HuLauncher.exe"; Flags: runh
 
 
 [Code]
+// 깔기 전에 옛 휴런처를 끈다(재시작 관리자가 엣지 창을 기다리며 멈추지 않게)
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var rc: Integer;
+begin
+  Exec(ExpandConstant('{sys}	askkill.exe'), '/F /IM HuLauncher.exe', '', SW_HIDE, ewWaitUntilTerminated, rc);
+  Sleep(500);
+  Result := '';
+end;
+
 // 휴런처가 스스로 받은 새 판(/AUTOUPDATE)이면 설치 뒤 다시 켠다
 function IsAutoUpdate: Boolean;
 var i: Integer;

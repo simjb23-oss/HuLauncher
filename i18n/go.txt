@@ -1,0 +1,42 @@
+GO|install.go|$s=(New-Object -ComObject WScript.Shell).CreateShortcut($env:HU_LNK);$s.TargetPath=$env:HU_EXE;$s.WorkingDirectory=$env:HU_DIR;$s.Description='휴런처 — Alt+Space 업무 도구 모음';$s.Save()
+GO|install.go|\n· 바탕화면 · 시작 메뉴에 「휴런처」 바로가기\n· 윈도우를 켜면 자동 시작 (Alt+Space 로 부르기)\n· 관리자 권한은 필요 없습니다\n\n[확인]을 누르면 설치합니다.
+GO|install.go|\n받은 파일을 그대로 실행합니다.
+GO|install.go|설치하지 못했습니다: 
+GO|install.go|휴런처
+GO|install.go|휴런처 1.3 을 이 PC에 설치합니다.\n\n· 설치 위치: 
+GO|install.go|휴런처 설치
+GO|install.go|휴런처 설치 완료
+GO|install.go|휴런처를 설치했습니다.\n\n· 바탕화면과 시작 메뉴에 「휴런처」가 생겼습니다.\n· 어디서든 Alt+Space 로 부를 수 있습니다.\n· 윈도우를 켜면 자동으로 시작합니다(설정에서 끌 수 있음).\n· 지우기: 설정 > 앱 > 설치된 앱 > 휴런처\n\n받은 설치 파일은 지워도 됩니다.
+GO|install.go|휴런처를 지웠습니다. 메모 · 설정은 %LOCALAPPDATA%\\HuLauncher 에 남아 있습니다.
+GO|install.go|휴롬
+GO|main.go|그림 · PDF 만
+GO|main.go|새 이름이 겹칩니다: 
+GO|main.go|이미 있는 이름입니다: 
+GO|main.go|휴런처
+GO|tools.go|영역을 고르지 않았거나 2분이 지났습니다
+GO|tools.go|클립보드에 넣지 못했습니다
+GO|tools.go|화면을 찍지 못했습니다
+GO|tools.go|휴캡처
+GO|tools.go|휴캡처 
+GO|tools2.go|JPG 가 깨져 있습니다
+GO|tools2.go|JPG 구조를 읽지 못했습니다
+GO|tools2.go|JPG 만 됩니다
+GO|tools2.go|_정보지움
+GO|tools2.go|글꼴만
+GO|tools2.go|기타
+GO|tools2.go|문서
+GO|tools2.go|발표
+GO|tools2.go|사진
+GO|tools2.go|설치파일
+GO|tools2.go|소리
+GO|tools2.go|압축
+GO|tools2.go|엑셀
+GO|tools2.go|영상
+GO|tools2.go|읽을 수 없거나 5MB 보다 큽니다
+GO|tools2.go|휴지통으로 보내지 못했습니다
+GO|tools3.go|그림을 읽지 못했습니다
+GO|tools3.go|읽지 못했습니다: 
+GO|tray.go| 로 열기
+GO|tray.go|끝내기
+GO|tray.go|휴런처 — 
+GO|tray.go|휴런처 열기  (

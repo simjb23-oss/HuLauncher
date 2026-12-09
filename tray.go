@@ -100,11 +100,7 @@ func trayProc(hwnd, msg, wp, lp uintptr) uintptr {
 		go showWindow()
 		return 0
 	case msg == wmCommand && wp&0xffff == trayQuit:
-		shell32.NewProc("Shell_NotifyIconW").Call(nimDelete, uintptr(unsafe.Pointer(&trayNid)))
-		if winCmd != nil && winCmd.Process != nil {
-			winCmd.Process.Kill()
-		}
-		os.Exit(0)
+		quitApp()
 	case taskbarMsg != 0 && msg == taskbarMsg: // 탐색기가 다시 켜지면 아이콘을 다시 단다
 		shell32.NewProc("Shell_NotifyIconW").Call(nimAdd, uintptr(unsafe.Pointer(&trayNid)))
 		return 0
@@ -155,4 +151,12 @@ func trayLoop() {
 		tr.Call(uintptr(unsafe.Pointer(&m)))
 		dp.Call(uintptr(unsafe.Pointer(&m)))
 	}
+}
+
+func quitApp() {
+	shell32.NewProc("Shell_NotifyIconW").Call(nimDelete, uintptr(unsafe.Pointer(&trayNid)))
+	if winCmd != nil && winCmd.Process != nil {
+		winCmd.Process.Kill()
+	}
+	os.Exit(0)
 }

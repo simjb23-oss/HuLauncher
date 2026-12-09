@@ -24,11 +24,16 @@ var storeApps = []storeApp{
 	{"HuLauncher", "휴런처", "Alt+Space 업무 도구 모음 (이 프로그램)", "HuLauncher.exe"},
 	{"HuView", "휴뷰", "사진 · 3D 도면 보기", "HuView.exe"},
 	{"HuZip", "휴압축", "압축 · 풀기 (7z · zip · rar)", "HuZip.exe"},
+	{"HuClean", "휴클린", "PC 정리 · 프로그램 제거 · 은행 보안 플러그인 지우기", "HuClean.exe"},
+	{"HuSearch", "휴검색", "디스크 전체 파일 이름 바로 찾기 (인터넷 없이)", "HuSearch.exe"},
+	{"HuHangul", "휴한글", "한글 hwp · hwpx 열기 · 글자 고치기", "HuHangul.exe"},
+	{"HuPDF", "휴PDF", "PDF 합치기 · 나누기 · 글자 고치기 · 서명 · 도장", "HuPDF.exe"},
+	{"HuPrinter", "휴프린터", "회사 프린터 한 번에 연결 · 네트워크 프린터 찾기", "HuPrinter.exe"},
 }
 
 const storeOwner = "simjb23-oss"
 
-var storeHTTP = &http.Client{Timeout: 20 * time.Second}
+var storeHTTP = &http.Client{Timeout: 8 * time.Second}
 
 type ghAsset struct {
 	Name string `json:"name"`
@@ -51,6 +56,9 @@ func latestRelease(repo string) (*ghRelease, error) {
 		return nil, err
 	}
 	defer res.Body.Close()
+	if res.StatusCode == 404 {
+		return nil, errNotReleased
+	}
 	if res.StatusCode != 200 {
 		return nil, errString("GitHub " + res.Status)
 	}
@@ -59,6 +67,9 @@ func latestRelease(repo string) (*ghRelease, error) {
 }
 
 type errString string
+
+// 아직 GitHub 에 릴리스가 없는 앱 — 목록에 오류 대신 「준비 중」으로 보인다
+const errNotReleased = errString("준비 중")
 
 func (e errString) Error() string { return string(e) }
 
@@ -99,13 +110,23 @@ func routesStore(api func(string, http.HandlerFunc)) {
 			Pub       string `json:"pub"`
 			Installed bool   `json:"installed"`
 			Err       string `json:"err,omitempty"`
+			Soon      bool   `json:"soon,omitempty"`
 		}
+		local := r.URL.Query().Get("local") != ""
 		out := make([]row, len(storeApps))
-		done := make(chan bool)
+		done := make(chan bool, len(storeApps))
 		for i, a := range storeApps {
 			go func(i int, a storeApp) {
 				x := row{storeApp: a, Installed: installedPath(a.Exe) != ""}
-				if rel, err := latestRelease(a.Repo); err != nil {
+				if local {
+					x.Tag = regInstalledVer(a.Repo)
+					out[i] = x
+					done <- true
+					return
+				}
+				if rel, err := latestRelease(a.Repo); err == errNotReleased {
+					x.Soon = true
+				} else if err != nil {
 					x.Err = err.Error()
 				} else if as := pickAsset(rel); as != nil {
 					x.Tag, x.Asset, x.Size, x.Pub = rel.Tag, as.Name, as.Size, rel.Pub
