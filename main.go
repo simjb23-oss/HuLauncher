@@ -96,6 +96,9 @@ func main() {
 	appURL = fmt.Sprintf("http://%s/?t=%s", ln.Addr(), tok)
 	go startIndex()
 	go clipWatch()
+	if os.Getenv("HUL_NOWINDOW") == "" {
+		go trayLoop()
+	}
 	if os.Getenv("HUL_NOWINDOW") != "" {
 		fmt.Println(appURL)
 	} else if !hasArg("--hidden") {

@@ -8,6 +8,8 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"syscall"
+	"unsafe"
 )
 
 const uninstKey = `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\HuLauncher`
@@ -66,6 +68,9 @@ func selfInstall() bool {
 	if strings.EqualFold(filepath.Clean(me), dst) {
 		return false
 	}
+	if !askBox("휴런처 설치", "휴런처 1.3 을 이 PC에 설치합니다.\n\n· 설치 위치: "+installDir+"\n· 바탕화면 · 시작 메뉴에 「휴런처」 바로가기\n· 윈도우를 켜면 자동 시작 (Alt+Space 로 부르기)\n· 관리자 권한은 필요 없습니다\n\n[확인]을 누르면 설치합니다.") {
+		return true
+	}
 	killOthers()
 	os.MkdirAll(installDir, 0o755)
 	if err := copyFile(me, dst); err != nil {
@@ -73,7 +78,7 @@ func selfInstall() bool {
 		return false
 	}
 	shortcuts(dst, true)
-	ver := "1.1"
+	ver := "1.3"
 	for k, v := range map[string]string{"DisplayName": "휴런처", "DisplayVersion": ver, "Publisher": "휴롬", "DisplayIcon": dst, "InstallLocation": installDir, "UninstallString": `"` + dst + `" --uninstall`} {
 		run("reg.exe", "add", uninstKey, "/v", k, "/d", v, "/f")
 	}
@@ -115,4 +120,12 @@ func copyFile(a, b string) error {
 	out.Close()
 	os.Remove(b)
 	return os.Rename(tmp, b)
+}
+
+// 확인 · 취소 창. 확인이면 true
+func askBox(t, m string) bool {
+	a, _ := syscall.UTF16PtrFromString(t)
+	b, _ := syscall.UTF16PtrFromString(m)
+	r, _, _ := user32.NewProc("MessageBoxW").Call(0, uintptr(unsafe.Pointer(b)), uintptr(unsafe.Pointer(a)), 0x41)
+	return r == 1
 }
