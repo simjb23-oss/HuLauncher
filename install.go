@@ -78,7 +78,7 @@ func selfInstall() bool {
 		return false
 	}
 	shortcuts(dst, true)
-	ver := "1.4"
+	ver := "1.4.1"
 	for k, v := range map[string]string{"DisplayName": "휴런처", "DisplayVersion": ver, "Publisher": "휴롬", "DisplayIcon": dst, "InstallLocation": installDir, "UninstallString": `"` + dst + `" --uninstall`} {
 		run("reg.exe", "add", uninstKey, "/v", k, "/d", v, "/f")
 	}

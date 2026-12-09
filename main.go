@@ -40,7 +40,9 @@ var (
 	winCmd  *exec.Cmd
 )
 
-func hide(c *exec.Cmd) { c.SysProcAttr = &syscall.SysProcAttr{HideWindow: true, CreationFlags: 0x08000000} }
+func hide(c *exec.Cmd) {
+	c.SysProcAttr = &syscall.SysProcAttr{HideWindow: true, CreationFlags: 0x08000000}
+}
 
 func msgBox(t, m string) {
 	a, _ := syscall.UTF16PtrFromString(T(t))
@@ -118,14 +120,24 @@ func hasArg(a string) bool {
 
 // ── 창 ──
 func focusWindow() bool {
-	t, _ := syscall.UTF16PtrFromString("휴런처")
-	h, _, _ := user32.NewProc("FindWindowW").Call(0, uintptr(unsafe.Pointer(t)))
-	if h == 0 {
+	// 내가 띄운 창(엣지 앱 창)이 살아 있을 때만. 같은 제목의 남의 창은 건드리지 않는다
+	if winCmd == nil || winCmd.ProcessState != nil {
 		return false
 	}
-	user32.NewProc("ShowWindow").Call(h, 9) // SW_RESTORE
-	user32.NewProc("SetForegroundWindow").Call(h)
-	return true
+	for _, name := range []string{"휴런처", "HuLauncher", "休启动器"} {
+		t, _ := syscall.UTF16PtrFromString(name)
+		h, _, _ := user32.NewProc("FindWindowW").Call(0, uintptr(unsafe.Pointer(t)))
+		if h == 0 {
+			continue
+		}
+		if v, _, _ := user32.NewProc("IsWindowVisible").Call(h); v == 0 {
+			continue
+		}
+		user32.NewProc("ShowWindow").Call(h, 9) // SW_RESTORE
+		user32.NewProc("SetForegroundWindow").Call(h)
+		return true
+	}
+	return false
 }
 
 func showWindow() {
@@ -143,7 +155,14 @@ func showWindow() {
 			c := exec.Command(e, "--app="+appURL, "--user-data-dir="+filepath.Join(dataDir, "view"), "--window-size=1100,740", "--no-first-run", "--disable-features=Translate")
 			if c.Start() == nil {
 				winCmd = c
-				go c.Wait()
+				go func() {
+					c.Wait()
+					winMu.Lock()
+					if winCmd == c {
+						winCmd = nil
+					}
+					winMu.Unlock()
+				}()
 				return
 			}
 		}
@@ -157,7 +176,15 @@ var hotkeyName = "Alt+Space"
 func hotkeyLoop() {
 	runtime.LockOSThread()
 	reg := user32.NewProc("RegisterHotKey")
-	if r, _, _ := reg.Call(0, 1, 0x0001|0x4000, 0x20); r == 0 { // MOD_ALT|MOD_NOREPEAT, VK_SPACE
+	ok := false
+	for i := 0; i < 10 && !ok; i++ { // 옛 휴런처가 막 꺼지는 중이면 잠깐 기다렸다 다시
+		r, _, _ := reg.Call(0, 1, 0x0001|0x4000, 0x20)
+		ok = r != 0
+		if !ok {
+			time.Sleep(300 * time.Millisecond)
+		}
+	}
+	if !ok { // MOD_ALT|MOD_NOREPEAT, VK_SPACE
 		hotkeyName = "Ctrl+Alt+Space"
 		reg.Call(0, 1, 0x0001|0x0002|0x4000, 0x20)
 	}
