@@ -43,8 +43,8 @@ var (
 func hide(c *exec.Cmd) { c.SysProcAttr = &syscall.SysProcAttr{HideWindow: true, CreationFlags: 0x08000000} }
 
 func msgBox(t, m string) {
-	a, _ := syscall.UTF16PtrFromString(t)
-	b, _ := syscall.UTF16PtrFromString(m)
+	a, _ := syscall.UTF16PtrFromString(T(t))
+	b, _ := syscall.UTF16PtrFromString(T(m))
 	user32.NewProc("MessageBoxW").Call(0, uintptr(unsafe.Pointer(b)), uintptr(unsafe.Pointer(a)), 0x40)
 }
 

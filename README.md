@@ -2,6 +2,8 @@
 
 <h1 align="center">휴런처 · HuLauncher</h1>
 
+<p align="center"><b>한국어</b> · <a href="README.en.md">English</a> · <a href="README.zh.md">中文</a></p>
+
 <p align="center"><b>Alt + Space</b> 한 번으로 부르는 휴롬 사내 업무 도구 모음<br>
 설치 없이 흩어져 있던 작은 프로그램 22개를 창 하나에 모았습니다.</p>
 
@@ -17,7 +19,8 @@
 
 1. [**Releases**](../../releases/latest) 에서 `HuLauncher_Setup.exe` 를 받습니다.
 2. 실행하면 설치 마법사가 뜹니다 — **다음 → 설치 → 마침**. 관리자 권한은 필요 없습니다.
-3. 어디서든 **Alt + Space** 를 누르면 휴런처가 열립니다. 작업 표시줄 오른쪽 아래 🟢 아이콘을 눌러도 됩니다.
+3. 화면 오른쪽 위에서 **한국어 · English · 中文** 을 고를 수 있습니다(처음엔 윈도우 언어를 따름).
+4. 어디서든 **Alt + Space** 를 누르면 휴런처가 열립니다. 작업 표시줄 오른쪽 아래 🟢 아이콘을 눌러도 됩니다.
 
 > 지우기: **설정 › 앱 › 설치된 앱 › 휴런처 › 제거**
 > 「Windows의 PC 보호」 창이 뜨면 **추가 정보 → 실행** 을 누르세요(사내 자체 서명이라 뜹니다).
@@ -71,12 +74,14 @@ ISCC setup.iss        # → out\HuLauncher_Setup.exe
 | `tray.go` | 작업 표시줄 알림 영역 아이콘 |
 | `install.go` | 설치 없이 실행할 때(`--portable`) · 옛 판 정리 |
 | `ui.html` | 화면 |
-| `setup.iss` | 설치 마법사 |
+| `setup.iss` | 설치 마법사 (한 · 영 · 중) |
+| `i18n/` | 번역 사전 · `python i18n/build.py` 로 화면에 넣기 |
 
 포함 라이브러리: [pdf-lib](https://github.com/Hopding/pdf-lib) (MIT)
 
 ## 바뀐 것
 
+- **1.4** — 영어 · 중국어 지원(화면 · 설치 마법사 · 알림)
 - **1.3** — 진짜 설치 마법사(Inno Setup), 작업 표시줄 아이콘, 프로그램 아이콘, 서명
 - **1.1** — 설치 파일로 배포, 휴롬 광고 띠
 - **1.0** — 첫 공개

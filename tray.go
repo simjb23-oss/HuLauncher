@@ -85,8 +85,8 @@ func trayProc(hwnd, msg, wp, lp uintptr) uintptr {
 	case msg == wmTray && lp == wmRButtonUp:
 		m, _, _ := user32.NewProc("CreatePopupMenu").Call()
 		add := user32.NewProc("AppendMenuW")
-		a, _ := syscall.UTF16PtrFromString("휴런처 열기  (" + hotkeyName + ")")
-		b, _ := syscall.UTF16PtrFromString("끝내기")
+		a, _ := syscall.UTF16PtrFromString(T("휴런처 열기") + "  (" + hotkeyName + ")")
+		b, _ := syscall.UTF16PtrFromString(T("끝내기"))
 		add.Call(m, 0, trayOpen, uintptr(unsafe.Pointer(a)))
 		add.Call(m, 0x800, 0, 0) // 구분선
 		add.Call(m, 0, trayQuit, uintptr(unsafe.Pointer(b)))
@@ -134,7 +134,7 @@ func trayLoop() {
 	trayNid.uFlags = nifMessage | nifIcon | nifTip
 	trayNid.uCallbackMessage = wmTray
 	trayNid.hIcon = trayIcon()
-	tip, _ := syscall.UTF16FromString("휴런처 — " + hotkeyName + " 로 열기")
+	tip, _ := syscall.UTF16FromString(T("휴런처") + " — " + hotkeyName)
 	copy(trayNid.szTip[:], tip)
 	shell32.NewProc("Shell_NotifyIconW").Call(nimAdd, uintptr(unsafe.Pointer(&trayNid)))
 

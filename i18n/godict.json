@@ -1,0 +1,170 @@
+{
+"$s=(New-Object -ComObject WScript.Shell).CreateShortcut($env:HU_LNK);$s.TargetPath=$env:HU_EXE;$s.WorkingDirectory=$env:HU_DIR;$s.Description='휴런처 — Alt+Space 업무 도구 모음';$s.Save()": {
+"en": "$s=(New-Object -ComObject WScript.Shell).CreateShortcut($env:HU_LNK);$s.TargetPath=$env:HU_EXE;$s.WorkingDirectory=$env:HU_DIR;$s.Description='HuLauncher — Alt+Space work toolkit';$s.Save()",
+"zh": "$s=(New-Object -ComObject WScript.Shell).CreateShortcut($env:HU_LNK);$s.TargetPath=$env:HU_EXE;$s.WorkingDirectory=$env:HU_DIR;$s.Description='休启动器 — Alt+Space 办公工具集';$s.Save()"
+},
+"\\n· 바탕화면 · 시작 메뉴에 「휴런처」 바로가기\\n· 윈도우를 켜면 자동 시작 (Alt+Space 로 부르기)\\n· 관리자 권한은 필요 없습니다\\n\\n[확인]을 누르면 설치합니다.": {
+"en": "\\n· \"HuLauncher\" shortcut on Desktop · Start menu\\n· Starts automatically with Windows (open with Alt+Space)\\n· No admin rights needed\\n\\nPress [OK] to install.",
+"zh": "\\n· 在桌面 · 开始菜单创建「休启动器」快捷方式\\n· 开机自动启动（按 Alt+Space 呼出）\\n· 无需管理员权限\\n\\n按 [确定] 开始安装。"
+},
+"\\n받은 파일을 그대로 실행합니다.": {
+"en": "\\nRunning the downloaded file as is.",
+"zh": "\\n将直接运行下载的文件。"
+},
+"설치하지 못했습니다: ": {
+"en": "Installation failed: ",
+"zh": "安装失败："
+},
+"휴런처": {
+"en": "HuLauncher",
+"zh": "休启动器"
+},
+"휴런처 1.3 을 이 PC에 설치합니다.\\n\\n· 설치 위치: ": {
+"en": "Install HuLauncher 1.3 on this PC.\\n\\n· Location: ",
+"zh": "将在本机安装休启动器 1.3。\\n\\n· 安装位置："
+},
+"휴런처 설치": {
+"en": "HuLauncher Setup",
+"zh": "休启动器安装"
+},
+"휴런처 설치 완료": {
+"en": "HuLauncher installed",
+"zh": "休启动器安装完成"
+},
+"휴런처를 설치했습니다.\\n\\n· 바탕화면과 시작 메뉴에 「휴런처」가 생겼습니다.\\n· 어디서든 Alt+Space 로 부를 수 있습니다.\\n· 윈도우를 켜면 자동으로 시작합니다(설정에서 끌 수 있음).\\n· 지우기: 설정 > 앱 > 설치된 앱 > 휴런처\\n\\n받은 설치 파일은 지워도 됩니다.": {
+"en": "HuLauncher has been installed.\\n\\n· \"HuLauncher\" is now on your Desktop and Start menu.\\n· Open it anywhere with Alt+Space.\\n· Starts automatically with Windows (can be turned off in Settings).\\n· To uninstall: Settings > Apps > Installed apps > HuLauncher\\n\\nYou can delete the downloaded installer.",
+"zh": "休启动器已安装。\\n\\n· 桌面和开始菜单中已创建「休启动器」。\\n· 随时按 Alt+Space 呼出。\\n· 开机自动启动（可在设置中关闭）。\\n· 卸载：设置 > 应用 > 已安装的应用 > 休启动器\\n\\n下载的安装文件可以删除。"
+},
+"휴런처를 지웠습니다. 메모 · 설정은 %LOCALAPPDATA%\\\\HuLauncher 에 남아 있습니다.": {
+"en": "HuLauncher has been removed. Notes · settings remain in %LOCALAPPDATA%\\\\HuLauncher.",
+"zh": "休启动器已卸载。笔记 · 设置仍保留在 %LOCALAPPDATA%\\\\HuLauncher 中。"
+},
+"휴롬": {
+"en": "Hurom",
+"zh": "惠人"
+},
+"그림 · PDF 만": {
+"en": "Images · PDFs only",
+"zh": "仅限图片 · PDF"
+},
+"새 이름이 겹칩니다: ": {
+"en": "Duplicate new name: ",
+"zh": "新名称重复："
+},
+"이미 있는 이름입니다: ": {
+"en": "Name already exists: ",
+"zh": "名称已存在："
+},
+"영역을 고르지 않았거나 2분이 지났습니다": {
+"en": "No area selected or 2 minutes passed",
+"zh": "未选择区域或已超过 2 分钟"
+},
+"클립보드에 넣지 못했습니다": {
+"en": "Couldn't copy to clipboard",
+"zh": "无法复制到剪贴板"
+},
+"화면을 찍지 못했습니다": {
+"en": "Couldn't capture the screen",
+"zh": "无法截取屏幕"
+},
+"휴캡처": {
+"en": "HuCapture",
+"zh": "休截图"
+},
+"휴캡처 ": {
+"en": "HuCapture ",
+"zh": "休截图 "
+},
+"JPG 가 깨져 있습니다": {
+"en": "JPG is corrupted",
+"zh": "JPG 已损坏"
+},
+"JPG 구조를 읽지 못했습니다": {
+"en": "Couldn't read JPG structure",
+"zh": "无法读取 JPG 结构"
+},
+"JPG 만 됩니다": {
+"en": "JPG only",
+"zh": "仅支持 JPG"
+},
+"_정보지움": {
+"en": "_noinfo",
+"zh": "_去信息"
+},
+"글꼴만": {
+"en": "Fonts only",
+"zh": "仅字体"
+},
+"기타": {
+"en": "Other",
+"zh": "其他"
+},
+"문서": {
+"en": "Documents",
+"zh": "文档"
+},
+"발표": {
+"en": "Presentations",
+"zh": "演示"
+},
+"사진": {
+"en": "Photos",
+"zh": "照片"
+},
+"설치파일": {
+"en": "Installers",
+"zh": "安装程序"
+},
+"소리": {
+"en": "Audio",
+"zh": "音频"
+},
+"압축": {
+"en": "Archives",
+"zh": "压缩包"
+},
+"엑셀": {
+"en": "Excel",
+"zh": "Excel"
+},
+"영상": {
+"en": "Videos",
+"zh": "视频"
+},
+"읽을 수 없거나 5MB 보다 큽니다": {
+"en": "Unreadable or larger than 5 MB",
+"zh": "无法读取或大于 5 MB"
+},
+"휴지통으로 보내지 못했습니다": {
+"en": "Couldn't move to Recycle Bin",
+"zh": "无法移到回收站"
+},
+"그림을 읽지 못했습니다": {
+"en": "Couldn't read the image",
+"zh": "无法读取图片"
+},
+"읽지 못했습니다: ": {
+"en": "Couldn't read: ",
+"zh": "读取失败："
+},
+" 로 열기": {
+"en": " to open",
+"zh": " 打开"
+},
+"끝내기": {
+"en": "Quit",
+"zh": "退出"
+},
+"휴런처 — ": {
+"en": "HuLauncher — ",
+"zh": "休启动器 — "
+},
+"휴런처 열기  (": {
+"en": "Open HuLauncher  (",
+"zh": "打开休启动器  ("
+},
+"휴런처 열기": {
+"en": "Open HuLauncher",
+"zh": "打开休启动器"
+}
+}

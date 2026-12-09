@@ -68,7 +68,7 @@ func selfInstall() bool {
 	if strings.EqualFold(filepath.Clean(me), dst) {
 		return false
 	}
-	if !askBox("휴런처 설치", "휴런처 1.3 을 이 PC에 설치합니다.\n\n· 설치 위치: "+installDir+"\n· 바탕화면 · 시작 메뉴에 「휴런처」 바로가기\n· 윈도우를 켜면 자동 시작 (Alt+Space 로 부르기)\n· 관리자 권한은 필요 없습니다\n\n[확인]을 누르면 설치합니다.") {
+	if !askBox("휴런처 설치", "휴런처 1.4 를 이 PC에 설치합니다.\n\n· 설치 위치: "+installDir+"\n· 바탕화면 · 시작 메뉴에 「휴런처」 바로가기\n· 윈도우를 켜면 자동 시작 (Alt+Space 로 부르기)\n· 관리자 권한은 필요 없습니다\n\n[확인]을 누르면 설치합니다.") {
 		return true
 	}
 	killOthers()
@@ -78,7 +78,7 @@ func selfInstall() bool {
 		return false
 	}
 	shortcuts(dst, true)
-	ver := "1.3"
+	ver := "1.4"
 	for k, v := range map[string]string{"DisplayName": "휴런처", "DisplayVersion": ver, "Publisher": "휴롬", "DisplayIcon": dst, "InstallLocation": installDir, "UninstallString": `"` + dst + `" --uninstall`} {
 		run("reg.exe", "add", uninstKey, "/v", k, "/d", v, "/f")
 	}
@@ -124,8 +124,8 @@ func copyFile(a, b string) error {
 
 // 확인 · 취소 창. 확인이면 true
 func askBox(t, m string) bool {
-	a, _ := syscall.UTF16PtrFromString(t)
-	b, _ := syscall.UTF16PtrFromString(m)
+	a, _ := syscall.UTF16PtrFromString(T(t))
+	b, _ := syscall.UTF16PtrFromString(T(m))
 	r, _, _ := user32.NewProc("MessageBoxW").Call(0, uintptr(unsafe.Pointer(b)), uintptr(unsafe.Pointer(a)), 0x41)
 	return r == 1
 }
