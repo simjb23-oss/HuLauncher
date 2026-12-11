@@ -4,12 +4,16 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"io"
+	"net"
 	"net/http"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -48,22 +52,121 @@ type ghRelease struct {
 	Pub    string    `json:"published_at"`
 }
 
+// ── 받은 목록 저장(1.7.6) ──
+// 로그인 없는 GitHub API 는 같은 바깥 주소에서 시간당 60번까지다. 회사 PC 들이 한 주소를 같이 쓰므로
+// 받은 답을 %LOCALAPPDATA%\HuLauncher\store_cache.json 에 두고, 30분 안이면 다시 묻지 않는다.
+// API 가 실패하면 지난번 목록을 쓰고, 그것도 없으면 한도를 안 쓰는 바로 받기 주소로 받는다.
+type relCache struct {
+	Saved int64     `json:"saved"`
+	Soon  bool      `json:"soon,omitempty"`
+	Rel   ghRelease `json:"rel"`
+}
+
+const relFresh = 30 * time.Minute
+
+var (
+	relMu  sync.Mutex
+	relMem map[string]relCache
+)
+
+func relCachePath() string {
+	return filepath.Join(os.Getenv("LOCALAPPDATA"), "HuLauncher", "store_cache.json")
+}
+
+func relLoad() {
+	if relMem != nil {
+		return
+	}
+	relMem = map[string]relCache{}
+	if b, err := os.ReadFile(relCachePath()); err == nil {
+		json.Unmarshal(b, &relMem)
+	}
+}
+
+func relPut(repo string, c relCache) {
+	relMu.Lock()
+	defer relMu.Unlock()
+	relLoad()
+	relMem[repo] = c
+	os.MkdirAll(filepath.Dir(relCachePath()), 0o755)
+	if b, err := json.Marshal(relMem); err == nil {
+		tmp := relCachePath() + ".tmp"
+		if os.WriteFile(tmp, b, 0o644) == nil {
+			os.Rename(tmp, relCachePath())
+		}
+	}
+}
+
+// 저장해 둔 답(나이와 상관없이)
+func cachedRelease(repo string) (relCache, bool) {
+	relMu.Lock()
+	defer relMu.Unlock()
+	relLoad()
+	c, ok := relMem[repo]
+	return c, ok
+}
+
+// 바로 받기 주소 — API 한도를 쓰지 않는다
+func directAsset(repo string) *ghAsset {
+	name := repo + "_Setup.exe"
+	if c, ok := cachedRelease(repo); ok {
+		if as := pickAsset(&c.Rel); as != nil {
+			name = as.Name
+		}
+	}
+	return &ghAsset{Name: name, URL: "https://github.com/" + storeOwner + "/" + repo + "/releases/latest/download/" + name}
+}
+
+// 실패한 까닭을 사람이 읽을 글로
+func apiFail(res *http.Response, err error) error {
+	if err != nil {
+		var ne net.Error
+		if errors.As(err, &ne) && ne.Timeout() {
+			return errString("GitHub 에 닿지 못했습니다(8초 시간 초과 — 회사망에서 막혔을 수 있음)")
+		}
+		return errString("GitHub 에 닿지 못했습니다(인터넷 · 회사망 막힘)")
+	}
+	if (res.StatusCode == 403 || res.StatusCode == 429) && res.Header.Get("X-RateLimit-Remaining") == "0" {
+		msg := "GitHub 확인 한도(시간당 60번, 회사가 같이 씀)를 다 썼습니다"
+		if t, e := strconv.ParseInt(res.Header.Get("X-RateLimit-Reset"), 10, 64); e == nil {
+			msg += " — " + time.Unix(t, 0).Format("15:04") + " 에 풀립니다"
+		}
+		return errString(msg)
+	}
+	if res.StatusCode == 403 || res.StatusCode == 407 || res.StatusCode == 451 {
+		return errString("GitHub 가 막혔습니다(" + res.Status + " — 회사망 · 보안 장비)")
+	}
+	return errString("GitHub 답이 이상합니다(" + res.Status + ")")
+}
+
 func latestRelease(repo string) (*ghRelease, error) {
+	if c, ok := cachedRelease(repo); ok && time.Since(time.Unix(c.Saved, 0)) < relFresh {
+		if c.Soon {
+			return nil, errNotReleased
+		}
+		r := c.Rel
+		return &r, nil
+	}
 	req, _ := http.NewRequest("GET", "https://api.github.com/repos/"+storeOwner+"/"+repo+"/releases/latest", nil)
 	req.Header.Set("Accept", "application/vnd.github+json")
 	res, err := storeHTTP.Do(req)
 	if err != nil {
-		return nil, err
+		return nil, apiFail(nil, err)
 	}
 	defer res.Body.Close()
 	if res.StatusCode == 404 {
+		relPut(repo, relCache{Saved: time.Now().Unix(), Soon: true})
 		return nil, errNotReleased
 	}
 	if res.StatusCode != 200 {
-		return nil, errString("GitHub " + res.Status)
+		return nil, apiFail(res, nil)
 	}
 	var r ghRelease
-	return &r, json.NewDecoder(res.Body).Decode(&r)
+	if err := json.NewDecoder(res.Body).Decode(&r); err != nil {
+		return nil, errString("GitHub 답을 읽지 못했습니다")
+	}
+	relPut(repo, relCache{Saved: time.Now().Unix(), Rel: r})
+	return &r, nil
 }
 
 type errString string
@@ -111,6 +214,9 @@ func routesStore(api func(string, http.HandlerFunc)) {
 			Installed bool   `json:"installed"`
 			Err       string `json:"err,omitempty"`
 			Soon      bool   `json:"soon,omitempty"`
+			Note      string `json:"note,omitempty"`   // 실패한 까닭 · 어떤 목록을 썼는지(단추는 켜 둔다)
+			Cached    bool   `json:"cached,omitempty"` // 지난번에 받은 목록
+			Direct    bool   `json:"direct,omitempty"` // 바로 받기 주소
 		}
 		local := r.URL.Query().Get("local") != ""
 		out := make([]row, len(storeApps))
@@ -118,8 +224,25 @@ func routesStore(api func(string, http.HandlerFunc)) {
 		for i, a := range storeApps {
 			go func(i int, a storeApp) {
 				x := row{storeApp: a, Installed: installedPath(a.Exe) != ""}
+				fromCache := func() bool {
+					c, ok := cachedRelease(a.Repo)
+					if !ok {
+						return false
+					}
+					if c.Soon {
+						x.Soon = true
+					} else if as := pickAsset(&c.Rel); as != nil {
+						x.Tag, x.Asset, x.Size, x.Pub, x.Cached = c.Rel.Tag, as.Name, as.Size, c.Rel.Pub, true
+					} else {
+						return false
+					}
+					return true
+				}
 				if local {
-					x.Tag = regInstalledVer(a.Repo)
+					// 처음 그림: 지난번 목록이 있으면 그것으로 단추를 먼저 켠다
+					if !fromCache() {
+						x.Tag = regInstalledVer(a.Repo)
+					}
 					out[i] = x
 					done <- true
 					return
@@ -127,7 +250,17 @@ func routesStore(api func(string, http.HandlerFunc)) {
 				if rel, err := latestRelease(a.Repo); err == errNotReleased {
 					x.Soon = true
 				} else if err != nil {
-					x.Err = err.Error()
+					if fromCache() {
+						if !x.Soon {
+							c, _ := cachedRelease(a.Repo)
+							x.Note = err.Error() + " · 지난번 목록(" + time.Unix(c.Saved, 0).Format("01-02 15:04") + ")으로 받습니다"
+						}
+					} else {
+						as := directAsset(a.Repo)
+						x.Asset, x.Direct = as.Name, true
+						x.Tag = regInstalledVer(a.Repo)
+						x.Note = err.Error() + " · 바로 받기 주소로 받습니다"
+					}
 				} else if as := pickAsset(rel); as != nil {
 					x.Tag, x.Asset, x.Size, x.Pub = rel.Tag, as.Name, as.Size, rel.Pub
 				} else {
@@ -153,13 +286,14 @@ func routesStore(api func(string, http.HandlerFunc)) {
 			js(w, map[string]any{"err": "모르는 프로그램입니다"})
 			return
 		}
+		var as *ghAsset
 		rel, err := latestRelease(a.Repo)
-		if err != nil {
-			js(w, map[string]any{"err": err.Error()})
+		if err == errNotReleased {
+			js(w, map[string]any{"err": "아직 올라온 설치 파일이 없습니다(준비 중)"})
 			return
-		}
-		as := pickAsset(rel)
-		if as == nil {
+		} else if err != nil {
+			as = directAsset(a.Repo) // API 가 안 되면 한도를 안 쓰는 바로 받기 주소로
+		} else if as = pickAsset(rel); as == nil {
 			js(w, map[string]any{"err": "받을 파일이 없습니다"})
 			return
 		}
@@ -169,10 +303,18 @@ func routesStore(api func(string, http.HandlerFunc)) {
 		dl := &http.Client{Timeout: 10 * time.Minute}
 		res, err := dl.Get(as.URL)
 		if err != nil {
-			js(w, map[string]any{"err": err.Error()})
+			js(w, map[string]any{"err": "받지 못했습니다(인터넷 · 회사망 막힘): " + err.Error()})
 			return
 		}
 		defer res.Body.Close()
+		if res.StatusCode == 404 {
+			js(w, map[string]any{"err": "아직 올라온 설치 파일이 없습니다(" + as.Name + ")"})
+			return
+		}
+		if res.StatusCode != 200 {
+			js(w, map[string]any{"err": "받지 못했습니다(" + res.Status + ")"})
+			return
+		}
 		f, err := os.Create(dst)
 		if err != nil {
 			js(w, map[string]any{"err": err.Error()})
