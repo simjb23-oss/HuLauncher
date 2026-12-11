@@ -104,8 +104,13 @@ func main() {
 	}
 	if os.Getenv("HUL_NOWINDOW") != "" {
 		fmt.Println(appURL)
-	} else if !hasArg("--hidden") {
-		showWindow()
+	} else {
+		// 1.7.7: 자동 업데이트는 설치 프로그램이 옛 휴런처를 먼저 꺼서(뮤텍스가 없어) 위에서 옛 창을 못 닫는다.
+		// 옛 창은 죽은 주소를 붙잡고 「최신판 확인 중…」에서 멈추므로, 켤 때마다 남은 휴런처 창을 닫는다
+		killOldWindow()
+		if !hasArg("--hidden") {
+			showWindow()
+		}
 	}
 	hotkeyLoop() // 끝내기 전까지 여기서 돈다
 }
