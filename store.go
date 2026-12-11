@@ -45,6 +45,7 @@ type ghAsset struct {
 	Name string `json:"name"`
 	URL  string `json:"browser_download_url"`
 	Size int64  `json:"size"`
+	Approx bool `json:"approx,omitempty"` // 웹 쪽 목록의 어림 크기(받은 뒤 크기 맞추기에 안 씀)
 }
 type ghRelease struct {
 	Tag    string    `json:"tag_name"`
@@ -149,6 +150,14 @@ func latestRelease(repo string) (*ghRelease, error) {
 		r := c.Rel
 		return &r, nil
 	}
+	// 1.7.10: 한도 없는 웹 주소로 먼저(…/releases/latest 가 옮겨 주는 태그 + 파일 목록 조각). 안 되면 API.
+	if r, err := webRelease(repo); err == nil {
+		relPut(repo, relCache{Saved: time.Now().Unix(), Rel: *r})
+		return r, nil
+	} else if err == errNotReleased {
+		relPut(repo, relCache{Saved: time.Now().Unix(), Soon: true})
+		return nil, errNotReleased
+	}
 	req, _ := http.NewRequest("GET", "https://api.github.com/repos/"+storeOwner+"/"+repo+"/releases/latest", nil)
 	req.Header.Set("Accept", "application/vnd.github+json")
 	res, err := storeHTTP.Do(req)
@@ -169,6 +178,78 @@ func latestRelease(repo string) (*ghRelease, error) {
 	}
 	relPut(repo, relCache{Saved: time.Now().Unix(), Rel: r})
 	return &r, nil
+}
+
+// ── API 없이 최신판 읽기(1.7.10) ──
+// api.github.com 은 로그인 없이 바깥 주소 하나에 시간당 60번이라 회사 PC 들이 같이 쓰면 금방 막힌다.
+// github.com/<주인>/<저장소>/releases/latest 는 302 로 …/releases/tag/<태그> 를 알려 주고,
+// …/releases/expanded_assets/<태그> 는 받을 파일 목록(HTML)을 준다. 둘 다 API 한도를 쓰지 않는다.
+var (
+	webTagRe   = regexp.MustCompile(`/releases/tag/([^/?#"]+)`)
+	webAssetRe = regexp.MustCompile(`href="(/[^"]+/releases/download/[^"]+/([^"/]+))"`)
+	webSizeRe  = regexp.MustCompile(`>\s*([0-9.]+)\s*(KB|MB|GB|Bytes)\s*<`)
+	webTimeRe  = regexp.MustCompile(`datetime="([^"]+)"`)
+)
+
+func webRelease(repo string) (*ghRelease, error) {
+	cl := &http.Client{Transport: storeHTTP.Transport, Timeout: storeHTTP.Timeout,
+		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+	base := "https://github.com/" + storeOwner + "/" + repo
+	res, err := cl.Get(base + "/releases/latest")
+	if err != nil {
+		return nil, apiFail(nil, err)
+	}
+	res.Body.Close()
+	if res.StatusCode == 404 {
+		return nil, errNotReleased
+	}
+	m := webTagRe.FindStringSubmatch(res.Header.Get("Location"))
+	if res.StatusCode/100 != 3 || m == nil {
+		if res.StatusCode/100 == 3 { // 릴리스가 없으면 …/releases 로 옮겨 준다
+			return nil, errNotReleased
+		}
+		return nil, apiFail(res, nil)
+	}
+	tag := m[1]
+	r := &ghRelease{Tag: tag, Name: tag}
+	res, err = cl.Get(base + "/releases/expanded_assets/" + tag)
+	if err != nil {
+		return nil, apiFail(nil, err)
+	}
+	defer res.Body.Close()
+	if res.StatusCode != 200 {
+		return nil, apiFail(res, nil)
+	}
+	b, _ := io.ReadAll(io.LimitReader(res.Body, 2<<20))
+	html := string(b)
+	seen := map[string]bool{}
+	all := webAssetRe.FindAllStringSubmatchIndex(html, -1)
+	for j, ix := range all {
+		href, name := html[ix[2]:ix[3]], html[ix[4]:ix[5]]
+		if seen[name] || strings.Contains(href, "/archive/") {
+			continue
+		}
+		seen[name] = true
+		a := ghAsset{Name: name, URL: "https://github.com" + href}
+		// 파일 이름 뒤 가까운 곳의 크기(어림 — 받은 뒤 크기 맞추기에는 안 쓴다) · 올린 때
+		end := len(html) // 다음 파일 앞까지만 본다
+		if j+1 < len(all) {
+			end = all[j+1][0]
+		}
+		rest := html[ix[1]:end]
+		if sm := webSizeRe.FindStringSubmatch(rest); sm != nil {
+			f, _ := strconv.ParseFloat(sm[1], 64)
+			mul := map[string]float64{"Bytes": 1, "KB": 1 << 10, "MB": 1 << 20, "GB": 1 << 30}[sm[2]]
+			a.Size, a.Approx = int64(f*mul), true // 화면에 보일 어림 크기
+		}
+		if r.Pub == "" {
+			if tm := webTimeRe.FindStringSubmatch(rest); tm != nil {
+				r.Pub = tm[1]
+			}
+		}
+		r.Assets = append(r.Assets, a)
+	}
+	return r, nil
 }
 
 type errString string
