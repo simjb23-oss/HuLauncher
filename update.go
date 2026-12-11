@@ -14,7 +14,7 @@ import (
 	"time"
 )
 
-const appVersion = "1.8.0"
+const appVersion = "1.8.1"
 
 // "v1.4.1" > "1.4" 처럼 숫자 마디로 비교
 func newerVer(a, b string) bool {
@@ -82,7 +82,7 @@ func doUpdate(force bool) string {
 	}
 	n, err := io.Copy(f, res.Body)
 	f.Close()
-	if err != nil || (as.Size > 0 && n != as.Size) {
+	if err != nil || (as.Size > 0 && !as.Approx && n != as.Size) {
 		os.Remove(dst)
 		return "GitHub 에 연결하지 못했습니다"
 	}
@@ -215,7 +215,7 @@ func downloadTo(as *ghAsset, dst string) error {
 	}
 	n, err := io.Copy(f, res.Body)
 	f.Close()
-	if err == nil && as.Size > 0 && n != as.Size {
+	if err == nil && as.Size > 0 && !as.Approx && n != as.Size {
 		err = errString("size")
 	}
 	if err != nil {
