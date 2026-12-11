@@ -14,7 +14,7 @@ import (
 	"time"
 )
 
-const appVersion = "1.8.1"
+const appVersion = "1.8.2"
 
 // "v1.4.1" > "1.4" 처럼 숫자 마디로 비교
 func newerVer(a, b string) bool {
@@ -87,7 +87,7 @@ func doUpdate(force bool) string {
 		return "GitHub 에 연결하지 못했습니다"
 	}
 	// 설치 마법사가 휴런처를 닫고 바꾼 뒤 /AUTOUPDATE 면 다시 켜 준다
-	if exec.Command(dst, "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/AUTOUPDATE").Start() == nil {
+	if exec.Command(dst, "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", setupLang(), "/AUTOUPDATE").Start() == nil {
 		go func() { time.Sleep(time.Second); quitApp() }() // 설치 마법사가 파일을 바꾸고 다시 켜 준다
 		return "새 판을 받아 설치합니다. 잠시 뒤 휴런처가 다시 켜집니다"
 	}
@@ -140,6 +140,15 @@ func isRunning(exe string) bool {
 	return strings.Contains(strings.ToLower(string(out)), strings.ToLower(exe))
 }
 
+// 조용히 깔 때 설치 언어를 정해 준다 — 휴티아처럼 언어 고르는 창을 늘 띄우는 설치 파일은 /LANG 없이는 그 창에서 멈춘다(1.8.1).
+// 휴롬 설치 파일은 모두 ko · en 이 있다(zh 는 없는 것도 있어 en 으로).
+func setupLang() string {
+	if uiLang == "ko" {
+		return "/LANG=ko"
+	}
+	return "/LANG=en"
+}
+
 func updateOthers() { updateAll() }
 
 // 깔린 휴롬 프로그램 중 GitHub 쪽이 새것인 것을 조용히 설치한다(휴런처 자신은 뺀다). 결과를 사람이 읽을 줄로 돌려준다.
@@ -164,7 +173,7 @@ func updateAll() []string {
 					res = append(res, a.Name+": 쓰는 중이라 건너뜀(끄고 다시)")
 					continue
 				}
-				if exec.Command(p, "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART").Run() != nil {
+				if exec.Command(p, "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", setupLang()).Run() != nil {
 					res = append(res, a.Name+": 설치 실패")
 				} else {
 					res = append(res, a.Name+": "+cur+" → "+v)
@@ -189,7 +198,7 @@ func updateAll() []string {
 			res = append(res, a.Name+": 받지 못함")
 			continue
 		}
-		c := exec.Command(dst, "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART")
+		c := exec.Command(dst, "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", setupLang())
 		if c.Run() != nil {
 			res = append(res, a.Name+": 설치 실패")
 		} else {
