@@ -576,7 +576,7 @@ func setAutostart(on bool) error {
 
 // 옛 휴런처가 띄운 Edge 앱 창(같은 프로필 폴더)을 닫는다
 func killOldWindow() {
-	k := exec.Command("powershell.exe", "-NoProfile", "-Command", "Get-CimInstance Win32_Process -Filter \"name='msedge.exe' or name='chrome.exe'\" | ?{$_.CommandLine -like '*HuLauncher\view*'} | %{Stop-Process -Id $_.ProcessId -Force -EA 0}")
+	k := exec.Command("powershell.exe", "-NoProfile", "-Command", "Get-CimInstance Win32_Process -Filter \"name='msedge.exe' or name='chrome.exe'\" | ?{$_.CommandLine -like '*HuLauncher\\view*'} | %{Stop-Process -Id $_.ProcessId -Force -EA 0}")
 	hide(k)
 	k.Run()
 }

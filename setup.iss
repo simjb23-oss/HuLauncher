@@ -77,7 +77,7 @@ Filename: "{sys}\taskkill.exe"; Parameters: "/F /IM HuLauncher.exe"; Flags: runh
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 var rc: Integer;
 begin
-  Exec(ExpandConstant('{sys}	askkill.exe'), '/F /IM HuLauncher.exe', '', SW_HIDE, ewWaitUntilTerminated, rc);
+  Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM HuLauncher.exe', '', SW_HIDE, ewWaitUntilTerminated, rc);
   Sleep(500);
   Result := '';
 end;
