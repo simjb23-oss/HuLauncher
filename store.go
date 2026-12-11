@@ -11,6 +11,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"strconv"
 	"strings"
 	"sync"
@@ -193,6 +194,51 @@ func pickAsset(r *ghRelease) *ghAsset {
 	return nil
 }
 
+// ── 휴티아 공유 폴더 판(1.7.9) ──
+// 휴티아는 GitHub 보다 공유 폴더(OneDrive - 휴롬/HuromHub/hutia_share/release_*/HuTIA_Setup_<판>.exe)에 먼저 올라온다.
+// 그 가운데 판 번호가 가장 큰 파일을 잡는다(0.6.1 > 0.6 > 0.5). _unsigned 같은 꼬리가 붙은 시험판은 뺀다.
+var hutiaFile = regexp.MustCompile(`(?i)^HuTIA_Setup_(\d+(?:\.\d+)*)\.exe$`)
+
+func hutiaShared() (path, ver string, size int64) {
+	var roots []string
+	for _, e := range []string{"OneDriveCommercial", "OneDrive"} {
+		if v := os.Getenv(e); v != "" {
+			roots = append(roots, v)
+		}
+	}
+	if m, _ := filepath.Glob(filepath.Join(os.Getenv("USERPROFILE"), "OneDrive - *")); len(m) > 0 {
+		roots = append(roots, m...)
+	}
+	seen := map[string]bool{}
+	for _, r := range roots {
+		if seen[strings.ToLower(r)] {
+			continue
+		}
+		seen[strings.ToLower(r)] = true
+		files, _ := filepath.Glob(filepath.Join(r, "HuromHub", "hutia_share", "release_*", "HuTIA_Setup_*.exe"))
+		for _, f := range files {
+			m := hutiaFile.FindStringSubmatch(filepath.Base(f))
+			if m == nil {
+				continue
+			}
+			if ver == "" || newerVer(m[1], ver) {
+				st, err := os.Stat(f)
+				if err != nil {
+					continue
+				}
+				path, ver, size = f, m[1], st.Size()
+			}
+		}
+	}
+	return
+}
+
+// 휴티아 줄을 공유 폴더 판으로 — GitHub 판보다 새것일 때만
+func hutiaPrefer(tag string) (path, ver string, size int64, ok bool) {
+	path, ver, size = hutiaShared()
+	return path, ver, size, path != "" && (tag == "" || newerVer(ver, tag))
+}
+
 func installedPath(exe string) string {
 	base := filepath.Join(os.Getenv("LOCALAPPDATA"), "Programs")
 	for _, p := range []string{filepath.Join(base, strings.TrimSuffix(exe, ".exe"), exe), filepath.Join(os.Getenv("ProgramFiles"), strings.TrimSuffix(exe, ".exe"), exe)} {
@@ -213,11 +259,14 @@ func routesStore(api func(string, http.HandlerFunc)) {
 			Size      int64  `json:"size"`
 			Pub       string `json:"pub"`
 			Installed bool   `json:"installed"`
+			Cur       string `json:"cur,omitempty"`    // 이 PC 에 깔린 버전(1.7.9)
+			Update    bool   `json:"update,omitempty"` // GitHub 쪽이 더 새 버전
 			Err       string `json:"err,omitempty"`
 			Soon      bool   `json:"soon,omitempty"`
 			Note      string `json:"note,omitempty"`   // 실패한 까닭 · 어떤 목록을 썼는지(단추는 켜 둔다)
 			Cached    bool   `json:"cached,omitempty"` // 지난번에 받은 목록
 			Direct    bool   `json:"direct,omitempty"` // 바로 받기 주소
+			Shared    bool   `json:"shared,omitempty"` // 공유 폴더 판(휴티아)
 		}
 		local := r.URL.Query().Get("local") != ""
 		out := make([]row, len(storeApps))
@@ -225,6 +274,22 @@ func routesStore(api func(string, http.HandlerFunc)) {
 		for i, a := range storeApps {
 			go func(i int, a storeApp) {
 				x := row{storeApp: a, Installed: installedPath(a.Exe) != ""}
+				if a.Repo == "HuLauncher" {
+					x.Installed, x.Cur = true, appVersion
+				} else if x.Installed {
+					x.Cur = regInstalledVer(a.Repo)
+				}
+				fin := func() {
+					if a.Repo == "HuTIA" {
+						if p, v, sz, ok := hutiaPrefer(x.Tag); ok {
+							x.Tag, x.Asset, x.Size, x.Pub, x.Shared, x.Soon, x.Err, x.Note, x.Direct = "v"+v, filepath.Base(p), sz, "", true, false, "", "", false
+						}
+					}
+					x.Update = x.Installed && x.Cur != "" && x.Tag != "" && newerVer(x.Tag, x.Cur)
+					if x.Shared && x.Installed && x.Cur == "" {
+						x.Update = true // 판 기록 없이 깔린 옛 휴티아 — 공유 폴더 최신판으로 바꾸게
+					}
+				}
 				fromCache := func() bool {
 					c, ok := cachedRelease(a.Repo)
 					if !ok {
@@ -241,9 +306,8 @@ func routesStore(api func(string, http.HandlerFunc)) {
 				}
 				if local {
 					// 처음 그림: 지난번 목록이 있으면 그것으로 단추를 먼저 켠다
-					if !fromCache() {
-						x.Tag = regInstalledVer(a.Repo)
-					}
+					fromCache()
+					fin()
 					out[i] = x
 					done <- true
 					return
@@ -259,7 +323,6 @@ func routesStore(api func(string, http.HandlerFunc)) {
 					} else {
 						as := directAsset(a.Repo)
 						x.Asset, x.Direct = as.Name, true
-						x.Tag = regInstalledVer(a.Repo)
 						x.Note = err.Error() + " · 바로 받기 주소로 받습니다"
 					}
 				} else if as := pickAsset(rel); as != nil {
@@ -267,6 +330,7 @@ func routesStore(api func(string, http.HandlerFunc)) {
 				} else {
 					x.Tag, x.Err = rel.Tag, "받을 파일이 없습니다"
 				}
+				fin()
 				out[i] = x
 				done <- true
 			}(i, a)
@@ -289,6 +353,17 @@ func routesStore(api func(string, http.HandlerFunc)) {
 		}
 		var as *ghAsset
 		rel, err := latestRelease(a.Repo)
+		if a.Repo == "HuTIA" {
+			tag := ""
+			if err == nil {
+				tag = rel.Tag
+			}
+			if p, v, _, ok := hutiaPrefer(tag); ok {
+				exec.Command("rundll32", "url.dll,FileProtocolHandler", p).Start()
+				js(w, map[string]any{"ok": true, "msg": "공유 폴더의 휴티아 " + v + " 설치 창을 띄웠습니다(처음엔 OneDrive 에서 받느라 조금 걸릴 수 있습니다)"})
+				return
+			}
+		}
 		if err == errNotReleased {
 			js(w, map[string]any{"err": "아직 올라온 설치 파일이 없습니다(준비 중)"})
 			return
@@ -335,6 +410,9 @@ func routesStore(api func(string, http.HandlerFunc)) {
 		// 설치 마법사 · 프로그램을 띄운다(사람이 [다음]을 누른다)
 		exec.Command("rundll32", "url.dll,FileProtocolHandler", dst).Start()
 		js(w, map[string]any{"ok": true, "msg": "설치 창을 띄웠습니다"})
+	})
+	api("/api/store/updateall", func(w http.ResponseWriter, r *http.Request) {
+		js(w, map[string]any{"ok": true, "res": updateAll()})
 	})
 	api("/api/store/run", func(w http.ResponseWriter, r *http.Request) {
 		var a struct{ Repo string }

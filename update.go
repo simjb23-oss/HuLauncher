@@ -14,7 +14,7 @@ import (
 	"time"
 )
 
-const appVersion = "1.7.8"
+const appVersion = "1.7.9"
 
 // "v1.4.1" > "1.4" 처럼 숫자 마디로 비교
 func newerVer(a, b string) bool {
@@ -140,28 +140,64 @@ func isRunning(exe string) bool {
 	return strings.Contains(strings.ToLower(string(out)), strings.ToLower(exe))
 }
 
-func updateOthers() {
+func updateOthers() { updateAll() }
+
+// 깔린 휴롬 프로그램 중 GitHub 쪽이 새것인 것을 조용히 설치한다(휴런처 자신은 뺀다). 결과를 사람이 읽을 줄로 돌려준다.
+func updateAll() []string {
+	var res []string
 	for _, a := range storeApps {
-		if a.Repo == "HuLauncher" || installedPath(a.Exe) == "" || isRunning(a.Exe) {
+		if a.Repo == "HuLauncher" || installedPath(a.Exe) == "" {
 			continue
 		}
 		cur := regInstalledVer(a.Repo)
 		r, err := latestRelease(a.Repo)
+		if a.Repo == "HuTIA" && cur != "" {
+			tag := ""
+			if err == nil {
+				tag = r.Tag
+			}
+			if p, v, _, ok := hutiaPrefer(tag); ok {
+				if !newerVer(v, cur) {
+					continue
+				}
+				if isRunning(a.Exe) {
+					res = append(res, a.Name+": 쓰는 중이라 건너뜀(끄고 다시)")
+					continue
+				}
+				if exec.Command(p, "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART").Run() != nil {
+					res = append(res, a.Name+": 설치 실패")
+				} else {
+					res = append(res, a.Name+": "+cur+" → "+v)
+				}
+				continue
+			}
+		}
 		if err != nil || cur == "" || !newerVer(r.Tag, cur) {
+			continue
+		}
+		if isRunning(a.Exe) {
+			res = append(res, a.Name+": 쓰는 중이라 건너뜀(끄고 다시)")
 			continue
 		}
 		as := pickAsset(r)
 		if as == nil || !strings.HasSuffix(strings.ToLower(as.Name), "_setup.exe") {
+			res = append(res, a.Name+": 설치 파일이 없음")
 			continue
 		}
 		dst := filepath.Join(os.TempDir(), a.Repo+"_Setup_"+strings.TrimPrefix(r.Tag, "v")+".exe")
 		if downloadTo(as, dst) != nil {
+			res = append(res, a.Name+": 받지 못함")
 			continue
 		}
 		c := exec.Command(dst, "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART")
-		c.Run()
+		if c.Run() != nil {
+			res = append(res, a.Name+": 설치 실패")
+		} else {
+			res = append(res, a.Name+": "+cur+" → "+strings.TrimPrefix(r.Tag, "v"))
+		}
 		os.Remove(dst)
 	}
+	return res
 }
 
 func downloadTo(as *ghAsset, dst string) error {
