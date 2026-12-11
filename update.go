@@ -14,7 +14,7 @@ import (
 	"time"
 )
 
-const appVersion = "1.8.2"
+const appVersion = "1.8.3"
 
 // "v1.4.1" > "1.4" 처럼 숫자 마디로 비교
 func newerVer(a, b string) bool {

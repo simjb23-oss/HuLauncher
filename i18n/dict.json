@@ -1826,5 +1826,13 @@
  "3D 설계 · 곡면 · 도면 · 원액기 부품 (설치 파일이 커서 받는 데 몇 분 걸립니다)": {
   "en": "3D design · surfaces · drawings · juicer parts (large installer, takes a few minutes to download)",
   "zh": "3D 设计 · 曲面 · 图纸 · 原汁机零件（安装文件较大，下载需要几分钟）"
+ },
+ "휴프린트 미니": {
+  "en": "HuPrint mini",
+  "zh": "休打印 迷你"
+ },
+ "유다오 블루투스 미니 프린터 · 로그인 없이 인쇄": {
+  "en": "Youdao Bluetooth mini printer · print without login",
+  "zh": "有道蓝牙迷你打印机 · 无需登录即可打印"
  }
 }

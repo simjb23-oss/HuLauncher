@@ -34,6 +34,7 @@ var storeApps = []storeApp{
 	{"HuHangul", "휴한글", "한글 hwp · hwpx 열기 · 글자 고치기", "HuHangul.exe"},
 	{"HuPDF", "휴PDF", "PDF 합치기 · 나누기 · 글자 고치기 · 서명 · 도장", "HuPDF.exe"},
 	{"HuPrinter", "휴프린터", "회사 프린터 한 번에 연결 · 네트워크 프린터 찾기", "HuPrinter.exe"},
+	{"HuPrint", "휴프린트 미니", "유다오 블루투스 미니 프린터 · 로그인 없이 인쇄", "HuPrint.exe"},
 	{"HuTIA", "휴티아", "3D 설계 · 곡면 · 도면 · 원액기 부품 (설치 파일이 커서 받는 데 몇 분 걸립니다)", "HuTIA.exe"},
 }
 
