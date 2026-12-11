@@ -86,3 +86,21 @@ func TestHutiaShared(t *testing.T) {
 		t.Fatal("GitHub 0.7 이 더 새것이면 GitHub")
 	}
 }
+
+// Claude 엔진 줄(1.8.0): 목록 끝에 붙고, 깔린 판 · 최신판을 읽는다(HULIVE=1)
+func TestClaudeRowLive(t *testing.T) {
+	if os.Getenv("HULIVE") == "" {
+		t.Skip()
+	}
+	mux := http.NewServeMux()
+	routesStore(func(p string, f http.HandlerFunc) { mux.HandleFunc(p, f) })
+	rec := httptest.NewRecorder()
+	mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/store", nil))
+	var rows []map[string]any
+	json.Unmarshal(rec.Body.Bytes(), &rows)
+	last := rows[len(rows)-1]
+	if last["repo"] != claudeKey {
+		t.Fatalf("끝 줄이 Claude 엔진이 아님: %v", last["repo"])
+	}
+	t.Logf("Claude 엔진 이 PC=%v 최신=%v 깔림=%v 업데이트=%v 길=%s", last["cur"], last["tag"], last["installed"], last["update"], claudePath())
+}

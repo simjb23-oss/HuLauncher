@@ -335,9 +335,30 @@ func routesStore(api func(string, http.HandlerFunc)) {
 				done <- true
 			}(i, a)
 		}
+		// Claude 엔진 줄(1.8.0) — GitHub 가 아니라 이 PC 의 claude --version · npm 등록부 최신판
+		cl := make(chan row, 1)
+		go func() {
+			x := row{storeApp: claudeApp, Asset: "install.ps1"}
+			if p := claudePath(); p != "" {
+				x.Installed, x.Cur = true, claudeVer(p)
+			}
+			if c, ok := cachedRelease(claudeKey); ok {
+				x.Tag = c.Rel.Tag
+			}
+			if !local {
+				if t, err := claudeLatest(); err == nil {
+					x.Tag = t
+				} else if x.Tag == "" {
+					x.Note = err.Error()
+				}
+			}
+			x.Update = x.Installed && x.Cur != "" && x.Tag != "" && newerVer(x.Tag, x.Cur)
+			cl <- x
+		}()
 		for range storeApps {
 			<-done
 		}
+		out = append(out, <-cl)
 		js(w, out)
 	})
 	api("/api/store/install", func(w http.ResponseWriter, r *http.Request) {
