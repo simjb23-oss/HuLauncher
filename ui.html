@@ -340,13 +340,12 @@ V.timer=()=>{
 V.ladder=()=>{
  const S=JSON.parse(localStorage.ladder2||'{}');
  const COL=['#ff5b4f','#ff9f1c','#7cc242','#8e5bd6','#ff4f8b','#f7c600','#4c6ef5','#ff8a65','#20b58a','#c2185b','#ffb020','#00a3c4'];
- const FR=['사과','오렌지','키위','포도','딸기','레몬','블루베리','복숭아','멜론','자두','망고','라임'];
  const css=`<style id="lgCss">
- .lg-wrap{--ink:#1d1b18;--sub:#6b655c;--cream:#fff8ea;--lime:#c6f36b;--org:#ff9f1c;--hd:4px 4px 0 var(--ink);max-width:1080px;color:var(--ink);word-break:keep-all}
- .lg-hero{position:relative;border:3px solid var(--ink);border-radius:20px;background:var(--lime);box-shadow:var(--hd);padding:16px 20px;display:flex;align-items:center;gap:14px;overflow:hidden}
+ .lg-wrap{--ink:#1d1b18;--sub:#6b655c;--cream:#fff8ea;--lime:#c6f36b;--org:#ff9f1c;--gin:#ffd98a;--hd:4px 4px 0 var(--ink);max-width:1080px;color:var(--ink);word-break:keep-all}
+ .lg-hero{position:relative;border:3px solid var(--ink);border-radius:20px;background:var(--gin);box-shadow:var(--hd);padding:16px 20px;display:flex;align-items:center;gap:14px;overflow:hidden}
  .lg-hero:after{content:'';position:absolute;right:-30px;top:-40px;width:180px;height:180px;border-radius:50%;background:repeating-conic-gradient(#fff8 0 15deg,transparent 15deg 30deg);opacity:.55}
  .lg-logo{width:48px;height:48px;border:3px solid var(--ink);border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;position:relative;z-index:1}
- .lg-logo b{width:26px;height:26px;border:2.5px solid var(--ink);border-radius:50%;background:var(--org);position:relative}
+ .lg-logo b{width:26px;height:24px;border:2.5px solid var(--ink);border-radius:46% 54% 44% 56%/52% 46% 54% 48%;background:#e9b86a;position:relative}
  .lg-logo b:after{content:'';position:absolute;left:8px;top:-9px;width:9px;height:6px;border:2px solid var(--ink);border-radius:60% 0;background:#7cc242;transform:rotate(-20deg)}
  .lg-hero h1{margin:0;font-size:24px;font-weight:900;letter-spacing:-.5px;position:relative;z-index:1}
  .lg-hero p{margin:0;font-size:13px;font-weight:600;position:relative;z-index:1}
@@ -368,30 +367,33 @@ V.ladder=()=>{
  .lg-stage{border:3px solid var(--ink);border-radius:16px;background:var(--cream);background-image:radial-gradient(#f1e3c4 1.4px,transparent 1.6px);background-size:16px 16px;padding:10px 0 14px;position:relative;overflow:hidden}
  .lg-row{display:grid;position:relative;z-index:2}
  .lg-p{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;user-select:none;padding-top:6px}
+ .lg-p .fr{transform:scale(1.45);transform-origin:50% 100%;margin-top:14px}
  .lg-p:hover .fr{animation:lgJump .45s ease-in-out infinite}
  .lg-p.done .fr{opacity:.25;filter:grayscale(1)}
  .lg-tag{font-size:12.5px;font-weight:800;border:2px solid var(--ink);border-radius:8px;padding:0 8px;background:#fff;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
  .lg-tag small{display:block;font-size:10px;color:var(--sub);font-weight:700;margin-top:-3px}
  .fr{position:relative;width:34px;height:40px}
  .fr>i{position:absolute;display:block}
- .fr .bd{left:2px;top:8px;width:30px;height:28px;border:2.5px solid var(--ink);border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 32% 30%,#fff9 0 4px,transparent 5px),var(--c)}
- .fr .lf{left:16px;top:0;width:12px;height:8px;border:2px solid var(--ink);border-radius:70% 0 70% 0;background:#7cc242}
- .fr .st{left:15px;top:3px;width:3px;height:7px;background:var(--ink);border-radius:2px}
- .fr .ey{top:20px;width:4px;height:5px;border-radius:2px;background:var(--ink)}.fr .ey.l{left:11px}.fr .ey.r{left:19px}
- .fr .ck{top:26px;width:5px;height:3px;border-radius:50%;background:#ff7a9a;opacity:.8}.fr .ck.l{left:7px}.fr .ck.r{left:22px}
+ .fr .bd{left:3px;top:9px;width:28px;height:27px;border:2.5px solid var(--ink);border-radius:46% 54% 44% 56%/52% 46% 54% 48%;background:radial-gradient(circle at 34% 28%,#fff7 0 3px,transparent 4px),repeating-linear-gradient(170deg,transparent 0 6px,#c98f3c55 6px 7.5px),#e9b86a}
+ .fr .k1,.fr .k2{border:2.5px solid var(--ink);background:#e9b86a;border-radius:50%}.fr .k1{left:-3px;top:12px;width:11px;height:12px}.fr .k2{left:24px;top:7px;width:12px;height:11px;border-radius:55% 45% 50% 50%}
+ .fr .sc{left:4px;top:27px;width:26px;height:6px;border:2px solid var(--ink);border-radius:3px;background:var(--c)}
+ .fr .lf{left:17px;top:-1px;width:8px;height:9px;border:2px solid var(--ink);border-radius:80% 0 80% 0;background:#7cc242}
+ .fr .st{left:14px;top:1px;width:3px;height:10px;background:#5a9e2a;border-radius:2px}
+ .fr .ey{top:17px;width:4px;height:5px;border-radius:2px;background:var(--ink)}.fr .ey.l{left:11px}.fr .ey.r{left:19px}
+ .fr .ck{top:22px;width:5px;height:3px;border-radius:50%;background:#ff7a9a;opacity:.8}.fr .ck.l{left:7px}.fr .ck.r{left:22px}
  .fr .lg1,.fr .lg2{top:34px;width:4px;height:6px;background:var(--ink);border-radius:2px}.fr .lg1{left:10px}.fr .lg2{left:20px}
- @keyframes lgJump{50%{transform:translateY(-5px)}}
+ @keyframes lgJump{50%{transform:scale(1.45) translateY(-4px)}}
  .lg-mid{position:relative}
  .lg-cv{display:block}
  .lg-ag{position:absolute;left:0;top:0;z-index:4;pointer-events:none}
- .lg-ag .fr{position:absolute;transform:translate(-50%,-75%) scale(.95)}
+ .lg-ag .fr{position:absolute;transform:translate(-50%,-75%) scale(1.25)}
  .lg-ag .fr .bd{animation:lgWob .3s ease-in-out infinite alternate}
  .lg-ag .fr .lg1{animation:lgStep .3s steps(2) infinite}.lg-ag .fr .lg2{animation:lgStep .3s steps(2) .15s infinite}
  @keyframes lgWob{to{transform:rotate(8deg)}}@keyframes lgStep{50%{height:2px}}
  .lg-r{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}
  .cup{position:relative;width:62px;height:64px;background:var(--ink);clip-path:polygon(0 0,100% 0,88% 100%,12% 100%)}
  .cup .in{position:absolute;inset:0 3px 3px;background:#fff;clip-path:polygon(0 0,100% 0,88.5% 100%,11.5% 100%);overflow:hidden}
- .cup .liq{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--c,#ddd);transition:height 1s cubic-bezier(.3,.9,.3,1);box-shadow:inset 0 3px 0 rgba(0,0,0,.18)}
+ .cup .liq{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#f2b84b,#d98c1f);transition:height 1s cubic-bezier(.3,.9,.3,1);box-shadow:inset 0 3px 0 rgba(0,0,0,.18)}
  .cup .liq:after{content:'';position:absolute;left:12px;top:8px;width:6px;height:6px;border-radius:50%;background:#fff9;box-shadow:16px 8px 0 -1px #fff9,26px 2px 0 0 #fff7}
  .cup .q{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:22px;color:#c9bfae}
  .lg-r.open .cup .liq{height:16%}.lg-r.open .cup .q{display:none}
@@ -409,9 +411,9 @@ V.ladder=()=>{
  @keyframes lgFall{to{transform:translateY(540px) rotate(300deg);opacity:0}}
  @media (max-width:760px){.lg-set{grid-template-columns:1fr}.lg-tag{max-width:58px;padding:0 4px}.lg-tag small{display:none}.cup{width:44px;height:50px}.lbl{font-size:11.5px}}
  </style>`;
- const fig=i=>`<div class="fr" style="--c:${COL[i%12]}"><i class="lg1"></i><i class="lg2"></i><i class="st"></i><i class="lf"></i><i class="bd"></i><i class="ey l"></i><i class="ey r"></i><i class="ck l"></i><i class="ck r"></i></div>`;
+ const fig=i=>`<div class="fr" style="--c:${COL[i%12]}"><i class="lg1"></i><i class="lg2"></i><i class="st"></i><i class="lf"></i><i class="k1"></i><i class="k2"></i><i class="bd"></i><i class="sc"></i><i class="ey l"></i><i class="ey r"></i><i class="ck l"></i><i class="ck r"></i></div>`;
  const q=s=>(s||'').replace(/"/g,'&quot;');
- $('#main').innerHTML=css+`<div class="lg-wrap"><div class="lg-hero"><div class="lg-logo"><b></b></div><div><h1>휴사다리</h1><p>과일이 사다리를 타고 내려갑니다. 누구 컵에 즙이 찰까요?</p></div></div>
+ $('#main').innerHTML=css+`<div class="lg-wrap"><div class="lg-hero"><div class="lg-logo"><b></b></div><div><h1>휴사다리</h1><p>생강이 사다리를 타고 내려갑니다. 누구 잔에 생강차가 가득 찰까요?</p></div></div>
  <div class="lg-card"><div class="lg-set">
   <div><div class="lg-lbl">참가자 (2~12명, 쉼표로)</div><input class="lg-in" id="lgN" placeholder="준보, 철중, 원빈, 두팔" value="${q(S.n)}"></div>
   <div><div class="lg-lbl">결과 (비우면 당첨 1 · 나머지 꽝)</div><input class="lg-in" id="lgR" placeholder="커피 쏘기, 꽝, 꽝, 꽝" value="${q(S.r)}"></div>
@@ -446,7 +448,7 @@ V.ladder=()=>{
  window.lgMake=()=>{if(L&&L.walking)return;const n=split($('#lgN').value).map(esc);let r=split($('#lgR').value).map(esc);
   if(n.length<2||n.length>12)return toast('참가자는 2~12명으로 적어 주세요');
   if(new Set(n).size!=n.length)return toast('같은 이름이 있습니다. 구분되게 적어 주세요');
-  let note='과일을 누르면 내려갑니다';
+  let note='생강을 누르면 내려갑니다';
   if(!r.length)r=['당첨',...Array(n.length-1).fill('꽝')];
   if(r.length<n.length)r=r.concat(Array(n.length-r.length).fill('꽝'));
   if(r.length>n.length){note=`결과가 ${r.length}개라 앞 ${n.length}개만 씁니다`;r=r.slice(0,n.length)}
@@ -456,7 +458,7 @@ V.ladder=()=>{
   L={n,r,rows,rung,shown:n.map(()=>false),busy:n.map(()=>false),walking:false};
   const cols=`grid-template-columns:repeat(${n.length},1fr)`;
   $('#lgBoard').innerHTML=`<div class="lg-card"><div class="lg-hd"><h2>사다리 · ${n.length}명</h2><span class="note">${note}</span><span class="lg-cnt" id="lgCnt"></span><button class="lg-btn lm" id="lgAll" onclick="lgAll()">모두 공개</button><button class="lg-btn" id="lgCp" onclick="lgCopy()" disabled>결과 복사</button><button class="lg-btn" onclick="lgMake()">다시 섞기</button></div>
-  <div class="lg-stage" id="lgStage"><div class="lg-row" style="${cols}">${n.map((s,i)=>`<div class="lg-p" id="lgP${i}" onclick="lgGo(${i})" title="${s}">${fig(i)}<span class="lg-tag">${s}<small>${FR[i%12]}</small></span></div>`).join('')}</div>
+  <div class="lg-stage" id="lgStage"><div class="lg-row" style="${cols}">${n.map((s,i)=>`<div class="lg-p" id="lgP${i}" onclick="lgGo(${i})" title="${s}">${fig(i)}<span class="lg-tag">${s}</span></div>`).join('')}</div>
   <div class="lg-mid"><canvas id="lgC" class="lg-cv"></canvas><div class="lg-ag" id="lgAg"></div></div>
   <div class="lg-row" style="${cols}">${r.map((_,j)=>`<div class="lg-r" id="lgR${j}"><i class="straw"></i><div class="cup"><div class="in"><div class="liq"></div><div class="q">?</div></div></div><div class="lbl"></div></div>`).join('')}</div></div>
   <div class="lg-out" id="lgOut"></div></div>`;
