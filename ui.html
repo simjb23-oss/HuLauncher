@@ -338,44 +338,82 @@ V.timer=()=>{
 
 /* ── 휴사다리 ── */
 V.ladder=()=>{
- const S=JSON.parse(localStorage.ladder||'{}');
- $('#main').innerHTML=`<h1>${icon('ladder',36)}휴사다리</h1><p class="lead">회사 사람들끼리 내기할 때 쓰는 사다리 타기입니다. 이름과 결과를 적고 [사다리 만들기]를 누르세요. 결과는 가려져 있다가 이름을 누르면 길을 따라 내려가며 나옵니다.</p>
- <div class="card" style="padding:14px 16px"><div class="row" style="align-items:flex-start;gap:14px;flex-wrap:wrap">
- <div style="flex:1;min-width:220px"><div class="muted" style="margin-bottom:6px">참가자 (쉼표나 줄바꿈으로 구분, 2~12명)</div><textarea id="lgN" rows="3" style="width:100%" placeholder="준보, 철중, 원빈, 두팔">${S.n||''}</textarea></div>
- <div style="flex:1;min-width:220px"><div class="muted" style="margin-bottom:6px">결과 (비우면 「당첨 1 · 나머지 꽝」)</div><textarea id="lgR" rows="3" style="width:100%" placeholder="커피 쏘기, 꽝, 꽝, 꽝">${S.r||''}</textarea></div></div>
- <div class="row" style="margin-top:10px"><button class="btn pri" onclick="lgMake()">사다리 만들기</button><button class="btn" id="lgAll" onclick="lgAll()" disabled>모두 공개</button><button class="btn ghost" id="lgCp" onclick="lgCopy()" disabled>결과 복사</button><span class="muted" id="lgMsg"></span></div></div>
- <div class="card" style="padding:14px;overflow:auto"><canvas id="lgC" width="10" height="10" style="display:block;margin:0 auto;cursor:pointer"></canvas></div>
- <div id="lgOut"></div>`;
+ const S=JSON.parse(localStorage.ladder2||'{}');
+ const COL=['#FF5A5F','#3B82F6','#10B981','#F59E0B','#8B5CF6','#EC4899','#06B6D4','#84CC16','#F97316','#6366F1','#14B8A6','#E11D48'];
+ const css=`<style id="lgCss">
+ .lg-wrap{max-width:1000px}
+ .lg-set{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ .lg-set textarea{width:100%;border-radius:12px;padding:10px 12px;font-size:14px;resize:vertical}
+ .lg-lbl{font-size:12px;font-weight:700;color:#6B7280;margin:0 0 6px 2px;letter-spacing:.2px}
+ .lg-quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+ .lg-quick button{border:1px solid #E5E7EB;background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer;color:#374151}
+ .lg-quick button:hover{background:#F3F4F6}
+ .lg-board{position:relative;margin-top:16px;border-radius:22px;padding:22px 10px 26px;background:linear-gradient(160deg,#1F2A44 0%,#2D1B4E 100%);box-shadow:0 18px 40px rgba(31,42,68,.25);overflow:hidden}
+ .lg-board:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 0%,rgba(255,255,255,.12),transparent 45%),radial-gradient(circle at 90% 100%,rgba(255,200,80,.12),transparent 40%);pointer-events:none}
+ .lg-row{display:flex;justify-content:space-around;position:relative;z-index:2}
+ .lg-p{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;width:100px;transition:transform .15s}
+ .lg-p:hover{transform:translateY(-3px)}
+ .lg-av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 6px 14px rgba(0,0,0,.35)}
+ .lg-p.done .lg-av{opacity:.45}
+ .lg-nm{color:#fff;font-weight:700;font-size:13px;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .lg-cv{display:block;margin:8px auto 6px;position:relative;z-index:1}
+ .lg-r{width:100px;height:64px;perspective:600px}
+ .lg-card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+ .lg-r.open .lg-card{transform:rotateY(180deg)}
+ .lg-f,.lg-b{position:absolute;inset:0 6px;border-radius:14px;display:grid;place-items:center;backface-visibility:hidden;font-weight:800;text-align:center;padding:4px;font-size:13px;line-height:1.2}
+ .lg-f{background:linear-gradient(135deg,#FCD34D,#F59E0B);color:#7C2D12;font-size:22px;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+ .lg-b{transform:rotateY(180deg);background:#fff;color:#111827;box-shadow:0 6px 14px rgba(0,0,0,.3);border:3px solid var(--c)}
+ .lg-b.win{background:linear-gradient(135deg,#FFF7ED,#FFE4E6)}
+ .lg-b small{display:block;font-size:11px;font-weight:700;color:var(--c);margin-top:2px}
+ .lg-bar{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
+ .lg-res{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+ .lg-chip{border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px;background:#fff;border:2px solid var(--c);color:#111827}
+ .lg-chip b{color:var(--c)}
+ .lg-cf{position:absolute;width:8px;height:12px;top:-12px;z-index:5;border-radius:2px;animation:lgFall 1.8s ease-in forwards}
+ @keyframes lgFall{to{transform:translateY(560px) rotate(540deg);opacity:0}}
+ </style>`;
+ $('#main').innerHTML=css+`<div class="lg-wrap"><h1>${icon('ladder',36)}휴사다리</h1><p class="lead">내기할 때 쓰는 사다리 타기입니다. 이름을 누르면 말이 내려가고 결과 카드가 뒤집힙니다.</p>
+ <div class="card" style="padding:16px 18px"><div class="lg-set">
+  <div><div class="lg-lbl">참가자 · 쉼표나 줄바꿈 (2~12명)</div><textarea id="lgN" rows="2" placeholder="준보, 철중, 원빈, 두팔">${S.n||''}</textarea></div>
+  <div><div class="lg-lbl">결과 · 비우면 「당첨 1 · 나머지 꽝」</div><textarea id="lgR" rows="2" placeholder="커피 쏘기, 꽝, 꽝, 꽝">${S.r||''}</textarea>
+  <div class="lg-quick"><button onclick="lgQ('커피 쏘기')">☕ 커피 쏘기</button><button onclick="lgQ('점심 쏘기')">🍱 점심 쏘기</button><button onclick="lgQ('간식 사기')">🍩 간식 사기</button><button onclick="lgQ('청소 당번')">🧹 청소 당번</button></div></div></div>
+  <div class="lg-bar"><button class="btn pri" onclick="lgMake()">🪜 사다리 만들기</button><button class="btn" id="lgAll" onclick="lgAll()" disabled>모두 공개</button><button class="btn ghost" id="lgCp" onclick="lgCopy()" disabled>결과 복사</button><span class="muted" id="lgMsg"></span></div></div>
+ <div id="lgBoard"></div><div class="lg-res" id="lgOut"></div></div>`;
  const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
  const split=s=>s.split(/[,\n，]/).map(x=>x.trim()).filter(Boolean);
- const COL=['#E0413A','#1E78E6','#12A36B','#E08600','#7A4BE6','#D6336C','#0C8599','#5FA800','#9C36B5','#F76707','#364FC7','#2B8A3E'];
- let L=null;
- const geo=()=>{const n=L.n.length,W=Math.max(110,Math.min(150,900/n)),top=46,h=360;return{n,W,top,h,x:i=>W/2+i*W,y:r=>top+(r+.5)*h/L.rows,cw:n*W,ch:top+h+46}};
- const path=i=>{const g=geo();let c=i;const pts=[[g.x(c),g.top]];for(let r=0;r<L.rows;r++){const y=g.y(r);if(L.rung[r][c]){pts.push([g.x(c),y],[g.x(c+1),y]);c++}else if(c>0&&L.rung[r][c-1]){pts.push([g.x(c),y],[g.x(c-1),y]);c--}}pts.push([g.x(c),g.top+g.h]);return{pts,end:c}};
- const draw=(anim)=>{const g=geo(),cv=$('#lgC'),k=devicePixelRatio||1;cv.width=g.cw*k;cv.height=g.ch*k;cv.style.width=g.cw+'px';cv.style.height=g.ch+'px';const x=cv.getContext('2d');x.scale(k,k);
-  x.font='600 14px system-ui';x.textAlign='center';x.lineCap='round';
-  x.strokeStyle='#C9CED6';x.lineWidth=3;for(let i=0;i<g.n;i++){x.beginPath();x.moveTo(g.x(i),g.top);x.lineTo(g.x(i),g.top+g.h);x.stroke()}
+ const isLose=s=>/^꽝|통과|패스|없음$/.test(s);
+ let L=null,busy=false;
+ window.lgQ=w=>{const n=split($('#lgN').value).length||4;$('#lgR').value=[w,...Array(Math.max(1,n-1)).fill('꽝')].join(', ')};
+ const geo=()=>{const n=L.n.length,bw=$('#lgBoard').clientWidth-20,W=bw/n,h=Math.max(300,Math.min(420,L.rows*26));return{n,W,h,x:i=>W/2+i*W,y:r=>14+(r+.5)*(h-28)/L.rows,cw:bw}};
+ const path=i=>{let c=i;const g=geo(),p=[[g.x(c),0]];for(let r=0;r<L.rows;r++){const y=g.y(r);if(L.rung[r][c]){p.push([g.x(c),y],[g.x(c+1),y]);c++}else if(c>0&&L.rung[r][c-1]){p.push([g.x(c),y],[g.x(c-1),y]);c--}}p.push([g.x(c),g.h]);return{p,end:c}};
+ const along=(p,t)=>{let tot=0;const sg=[];for(let s=1;s<p.length;s++){const l=Math.hypot(p[s][0]-p[s-1][0],p[s][1]-p[s-1][1]);sg.push(l);tot+=l}let left=tot*t,out=[p[0]];for(let s=1;s<p.length;s++){if(left>=sg[s-1]){out.push(p[s]);left-=sg[s-1]}else{const f=sg[s-1]?left/sg[s-1]:0;out.push([p[s-1][0]+(p[s][0]-p[s-1][0])*f,p[s-1][1]+(p[s][1]-p[s-1][1])*f]);break}}return out};
+ const draw=an=>{const g=geo(),cv=$('#lgC'),k=devicePixelRatio||1;cv.width=g.cw*k;cv.height=g.h*k;cv.style.width=g.cw+'px';cv.style.height=g.h+'px';const x=cv.getContext('2d');x.scale(k,k);x.lineCap='round';x.lineJoin='round';
+  x.strokeStyle='rgba(255,255,255,.28)';x.lineWidth=6;for(let i=0;i<g.n;i++){x.beginPath();x.moveTo(g.x(i),0);x.lineTo(g.x(i),g.h);x.stroke()}
   for(let r=0;r<L.rows;r++)for(let c=0;c<g.n-1;c++)if(L.rung[r][c]){x.beginPath();x.moveTo(g.x(c),g.y(r));x.lineTo(g.x(c+1),g.y(r));x.stroke()}
-  L.n.forEach((s,i)=>{x.fillStyle=L.done[i]?COL[i%12]:'#333';x.fillText(s,g.x(i),g.top-16)});
-  L.r.forEach((s,j)=>{const who=L.shown.findIndex((d,i)=>d&&L.end[i]==j);x.fillStyle=who>=0?COL[who%12]:'#9AA5B1';x.fillText(who>=0?s:'?',g.x(j),g.top+g.h+28)});
-  L.done.forEach((d,i)=>{if(!d)return;const p=L.p[i].pts;const lim=anim&&anim.i==i?anim.t:1;let tot=0;const seg=[];for(let s=1;s<p.length;s++){const l=Math.hypot(p[s][0]-p[s-1][0],p[s][1]-p[s-1][1]);seg.push(l);tot+=l}
-   let left=tot*lim;x.strokeStyle=COL[i%12];x.lineWidth=5;x.beginPath();x.moveTo(p[0][0],p[0][1]);for(let s=1;s<p.length&&left>0;s++){const f=Math.min(1,left/seg[s-1]);x.lineTo(p[s-1][0]+(p[s][0]-p[s-1][0])*f,p[s-1][1]+(p[s][1]-p[s-1][1])*f);left-=seg[s-1]}x.stroke()})};
- const go1=i=>new Promise(ok=>{if(L.done[i])return ok();L.done[i]=true;const t0=performance.now(),D=1400;const f=now=>{const t=Math.min(1,(now-t0)/D);draw({i,t});if(t<1)requestAnimationFrame(f);else{L.shown[i]=true;draw();show();ok()}};requestAnimationFrame(f)});
- const show=()=>{const rows=L.n.map((s,i)=>L.shown[i]?`<tr><td style="color:${COL[i%12]};font-weight:700">${s}</td><td>→</td><td><b>${L.r[L.end[i]]}</b></td></tr>`:'').join('');$('#lgOut').innerHTML=rows?`<div class="card" style="padding:12px 16px;max-width:420px"><table>${rows}</table></div>`:'';$('#lgCp').disabled=!L.shown.some(Boolean)};
- window.lgMake=()=>{const n=split($('#lgN').value);let r=split($('#lgR').value);
+  const run=(i,t)=>{const q=along(L.P[i].p,t),c=COL[i%12];x.save();x.shadowColor=c;x.shadowBlur=14;x.strokeStyle=c;x.lineWidth=6;x.beginPath();x.moveTo(q[0][0],q[0][1]);q.forEach(v=>x.lineTo(v[0],v[1]));x.stroke();x.restore();return q[q.length-1]};
+  L.shown.forEach((d,i)=>{if(d)run(i,1)});
+  if(an){const e=run(an.i,an.t),c=COL[an.i%12];x.fillStyle='#fff';x.beginPath();x.arc(e[0],e[1],13,0,7);x.fill();x.fillStyle=c;x.beginPath();x.arc(e[0],e[1],10,0,7);x.fill();x.fillStyle='#fff';x.font='800 11px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText(L.n[an.i].slice(0,1),e[0],e[1]+.5)}};
+ const confetti=()=>{const b=$('#lgBoard .lg-board');for(let k=0;k<60;k++){const d=document.createElement('i');d.className='lg-cf';d.style.left=rnd(100)+'%';d.style.background=COL[rnd(12)];d.style.animationDelay=(rnd(500)/1000)+'s';b.appendChild(d);setTimeout(()=>d.remove(),2600)}};
+ const go1=i=>new Promise(ok=>{if(L.shown[i]||L.busy[i])return ok();L.busy[i]=true;$('#lgP'+i).classList.add('done');const t0=performance.now(),D=1700;
+  const f=now=>{const t=Math.min(1,(now-t0)/D);draw({i,t:t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2});if(t<1)requestAnimationFrame(f);else{L.shown[i]=true;draw();const j=L.end[i],r=$('#lgR'+j);r.style.setProperty('--c',COL[i%12]);r.querySelector('.lg-b').innerHTML=`${L.r[j]}<small>${L.n[i]}</small>`;r.querySelector('.lg-b').classList.toggle('win',!isLose(L.r[j]));r.classList.add('open');if(!isLose(L.r[j]))confetti();show();ok()}};requestAnimationFrame(f)});
+ const show=()=>{$('#lgOut').innerHTML=L.n.map((s,i)=>L.shown[i]?`<span class="lg-chip" style="--c:${COL[i%12]}"><b>${s}</b> → ${L.r[L.end[i]]}${isLose(L.r[L.end[i]])?'':' 🎉'}</span>`:'').join('');$('#lgCp').disabled=!L.shown.some(Boolean)};
+ const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ window.lgMake=()=>{const n=split($('#lgN').value).map(esc);let r=split($('#lgR').value).map(esc);
   if(n.length<2||n.length>12)return toast('참가자는 2~12명으로 적어 주세요');
   if(new Set(n).size!=n.length)return toast('같은 이름이 있습니다. 구분되게 적어 주세요');
   if(!r.length)r=['당첨',...Array(n.length-1).fill('꽝')];
   if(r.length<n.length)r=r.concat(Array(n.length-r.length).fill('꽝'));
-  if(r.length>n.length){$('#lgMsg').textContent=`결과가 ${r.length}개라 앞 ${n.length}개만 씁니다`;r=r.slice(0,n.length)}else $('#lgMsg').textContent='이름을 누르거나 [모두 공개]를 누르세요';
-  localStorage.ladder=JSON.stringify({n:$('#lgN').value,r:$('#lgR').value});
+  if(r.length>n.length){$('#lgMsg').textContent=`결과가 ${r.length}개라 앞 ${n.length}개만 씁니다`;r=r.slice(0,n.length)}else $('#lgMsg').textContent='이름을 눌러 보세요';
+  localStorage.ladder2=JSON.stringify({n:$('#lgN').value,r:$('#lgR').value});
   for(let i=r.length-1;i>0;i--){const j=rnd(i+1);[r[i],r[j]]=[r[j],r[i]]}
-  const rows=Math.max(8,n.length*3),rung=[];for(let k=0;k<rows;k++){const row=Array(n.length-1).fill(false);for(let c=0;c<n.length-1;c++)if(!(c>0&&row[c-1])&&rnd(100)<45)row[c]=true;rung.push(row)}
-  L={n,r,rows,rung,done:n.map(()=>false),shown:n.map(()=>false)};L.p=n.map((_,i)=>path(i));L.end=L.p.map(p=>p.end);
-  $('#lgAll').disabled=false;draw();show()};
- window.lgAll=async()=>{if(!L)return;$('#lgAll').disabled=true;for(let i=0;i<L.n.length;i++)await go1(i);$('#lgAll').disabled=false};
- window.lgCopy=()=>{if(!L)return;const t=L.n.map((s,i)=>L.shown[i]?`${s} → ${L.r[L.end[i]]}`:`${s} → (아직)`).join('\n');navigator.clipboard.writeText('[휴사다리 결과]\n'+t).then(()=>toast('결과를 복사했습니다'))};
- $('#lgC').onclick=e=>{if(!L)return;const g=geo(),b=e.target.getBoundingClientRect(),mx=e.clientX-b.left,i=Math.floor(mx/g.W);if(i>=0&&i<L.n.length)go1(i)};
+  const rows=Math.max(10,n.length*3),rung=[];for(let k=0;k<rows;k++){const row=Array(n.length-1).fill(false);for(let c=0;c<n.length-1;c++)if(!(c>0&&row[c-1])&&rnd(100)<42)row[c]=true;rung.push(row)}
+  L={n,r,rows,rung,shown:n.map(()=>false),busy:n.map(()=>false)};
+  $('#lgBoard').innerHTML=`<div class="lg-board"><div class="lg-row">${n.map((s,i)=>`<div class="lg-p" id="lgP${i}" onclick="lgGo(${i})"><div class="lg-av" style="background:${COL[i%12]}">${s.slice(0,1)}</div><div class="lg-nm">${s}</div></div>`).join('')}</div><canvas id="lgC" class="lg-cv"></canvas><div class="lg-row">${r.map((_,j)=>`<div class="lg-r" id="lgR${j}"><div class="lg-card"><div class="lg-f">?</div><div class="lg-b"></div></div></div>`).join('')}</div></div>`;
+  L.P=n.map((_,i)=>path(i));L.end=L.P.map(p=>p.end);$('#lgAll').disabled=false;draw();show()};
+ window.lgGo=i=>{if(L)go1(i)};
+ window.lgAll=async()=>{if(!L||busy)return;busy=true;$('#lgAll').disabled=true;for(let i=0;i<L.n.length;i++)await go1(i);busy=false;$('#lgAll').disabled=false};
+ window.lgCopy=()=>{if(!L)return;const un=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&amp;/g,'&');const t=L.n.map((s,i)=>`${un(s)} → ${L.shown[i]?un(L.r[L.end[i]]):'(아직)'}`).join('\n');navigator.clipboard.writeText('[휴사다리 결과]\n'+t).then(()=>toast('결과를 복사했습니다'))};
+ if(S.n)lgMake();
 };
 
 /* ── 휴이름바꾸기 ── */
