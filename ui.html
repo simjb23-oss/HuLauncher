@@ -339,82 +339,85 @@ V.timer=()=>{
 /* ── 휴사다리 ── */
 V.ladder=()=>{
  const S=JSON.parse(localStorage.ladder2||'{}');
- const COL=['#ff5fa8','#2fbf8f','#8b6cff','#f2b200','#3aa0ff','#ff8a3d','#e0457b','#17a2a2','#b05cff','#7cb518','#ff6b6b','#5c7cfa'];
- const HAIR=['#3b2a33','#6b3f2a','#2b1c26','#a0522d','#4a2b3c','#1f1a24'],SKIN=['#ffe0c8','#f6cfae','#ffd9bf','#eec3a0'];
+ const COL=['#ff5b4f','#ff9f1c','#7cc242','#8e5bd6','#ff4f8b','#f7c600','#4c6ef5','#ff8a65','#20b58a','#c2185b','#ffb020','#00a3c4'];
+ const FR=['사과','오렌지','키위','포도','딸기','레몬','블루베리','복숭아','멜론','자두','망고','라임'];
  const css=`<style id="lgCss">
- .lg-wrap{--ink:#4a2b3c;--ink-soft:#8a6076;--pk:#ff8fc0;--pkd:#ff5fa8;--pkb:#ffe6f2;--lav:#c9b8ff;--lavb:#efe9ff;--mint:#b8f0dd;--yel:#fff3b0;--shd:6px 6px 0 rgba(255,95,168,.25);max-width:1080px;color:var(--ink);word-break:keep-all}
- .lg-win{border:3px solid var(--ink);border-radius:16px;background:#fff6fa;box-shadow:var(--shd);overflow:hidden;background-image:radial-gradient(#f6cfe2 1px,transparent 1px);background-size:14px 14px}
- .lg-tb{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:3px solid var(--ink);background:var(--pkb)}
- .lg-logo{width:34px;height:34px;border:3px solid var(--ink);border-radius:8px;background:var(--pkd);color:#fff;font-weight:800;display:grid;place-items:center;font-size:17px;box-shadow:2px 2px 0 var(--ink)}
- .lg-tb h1{margin:0;font-size:20px;letter-spacing:.02em}.lg-tb .sub{font-size:12px;color:var(--ink-soft)}
- .lg-dots{margin-left:auto;display:flex;gap:6px}.lg-dots i{width:24px;height:24px;border:3px solid var(--ink);border-radius:6px;background:#fff;display:block}
- .lg-body{padding:18px}
- .lg-card{border:3px solid var(--ink);border-radius:14px;background:#fff;box-shadow:var(--shd);padding:16px;margin-bottom:18px}
+ .lg-wrap{--ink:#1d1b18;--sub:#6b655c;--cream:#fff8ea;--lime:#c6f36b;--org:#ff9f1c;--hd:4px 4px 0 var(--ink);max-width:1080px;color:var(--ink);word-break:keep-all}
+ .lg-hero{position:relative;border:3px solid var(--ink);border-radius:20px;background:var(--lime);box-shadow:var(--hd);padding:16px 20px;display:flex;align-items:center;gap:14px;overflow:hidden}
+ .lg-hero:after{content:'';position:absolute;right:-30px;top:-40px;width:180px;height:180px;border-radius:50%;background:repeating-conic-gradient(#fff8 0 15deg,transparent 15deg 30deg);opacity:.55}
+ .lg-logo{width:48px;height:48px;border:3px solid var(--ink);border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;position:relative;z-index:1}
+ .lg-logo b{width:26px;height:26px;border:2.5px solid var(--ink);border-radius:50%;background:var(--org);position:relative}
+ .lg-logo b:after{content:'';position:absolute;left:8px;top:-9px;width:9px;height:6px;border:2px solid var(--ink);border-radius:60% 0;background:#7cc242;transform:rotate(-20deg)}
+ .lg-hero h1{margin:0;font-size:24px;font-weight:900;letter-spacing:-.5px;position:relative;z-index:1}
+ .lg-hero p{margin:0;font-size:13px;font-weight:600;position:relative;z-index:1}
+ .lg-card{border:3px solid var(--ink);border-radius:18px;background:#fff;box-shadow:var(--hd);padding:16px;margin-top:16px}
  .lg-set{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
  .lg-lbl{font-size:12.5px;font-weight:800;margin:0 0 6px 2px}
- .lg-in{width:100%;height:42px;border:3px solid var(--ink);border-radius:10px;padding:0 12px;font:inherit;font-weight:600;background:#fff;color:var(--ink);outline:none}
- .lg-in:focus{background:var(--pkb)}
- .lg-btn{height:42px;padding:0 14px;border:3px solid var(--ink);border-radius:10px;background:#fff;font:inherit;font-weight:800;color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s;white-space:nowrap}
- .lg-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}.lg-btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
- .lg-btn.pri{background:var(--pkd);color:#fff}.lg-btn.mint{background:var(--mint)}
- .lg-btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:3px 3px 0 var(--ink)}
- .lg-quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;align-items:center;font-size:12.5px;font-weight:700}
- .lg-chip{font-size:12px;font-weight:800;border:2px solid var(--ink);border-radius:99px;padding:1px 10px;background:var(--yel);cursor:pointer;font-family:inherit;color:var(--ink)}
- .lg-chip:nth-of-type(2){background:#ffd3e3}.lg-chip:nth-of-type(3){background:var(--mint)}.lg-chip:nth-of-type(4){background:var(--lav)}
+ .lg-in{width:100%;height:44px;border:3px solid var(--ink);border-radius:12px;padding:0 14px;font:inherit;font-weight:600;background:var(--cream);color:var(--ink);outline:none}
+ .lg-in:focus{background:#fff;box-shadow:0 0 0 4px var(--lime)}
+ .lg-btn{height:44px;padding:0 16px;border:3px solid var(--ink);border-radius:999px;background:#fff;font:inherit;font-weight:800;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s;white-space:nowrap}
+ .lg-btn:hover{transform:translateY(-1px);box-shadow:0 5px 0 var(--ink)}.lg-btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--ink)}
+ .lg-btn.pri{background:var(--org)}.lg-btn.lm{background:var(--lime)}
+ .lg-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+ .lg-quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;align-items:center;font-size:12.5px;font-weight:700;color:var(--sub)}
+ .lg-chip{font-size:12.5px;font-weight:800;border:2px solid var(--ink);border-radius:8px;padding:2px 10px;background:var(--cream);cursor:pointer;font-family:inherit;color:var(--ink)}
+ .lg-chip:hover{background:var(--lime)}
  .lg-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
- .lg-hd h2{margin:0;font-size:17px}.lg-hd .note{color:var(--ink-soft);font-size:12.5px}
- .lg-clock{margin-left:auto;display:flex;align-items:baseline;gap:6px;padding:4px 12px;border:3px solid var(--ink);border-radius:10px;background:#2b1c26;color:var(--pkb);box-shadow:3px 3px 0 rgba(255,95,168,.35)}
- .lg-clock b{font-size:18px;line-height:1.2}.lg-clock span{font-size:11.5px;color:var(--mint)}
- .lg-stage{border:3px solid var(--ink);border-radius:12px;background:var(--lavb);background-image:linear-gradient(#e3dbff 1px,transparent 1px),linear-gradient(90deg,#e3dbff 1px,transparent 1px);background-size:20px 20px;padding:14px 0 16px;position:relative;overflow:hidden}
+ .lg-hd h2{margin:0;font-size:18px;font-weight:900}.lg-hd .note{color:var(--sub);font-size:12.5px;font-weight:600}
+ .lg-cnt{margin-left:auto;font-weight:900;font-size:13px;border:2px solid var(--ink);border-radius:999px;padding:3px 12px;background:var(--cream)}
+ .lg-stage{border:3px solid var(--ink);border-radius:16px;background:var(--cream);background-image:radial-gradient(#f1e3c4 1.4px,transparent 1.6px);background-size:16px 16px;padding:10px 0 14px;position:relative;overflow:hidden}
  .lg-row{display:grid;position:relative;z-index:2}
- .lg-p{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;user-select:none}
- .lg-p .fig{position:relative;width:18px;height:30px;transform:scale(1.7);transform-origin:50% 100%;margin-top:22px;transition:opacity .2s}
- .lg-p:hover .fig{animation:lgHop .3s steps(2) infinite}
- .lg-p.done .fig{opacity:.3}
- .lg-tag{font-size:12px;font-weight:800;border:2px solid var(--ink);border-radius:99px;padding:0 9px;background:#fff;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:2px 2px 0 var(--ink)}
- .lg-tag i{display:inline-block;width:8px;height:8px;border:1.5px solid var(--ink);border-radius:2px;background:var(--c);margin-right:5px;vertical-align:0}
+ .lg-p{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;user-select:none;padding-top:6px}
+ .lg-p:hover .fr{animation:lgJump .45s ease-in-out infinite}
+ .lg-p.done .fr{opacity:.25;filter:grayscale(1)}
+ .lg-tag{font-size:12.5px;font-weight:800;border:2px solid var(--ink);border-radius:8px;padding:0 8px;background:#fff;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+ .lg-tag small{display:block;font-size:10px;color:var(--sub);font-weight:700;margin-top:-3px}
+ .fr{position:relative;width:34px;height:40px}
+ .fr>i{position:absolute;display:block}
+ .fr .bd{left:2px;top:8px;width:30px;height:28px;border:2.5px solid var(--ink);border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 32% 30%,#fff9 0 4px,transparent 5px),var(--c)}
+ .fr .lf{left:16px;top:0;width:12px;height:8px;border:2px solid var(--ink);border-radius:70% 0 70% 0;background:#7cc242}
+ .fr .st{left:15px;top:3px;width:3px;height:7px;background:var(--ink);border-radius:2px}
+ .fr .ey{top:20px;width:4px;height:5px;border-radius:2px;background:var(--ink)}.fr .ey.l{left:11px}.fr .ey.r{left:19px}
+ .fr .ck{top:26px;width:5px;height:3px;border-radius:50%;background:#ff7a9a;opacity:.8}.fr .ck.l{left:7px}.fr .ck.r{left:22px}
+ .fr .lg1,.fr .lg2{top:34px;width:4px;height:6px;background:var(--ink);border-radius:2px}.fr .lg1{left:10px}.fr .lg2{left:20px}
+ @keyframes lgJump{50%{transform:translateY(-5px)}}
  .lg-mid{position:relative}
  .lg-cv{display:block}
- .fig>i{position:absolute;display:block}
- .p-shadow{left:1px;bottom:-2px;width:16px;height:5px;border-radius:50%;background:rgba(74,43,60,.28)}
- .p-leg{bottom:1px;width:5px;height:7px;background:#46303c}.p-leg.l{left:3px}.p-leg.r{right:3px}
- .p-torso{left:2px;bottom:6px;width:14px;height:12px;border:1.5px solid var(--ink);border-radius:4px 4px 3px 3px;background:var(--c)}
- .p-arm{bottom:8px;width:3.5px;height:9px;border:1.5px solid var(--ink);border-radius:3px;background:var(--c)}.p-arm.l{left:0}.p-arm.r{right:0}
- .p-head{left:2.5px;bottom:15px;width:13px;height:12px;border:1.5px solid var(--ink);border-radius:5px;background:var(--skin)}
- .p-eye{position:absolute;top:5px;width:2px;height:2.5px;border-radius:1px;background:var(--ink)}.p-eye.l{left:2.5px}.p-eye.r{right:2.5px}
- .p-hair{left:1.5px;bottom:23px;width:15px;height:6px;border:1.5px solid var(--ink);border-radius:6px 6px 2px 2px;background:var(--hair)}
  .lg-ag{position:absolute;left:0;top:0;z-index:4;pointer-events:none}
- .lg-ag .fig{position:absolute;width:18px;height:30px;transform:translate(-50%,-88%) scale(1.5);transform-origin:50% 100%}
- .lg-ag .fig{animation:lgBob .38s steps(2) infinite}
- .lg-ag .p-leg.l{animation:lgSA .38s steps(2) infinite}.lg-ag .p-leg.r{animation:lgSB .38s steps(2) infinite}
- @keyframes lgSA{50%{height:4px}}@keyframes lgSB{0%,49%{height:4px}}
- @keyframes lgBob{50%{margin-top:-1px}}@keyframes lgHop{50%{margin-bottom:3px}}
- .lg-r{justify-self:center;width:90%;max-width:118px;height:58px;perspective:700px}
- .lg-fl{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s steps(6)}
- .lg-r.open .lg-fl{transform:rotateY(180deg)}
- .lg-f,.lg-b{position:absolute;inset:0;border:3px solid var(--ink);border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;backface-visibility:hidden;text-align:center;padding:3px 5px;line-height:1.2;box-shadow:4px 4px 0 rgba(74,43,60,.25)}
- .lg-f{background:var(--yel);font-weight:900;font-size:22px}
- .lg-b{transform:rotateY(180deg);background:#fff;font-weight:800;font-size:13.5px}
- .lg-b small{font-size:11px;font-weight:800;margin-top:3px;padding:0 6px;border-radius:99px;border:1.5px solid var(--ink);background:var(--c);color:#fff}
- .lg-b.win{background:var(--pkd);color:#fff;box-shadow:4px 4px 0 var(--ink)}
- .lg-b.win:before{content:'당첨!';position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(-4deg);background:var(--yel);color:var(--ink);border:2px solid var(--ink);font-size:11px;font-weight:900;padding:0 8px;border-radius:6px}
+ .lg-ag .fr{position:absolute;transform:translate(-50%,-75%) scale(.95)}
+ .lg-ag .fr .bd{animation:lgWob .3s ease-in-out infinite alternate}
+ .lg-ag .fr .lg1{animation:lgStep .3s steps(2) infinite}.lg-ag .fr .lg2{animation:lgStep .3s steps(2) .15s infinite}
+ @keyframes lgWob{to{transform:rotate(8deg)}}@keyframes lgStep{50%{height:2px}}
+ .lg-r{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}
+ .cup{position:relative;width:62px;height:64px;background:var(--ink);clip-path:polygon(0 0,100% 0,88% 100%,12% 100%)}
+ .cup .in{position:absolute;inset:0 3px 3px;background:#fff;clip-path:polygon(0 0,100% 0,88.5% 100%,11.5% 100%);overflow:hidden}
+ .cup .liq{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--c,#ddd);transition:height 1s cubic-bezier(.3,.9,.3,1);box-shadow:inset 0 3px 0 rgba(0,0,0,.18)}
+ .cup .liq:after{content:'';position:absolute;left:12px;top:8px;width:6px;height:6px;border-radius:50%;background:#fff9;box-shadow:16px 8px 0 -1px #fff9,26px 2px 0 0 #fff7}
+ .cup .q{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:22px;color:#c9bfae}
+ .lg-r.open .cup .liq{height:16%}.lg-r.open .cup .q{display:none}
+ .lg-r.win .cup .liq{height:100%}
+ .straw{position:absolute;left:50%;top:-16px;margin-left:8px;width:6px;height:34px;border:2px solid var(--ink);border-radius:3px;background:repeating-linear-gradient(#ff5b4f 0 5px,#fff 5px 10px);transform:rotate(16deg);opacity:0;transition:opacity .3s .6s;z-index:-1}
+ .lg-r.open .straw{opacity:1}
+ .lbl{min-height:36px;text-align:center;font-weight:900;font-size:13px;line-height:1.25;max-width:110px}
+ .lbl small{display:block;margin-top:3px;font-size:11px;font-weight:700;color:var(--sub)}
+ .lg-r.win .lbl b{background:var(--lime);border:2px solid var(--ink);border-radius:8px;padding:1px 8px;box-shadow:2px 2px 0 var(--ink);display:inline-block}
  .lg-out{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
- .lg-res{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:99px;padding:3px 12px 3px 6px;background:#fff;font-weight:700;font-size:13px}
- .lg-res i{width:12px;height:12px;border:2px solid var(--ink);border-radius:3px;background:var(--c)}
- .lg-res.win{background:var(--pkb);box-shadow:2px 2px 0 var(--pkd)}
- .lg-cf{position:absolute;width:9px;height:9px;top:-12px;z-index:6;border:2px solid var(--ink);border-radius:2px;animation:lgFall 1.7s steps(14) forwards}
- @keyframes lgFall{to{transform:translateY(520px) rotate(360deg);opacity:0}}
- @media (max-width:760px){.lg-set{grid-template-columns:1fr}.lg-tag{max-width:54px;padding:0 5px}.lg-tag i{display:none}}
+ .lg-res{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:8px;padding:3px 10px 3px 6px;background:#fff;font-weight:700;font-size:13px}
+ .lg-res i{width:12px;height:12px;border:2px solid var(--ink);border-radius:50%;background:var(--c)}
+ .lg-res.win{background:var(--lime);box-shadow:2px 2px 0 var(--ink)}
+ .lg-cf{position:absolute;top:-14px;z-index:6;width:12px;height:12px;border:2px solid var(--ink);border-radius:50%;animation:lgFall 1.8s cubic-bezier(.5,0,.8,1) forwards}
+ @keyframes lgFall{to{transform:translateY(540px) rotate(300deg);opacity:0}}
+ @media (max-width:760px){.lg-set{grid-template-columns:1fr}.lg-tag{max-width:58px;padding:0 4px}.lg-tag small{display:none}.cup{width:44px;height:50px}.lbl{font-size:11.5px}}
  </style>`;
- const fig=(i,cls='')=>`<div class="fig ${cls}" style="--c:${COL[i%12]};--hair:${HAIR[i%6]};--skin:${SKIN[i%4]}"><i class="p-shadow"></i><i class="p-leg l"></i><i class="p-leg r"></i><i class="p-torso"></i><i class="p-arm l"></i><i class="p-arm r"></i><i class="p-head"><b class="p-eye l"></b><b class="p-eye r"></b></i><i class="p-hair"></i></div>`;
+ const fig=i=>`<div class="fr" style="--c:${COL[i%12]}"><i class="lg1"></i><i class="lg2"></i><i class="st"></i><i class="lf"></i><i class="bd"></i><i class="ey l"></i><i class="ey r"></i><i class="ck l"></i><i class="ck r"></i></div>`;
  const q=s=>(s||'').replace(/"/g,'&quot;');
- $('#main').innerHTML=css+`<div class="lg-wrap"><div class="lg-win"><div class="lg-tb"><div class="lg-logo">사</div><div><h1>휴사다리</h1><div class="sub">내기할 때 · 이름을 누르면 그 사람이 사다리를 타고 내려갑니다</div></div><div class="lg-dots"><i></i><i></i><i></i></div></div>
- <div class="lg-body"><div class="lg-card"><div class="lg-set">
+ $('#main').innerHTML=css+`<div class="lg-wrap"><div class="lg-hero"><div class="lg-logo"><b></b></div><div><h1>휴사다리</h1><p>과일이 사다리를 타고 내려갑니다. 누구 컵에 즙이 찰까요?</p></div></div>
+ <div class="lg-card"><div class="lg-set">
   <div><div class="lg-lbl">참가자 (2~12명, 쉼표로)</div><input class="lg-in" id="lgN" placeholder="준보, 철중, 원빈, 두팔" value="${q(S.n)}"></div>
   <div><div class="lg-lbl">결과 (비우면 당첨 1 · 나머지 꽝)</div><input class="lg-in" id="lgR" placeholder="커피 쏘기, 꽝, 꽝, 꽝" value="${q(S.r)}"></div>
   <button class="lg-btn pri" onclick="lgMake()">사다리 만들기</button></div>
   <div class="lg-quick">빠른 입력 <button class="lg-chip" onclick="lgQ('커피 쏘기')">커피 쏘기</button><button class="lg-chip" onclick="lgQ('점심 쏘기')">점심 쏘기</button><button class="lg-chip" onclick="lgQ('간식 사기')">간식 사기</button><button class="lg-chip" onclick="lgQ('청소 당번')">청소 당번</button></div></div>
- <div id="lgBoard"></div></div></div></div>`;
+ <div id="lgBoard"></div></div>`;
  $('#lgN').onkeydown=$('#lgR').onkeydown=e=>{if(e.key==='Enter')lgMake()};
  const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
  const split=s=>s.split(/[,\n，]/).map(x=>x.trim()).filter(Boolean);
@@ -424,17 +427,17 @@ V.ladder=()=>{
  const geo=()=>{const n=L.n.length,cw=$('#lgStage').clientWidth-6,W=cw/n,h=Math.max(300,Math.min(380,L.rows*14));return{n,W,h,cw,x:i=>W/2+i*W,y:r=>18+(r+.5)*(h-36)/L.rows}};
  const path=i=>{let c=i;const g=geo(),p=[[g.x(c),0]];for(let r=0;r<L.rows;r++){const y=g.y(r);if(L.rung[r][c]){p.push([g.x(c),y],[g.x(c+1),y]);c++}else if(c>0&&L.rung[r][c-1]){p.push([g.x(c),y],[g.x(c-1),y]);c--}}p.push([g.x(c),g.h]);return{p,end:c}};
  const along=(p,t)=>{let tot=0;const sg=[];for(let s=1;s<p.length;s++){const l=Math.hypot(p[s][0]-p[s-1][0],p[s][1]-p[s-1][1]);sg.push(l);tot+=l}let left=tot*t,out=[p[0]];for(let s=1;s<p.length;s++){if(left>=sg[s-1]){out.push(p[s]);left-=sg[s-1]}else{const f=sg[s-1]?left/sg[s-1]:0;out.push([p[s-1][0]+(p[s][0]-p[s-1][0])*f,p[s-1][1]+(p[s][1]-p[s-1][1])*f]);break}}return out};
- const INK='#4a2b3c';
- const draw=an=>{const g=geo(),cv=$('#lgC'),k=devicePixelRatio||1;cv.width=g.cw*k;cv.height=g.h*k;cv.style.width=g.cw+'px';cv.style.height=g.h+'px';const x=cv.getContext('2d');x.scale(k,k);x.lineCap='square';x.lineJoin='miter';
+ const INK='#1d1b18';
+ const draw=an=>{const g=geo(),cv=$('#lgC'),k=devicePixelRatio||1;cv.width=g.cw*k;cv.height=g.h*k;cv.style.width=g.cw+'px';cv.style.height=g.h+'px';const x=cv.getContext('2d');x.scale(k,k);x.lineCap='round';x.lineJoin='round';
   x.strokeStyle=INK;x.lineWidth=4;for(let i=0;i<g.n;i++){x.beginPath();x.moveTo(g.x(i),0);x.lineTo(g.x(i),g.h);x.stroke()}
   for(let r=0;r<L.rows;r++)for(let c=0;c<g.n-1;c++)if(L.rung[r][c]){x.beginPath();x.moveTo(g.x(c),g.y(r));x.lineTo(g.x(c+1),g.y(r));x.stroke()}
-  const run=(i,t)=>{const q=along(L.P[i].p,t);const st=(c,w)=>{x.strokeStyle=c;x.lineWidth=w;x.beginPath();x.moveTo(q[0][0],q[0][1]);q.forEach(v=>x.lineTo(v[0],v[1]));x.stroke()};st(INK,10);st(COL[i%12],5);return q[q.length-1]};
+  const run=(i,t)=>{const q=along(L.P[i].p,t);const st=(c,w)=>{x.strokeStyle=c;x.lineWidth=w;x.beginPath();x.moveTo(q[0][0],q[0][1]);q.forEach(v=>x.lineTo(v[0],v[1]));x.stroke()};st(INK,11);st(COL[i%12],6);return q[q.length-1]};
   L.shown.forEach((d,i)=>{if(d)run(i,1)});
   const ag=$('#lgAg');if(an){const e=run(an.i,an.t);ag.style.display='block';ag.style.transform=`translate(${e[0]}px,${e[1]}px)`}else ag.style.display='none'};
- const confetti=()=>{const b=$('#lgStage'),cs=['#ff5fa8','#fff3b0','#b8f0dd','#c9b8ff','#bfe3ff'];for(let k=0;k<36;k++){const d=document.createElement('i');d.className='lg-cf';d.style.left=rnd(100)+'%';d.style.background=cs[rnd(5)];d.style.animationDelay=(rnd(400)/1000)+'s';b.appendChild(d);setTimeout(()=>d.remove(),2300)}};
+ const confetti=()=>{const b=$('#lgStage');for(let k=0;k<30;k++){const d=document.createElement('i');d.className='lg-cf';d.style.left=rnd(100)+'%';d.style.background=COL[rnd(12)];d.style.animationDelay=(rnd(400)/1000)+'s';b.appendChild(d);setTimeout(()=>d.remove(),2300)}};
  const go1=i=>new Promise(ok=>{if(L.shown[i]||L.busy[i]||L.walking)return ok();L.busy[i]=true;L.walking=true;$('#lgP'+i).classList.add('done');$('#lgAg').innerHTML=fig(i);const t0=performance.now(),D=Math.max(2200,L.P[i].p.length*90);
-  const f=now=>{const t=Math.min(1,(now-t0)/D);draw({i,t});if(t<1)requestAnimationFrame(f);else{L.shown[i]=true;L.walking=false;draw();const j=L.end[i],r=$('#lgR'+j),b=r.querySelector('.lg-b');r.style.setProperty('--c',COL[i%12]);b.innerHTML=`${L.r[j]}<small>${L.n[i]}</small>`;b.classList.toggle('win',!isLose(L.r[j]));r.classList.add('open');if(!isLose(L.r[j]))confetti();show();ok()}};requestAnimationFrame(f)});
- const show=()=>{$('#lgOut').innerHTML=L.n.map((s,i)=>{if(!L.shown[i])return'';const v=L.r[L.end[i]];return`<span class="lg-res${isLose(v)?'':' win'}" style="--c:${COL[i%12]}"><i></i>${s} → ${v}</span>`}).join('');$('#lgCp').disabled=!L.shown.some(Boolean);$('#lgCnt').textContent=`${L.shown.filter(Boolean).length}/${L.n.length}`};
+  const f=now=>{const t=Math.min(1,(now-t0)/D);draw({i,t});if(t<1)requestAnimationFrame(f);else{L.shown[i]=true;L.walking=false;draw();const j=L.end[i],r=$('#lgR'+j);r.style.setProperty('--c',COL[i%12]);r.querySelector('.lbl').innerHTML=`<b>${L.r[j]}</b><small>${L.n[i]}</small>`;r.classList.toggle('win',!isLose(L.r[j]));r.classList.add('open');if(!isLose(L.r[j]))confetti();show();ok()}};requestAnimationFrame(f)});
+ const show=()=>{$('#lgOut').innerHTML=L.n.map((s,i)=>{if(!L.shown[i])return'';const v=L.r[L.end[i]];return`<span class="lg-res${isLose(v)?'':' win'}" style="--c:${COL[i%12]}"><i></i>${s} → ${v}</span>`}).join('');$('#lgCp').disabled=!L.shown.some(Boolean);$('#lgCnt').textContent=`${L.shown.filter(Boolean).length}/${L.n.length} 공개`};
  const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  // 가로줄: 칸마다 2~4개, 옆 칸과 같은 높이 · 바로 위아래 겹침 없이
  const makeRungs=n=>{const rows=Math.max(16,n*3),rung=Array.from({length:rows},()=>Array(n-1).fill(false));
@@ -443,7 +446,7 @@ V.ladder=()=>{
  window.lgMake=()=>{if(L&&L.walking)return;const n=split($('#lgN').value).map(esc);let r=split($('#lgR').value).map(esc);
   if(n.length<2||n.length>12)return toast('참가자는 2~12명으로 적어 주세요');
   if(new Set(n).size!=n.length)return toast('같은 이름이 있습니다. 구분되게 적어 주세요');
-  let note='이름(사람)을 누르면 내려갑니다';
+  let note='과일을 누르면 내려갑니다';
   if(!r.length)r=['당첨',...Array(n.length-1).fill('꽝')];
   if(r.length<n.length)r=r.concat(Array(n.length-r.length).fill('꽝'));
   if(r.length>n.length){note=`결과가 ${r.length}개라 앞 ${n.length}개만 씁니다`;r=r.slice(0,n.length)}
@@ -452,10 +455,10 @@ V.ladder=()=>{
   const{rows,rung}=makeRungs(n.length);
   L={n,r,rows,rung,shown:n.map(()=>false),busy:n.map(()=>false),walking:false};
   const cols=`grid-template-columns:repeat(${n.length},1fr)`;
-  $('#lgBoard').innerHTML=`<div class="lg-card"><div class="lg-hd"><h2>사다리 · ${n.length}명</h2><span class="note">${note}</span><div class="lg-clock"><b id="lgCnt"></b><span>공개</span></div><button class="lg-btn mint" id="lgAll" onclick="lgAll()">모두 공개</button><button class="lg-btn" id="lgCp" onclick="lgCopy()" disabled>결과 복사</button><button class="lg-btn" onclick="lgMake()">다시 섞기</button></div>
-  <div class="lg-stage" id="lgStage"><div class="lg-row" style="${cols}">${n.map((s,i)=>`<div class="lg-p" id="lgP${i}" onclick="lgGo(${i})" title="${s}">${fig(i)}<span class="lg-tag" style="--c:${COL[i%12]}"><i></i>${s}</span></div>`).join('')}</div>
+  $('#lgBoard').innerHTML=`<div class="lg-card"><div class="lg-hd"><h2>사다리 · ${n.length}명</h2><span class="note">${note}</span><span class="lg-cnt" id="lgCnt"></span><button class="lg-btn lm" id="lgAll" onclick="lgAll()">모두 공개</button><button class="lg-btn" id="lgCp" onclick="lgCopy()" disabled>결과 복사</button><button class="lg-btn" onclick="lgMake()">다시 섞기</button></div>
+  <div class="lg-stage" id="lgStage"><div class="lg-row" style="${cols}">${n.map((s,i)=>`<div class="lg-p" id="lgP${i}" onclick="lgGo(${i})" title="${s}">${fig(i)}<span class="lg-tag">${s}<small>${FR[i%12]}</small></span></div>`).join('')}</div>
   <div class="lg-mid"><canvas id="lgC" class="lg-cv"></canvas><div class="lg-ag" id="lgAg"></div></div>
-  <div class="lg-row" style="${cols}">${r.map((_,j)=>`<div class="lg-r" id="lgR${j}"><div class="lg-fl"><div class="lg-f">?</div><div class="lg-b"></div></div></div>`).join('')}</div></div>
+  <div class="lg-row" style="${cols}">${r.map((_,j)=>`<div class="lg-r" id="lgR${j}"><i class="straw"></i><div class="cup"><div class="in"><div class="liq"></div><div class="q">?</div></div></div><div class="lbl"></div></div>`).join('')}</div></div>
   <div class="lg-out" id="lgOut"></div></div>`;
   L.P=n.map((_,i)=>path(i));L.end=L.P.map(p=>p.end);draw();show()};
  window.lgGo=i=>{if(L)go1(i)};
