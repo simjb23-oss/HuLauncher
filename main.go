@@ -235,6 +235,7 @@ func routes(mux *http.ServeMux, tok string) {
 	routesStore(api)
 	routesClaude(api)
 	routesSettings(api)
+	routesHumodel(api)
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" || r.URL.Query().Get("t") != tok {
 			http.Error(w, "forbidden", 403)
