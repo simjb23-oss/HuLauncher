@@ -35,6 +35,7 @@ var storeApps = []storeApp{
 	{"HuPDF", "휴PDF", "PDF 합치기 · 나누기 · 글자 고치기 · 서명 · 도장", "HuPDF.exe"},
 	{"HuPrinter", "휴프린터", "회사 프린터 한 번에 연결 · 네트워크 프린터 찾기", "HuPrinter.exe"},
 	{"HuPrint", "휴프린트 미니", "유다오 블루투스 미니 프린터 · 로그인 없이 인쇄", "HuPrint.exe"},
+	{"HuModel", "휴모델", "휴롬 모델 찾기 · 나라별 모델 사진 · 제품 정보 상세표 · 비교", "HuModel.exe"},
 	{"HuTIA", "휴티아", "3D 설계 · 곡면 · 도면 · 원액기 부품 (설치 파일이 커서 받는 데 몇 분 걸립니다)", "HuTIA.exe"},
 }
 
@@ -326,6 +327,70 @@ func hutiaPrefer(tag string) (path, ver string, size int64, ok bool) {
 	return path, ver, size, path != "" && (tag == "" || newerVer(ver, tag))
 }
 
+// ── 휴모델 공유 폴더 판(1.8.7) ──
+// 휴모델은 사내 품목 자료가 들어 있어 GitHub 에 올리지 않는다 — 공유 폴더(hutia_share/설치파일/HuModel_<판>.zip)만 본다.
+var humodelFile = regexp.MustCompile(`(?i)^HuModel_(\d+(?:\.\d+)*)\.zip$`)
+
+func humodelShared() (path, ver string, size int64) {
+	var roots []string
+	for _, e := range []string{"OneDriveCommercial", "OneDrive"} {
+		if v := os.Getenv(e); v != "" {
+			roots = append(roots, v)
+		}
+	}
+	if m, _ := filepath.Glob(filepath.Join(os.Getenv("USERPROFILE"), "OneDrive - *")); len(m) > 0 {
+		roots = append(roots, m...)
+	}
+	for _, r := range roots {
+		m, _ := filepath.Glob(filepath.Join(r, "HuromHub", "hutia_share", "설치파일", "HuModel_*.zip"))
+		for _, f := range m {
+			mm := humodelFile.FindStringSubmatch(filepath.Base(f))
+			if mm == nil {
+				continue
+			}
+			if ver == "" || newerVer(mm[1], ver) {
+				if st, err := os.Stat(f); err == nil {
+					path, ver, size = f, mm[1], st.Size()
+				}
+			}
+		}
+	}
+	return
+}
+
+func humodelDir() string { return filepath.Join(os.Getenv("LOCALAPPDATA"), "Programs", "HuModel") }
+
+func humodelCur() string {
+	b, err := os.ReadFile(filepath.Join(humodelDir(), "version.txt"))
+	if err != nil {
+		return ""
+	}
+	return strings.TrimSpace(string(b))
+}
+
+// zip 을 Programs\HuModel 에 풀고(zip 안 맨 위 HuModel\ 폴더를 벗김) 판을 적는다
+func humodelInstall(zipPath, ver string) error {
+	dst := humodelDir()
+	tmp := dst + ".new"
+	os.RemoveAll(tmp)
+	ps := "Expand-Archive -LiteralPath '" + strings.ReplaceAll(zipPath, "'", "''") + "' -DestinationPath '" + strings.ReplaceAll(tmp, "'", "''") + "' -Force"
+	cmd := exec.Command("powershell", "-NoProfile", "-NonInteractive", "-Command", ps)
+	hide(cmd)
+	if out, err := cmd.CombinedOutput(); err != nil {
+		return errString("압축을 풀지 못했습니다: " + strings.TrimSpace(string(out)))
+	}
+	src := tmp
+	if _, err := os.Stat(filepath.Join(tmp, "HuModel", "HuModel.exe")); err == nil {
+		src = filepath.Join(tmp, "HuModel")
+	}
+	os.RemoveAll(dst)
+	if err := os.Rename(src, dst); err != nil {
+		return errString("휴모델이 켜져 있으면 닫고 다시 눌러 주세요(" + err.Error() + ")")
+	}
+	os.RemoveAll(tmp)
+	return os.WriteFile(filepath.Join(dst, "version.txt"), []byte(ver), 0o644)
+}
+
 func installedPath(exe string) string {
 	base := filepath.Join(os.Getenv("LOCALAPPDATA"), "Programs")
 	for _, p := range []string{filepath.Join(base, strings.TrimSuffix(exe, ".exe"), exe), filepath.Join(os.Getenv("ProgramFiles"), strings.TrimSuffix(exe, ".exe"), exe)} {
@@ -363,6 +428,8 @@ func routesStore(api func(string, http.HandlerFunc)) {
 				x := row{storeApp: a, Installed: installedPath(a.Exe) != ""}
 				if a.Repo == "HuLauncher" {
 					x.Installed, x.Cur = true, appVersion
+				} else if a.Repo == "HuModel" {
+					x.Cur = humodelCur()
 				} else if x.Installed {
 					x.Cur = regInstalledVer(a.Repo)
 				}
@@ -370,6 +437,13 @@ func routesStore(api func(string, http.HandlerFunc)) {
 					if a.Repo == "HuTIA" {
 						if p, v, sz, ok := hutiaPrefer(x.Tag); ok {
 							x.Tag, x.Asset, x.Size, x.Pub, x.Shared, x.Soon, x.Err, x.Note, x.Direct = "v"+v, filepath.Base(p), sz, "", true, false, "", "", false
+						}
+					}
+					if a.Repo == "HuModel" {
+						if p, v, sz := humodelShared(); p != "" {
+							x.Tag, x.Asset, x.Size, x.Pub, x.Shared, x.Soon, x.Err, x.Note, x.Direct = "v"+v, filepath.Base(p), sz, "", true, false, "", "", false
+						} else {
+							x.Soon, x.Note = true, "공유 폴더(HuromHub/hutia_share/설치파일)에 HuModel zip 이 없습니다"
 						}
 					}
 					x.Update = x.Installed && x.Cur != "" && x.Tag != "" && newerVer(x.Tag, x.Cur)
@@ -399,7 +473,9 @@ func routesStore(api func(string, http.HandlerFunc)) {
 					done <- true
 					return
 				}
-				if rel, err := latestRelease(a.Repo); err == errNotReleased {
+				if a.Repo == "HuModel" {
+					// GitHub 에 없음 — 공유 폴더만(fin 에서)
+				} else if rel, err := latestRelease(a.Repo); err == errNotReleased {
 					x.Soon = true
 				} else if err != nil {
 					if fromCache() {
@@ -459,6 +535,20 @@ func routesStore(api func(string, http.HandlerFunc)) {
 			js(w, map[string]any{"err": "모르는 프로그램입니다"})
 			return
 		}
+		if a.Repo == "HuModel" {
+			p, v, _ := humodelShared()
+			if p == "" {
+				js(w, map[string]any{"err": "공유 폴더(HuromHub/hutia_share/설치파일)에 휴모델 zip 이 없습니다"})
+				return
+			}
+			if err := humodelInstall(p, v); err != nil {
+				js(w, map[string]any{"err": err.Error()})
+				return
+			}
+			exec.Command(filepath.Join(humodelDir(), "HuModel.exe")).Start()
+			js(w, map[string]any{"ok": true, "msg": "휴모델 " + v + " 을 깔고 켰습니다"})
+			return
+		}
 		var as *ghAsset
 		rel, err := latestRelease(a.Repo)
 		if a.Repo == "HuTIA" {
@@ -484,6 +574,13 @@ func routesStore(api func(string, http.HandlerFunc)) {
 		dir := filepath.Join(os.TempDir(), "HuLauncher-store")
 		os.MkdirAll(dir, 0o755)
 		dst := filepath.Join(dir, filepath.Base(as.Name))
+		// 앞서 띄운 설치 창이 아직 열려 있으면 그 파일이 잠겨 있다 — 다시 받지 않고 알려 준다
+		if _, e := os.Stat(dst); e == nil {
+			if e := os.Remove(dst); e != nil {
+				js(w, map[string]any{"err": "설치 창이 이미 열려 있습니다. 작업 표시줄의 설치 창을 마치거나 닫은 뒤 다시 눌러 주세요"})
+				return
+			}
+		}
 		dl := &http.Client{Timeout: 10 * time.Minute}
 		res, err := dl.Get(as.URL)
 		if err != nil {
