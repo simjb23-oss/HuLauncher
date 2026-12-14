@@ -76,14 +76,15 @@ func main() {
 	mx, _ := syscall.UTF16PtrFromString("HuLauncher.Single")
 	_, _, e := kernel.NewProc("CreateMutexW").Call(0, 0, uintptr(unsafe.Pointer(mx)))
 	if e == syscall.Errno(183) {
-		// 다른 휴런처가 켜져 있으면(새로 받은 exe 일 수 있다) 옛 것을 끄고 넘겨받는다
-		k := exec.Command("taskkill", "/F", "/FI", fmt.Sprintf("PID ne %d", os.Getpid()), "/IM", "HuLauncher.exe")
-		hide(k)
-		k.Run()
-		go killOldWindow()
-		time.Sleep(300 * time.Millisecond)
+		// 1.8.5: 휴런처는 하나만 — 이미 켜져 있으면 새로 띄우지 않고 그 창만 앞으로 부르고 끝난다.
+		// (업데이트 때는 설치 프로그램이 옛 휴런처를 먼저 끈다)
+		if !hasArg("--hidden") {
+			signalShow()
+		}
+		return
 	}
 	os.MkdirAll(dataDir, 0o755)
+	go showListener()
 	tb := make([]byte, 16)
 	rand.Read(tb)
 	tok := hex.EncodeToString(tb)

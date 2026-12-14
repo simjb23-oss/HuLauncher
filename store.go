@@ -297,7 +297,12 @@ func hutiaShared() (path, ver string, size int64) {
 			continue
 		}
 		seen[strings.ToLower(r)] = true
-		files, _ := filepath.Glob(filepath.Join(r, "HuromHub", "hutia_share", "release_*", "HuTIA_Setup_*.exe"))
+		// 1.8.5: 설치 파일은 release_*/ 말고 설치파일/ 에도 올라온다(0.9.x) — 둘 다 보고 판이 가장 큰 것을 쓴다
+		var files []string
+		for _, sub := range []string{"release_*", "release", "설치파일"} {
+			m, _ := filepath.Glob(filepath.Join(r, "HuromHub", "hutia_share", sub, "HuTIA_Setup_*.exe"))
+			files = append(files, m...)
+		}
 		for _, f := range files {
 			m := hutiaFile.FindStringSubmatch(filepath.Base(f))
 			if m == nil {
