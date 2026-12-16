@@ -545,7 +545,7 @@ func routesStore(api func(string, http.HandlerFunc)) {
 				js(w, map[string]any{"err": err.Error()})
 				return
 			}
-			exec.Command(filepath.Join(humodelDir(), "HuModel.exe")).Start()
+			runOnce(filepath.Join(humodelDir(), "HuModel.exe"))
 			js(w, map[string]any{"ok": true, "msg": "휴모델 " + v + " 을 깔고 켰습니다"})
 			return
 		}
@@ -625,7 +625,15 @@ func routesStore(api func(string, http.HandlerFunc)) {
 		for _, s := range storeApps {
 			if s.Repo == a.Repo {
 				if p := installedPath(s.Exe); p != "" {
-					exec.Command(p).Start()
+					already, err := runOnce(p)
+					if err != nil {
+						js(w, map[string]any{"err": err.Error()})
+						return
+					}
+					if already {
+						js(w, map[string]any{"ok": true, "msg": "이미 켜져 있어서 그 창을 앞으로 가져왔습니다"})
+						return
+					}
 					js(w, map[string]any{"ok": true})
 					return
 				}
