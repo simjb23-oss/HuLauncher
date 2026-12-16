@@ -65,10 +65,21 @@ func selfInstall() bool {
 		return false
 	}
 	dst := filepath.Join(installDir, "HuLauncher.exe")
-	if strings.EqualFold(filepath.Clean(me), dst) {
+	if samePath(me, dst) {
 		return false
 	}
-	if !askBox("휴런처 설치", "휴런처 1.4 를 이 PC에 설치합니다.\n\n· 설치 위치: "+installDir+"\n· 바탕화면 · 시작 메뉴에 「휴런처」 바로가기\n· 윈도우를 켜면 자동 시작 (Alt+Space 로 부르기)\n· 관리자 권한은 필요 없습니다\n\n[확인]을 누르면 설치합니다.") {
+	// 1.8.9: 설치 마법사(1.3~)로 깐 휴런처는 어느 폴더든 그대로 쓴다 — 옛 「직접 설치」 창(1.4 글자)이
+	// 다른 폴더 · 짧은 경로로 깐 PC 에서 켤 때마다 떴음. 자동 시작(--hidden)에서는 절대 묻지 않는다.
+	if hasArg("--hidden") || hasArg("/AUTOUPDATE") {
+		return false
+	}
+	if _, err := os.Stat(filepath.Join(filepath.Dir(me), "unins000.exe")); err == nil {
+		return false
+	}
+	if innoInstalled() {
+		return false
+	}
+	if !askBox("휴런처 설치", "휴런처 "+appVersion+" 를 이 PC에 설치합니다.\n\n· 설치 위치: "+installDir+"\n· 바탕화면 · 시작 메뉴에 「휴런처」 바로가기\n· 윈도우를 켜면 자동 시작 (Alt+Space 로 부르기)\n· 관리자 권한은 필요 없습니다\n\n[확인]을 누르면 설치합니다.") {
 		return true
 	}
 	killOthers()
@@ -128,4 +139,30 @@ func askBox(t, m string) bool {
 	b, _ := syscall.UTF16PtrFromString(T(m))
 	r, _, _ := user32.NewProc("MessageBoxW").Call(0, uintptr(unsafe.Pointer(b)), uintptr(unsafe.Pointer(a)), 0x41)
 	return r == 1
+}
+
+// 같은 파일인가 — 짧은 경로(8.3) · 대소문자 · 링크가 달라도 같은 파일이면 같다고 본다.
+func samePath(a, b string) bool {
+	if strings.EqualFold(filepath.Clean(a), filepath.Clean(b)) {
+		return true
+	}
+	if ra, err := filepath.EvalSymlinks(a); err == nil {
+		if rb, err := filepath.EvalSymlinks(b); err == nil && strings.EqualFold(filepath.Clean(ra), filepath.Clean(rb)) {
+			return true
+		}
+	}
+	fa, err1 := os.Stat(a)
+	fb, err2 := os.Stat(b)
+	return err1 == nil && err2 == nil && os.SameFile(fa, fb)
+}
+
+// 설치 마법사(Inno)로 깔린 기록이 있나 — 있으면 직접 설치 창을 띄우지 않는다.
+func innoInstalled() bool {
+	for _, root := range []string{`HKCU`, `HKLM`} {
+		if run("reg.exe", "query", root+`\Software\Microsoft\Windows\CurrentVersion\Uninstall\{6E2B8C1A-7F4D-4B9E-9C3A-HULAUNCHER01}_is1`) == nil {
+			return true
+		}
+	}
+	out, err := hiddenCmd("reg", "query", `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall`, "/s", "/f", "HuLauncher.exe", "/d").Output()
+	return err == nil && strings.Contains(strings.ToLower(string(out)), "unins")
 }
