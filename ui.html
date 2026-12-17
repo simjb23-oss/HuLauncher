@@ -535,7 +535,7 @@ V.store=async()=>{
   const askCl=b.dataset.in=='HuTIA'&&cla&&!cla.installed&&confirm('휴티아의 AI 입력줄은 Claude 엔진이 있어야 답합니다. Claude 엔진도 같이 깔까요? (사용자 폴더에 깔리고, 깐 뒤 [로그인]을 한 번 해야 합니다)');
   b.textContent='받는 중…';const x=await api('/api/store/install',{Repo:b.dataset.in});toast(x.err||x.msg);b.disabled=false;b.textContent=b.dataset.lab||'설치';
   if(askCl)await clInstall()});
- $('#res').querySelectorAll('[data-run]').forEach(b=>b.onclick=async()=>{const x=await api('/api/store/run',{Repo:b.dataset.run});if(x.err)toast(x.err)});
+ $('#res').querySelectorAll('[data-run]').forEach(b=>b.onclick=async()=>{const x=await api('/api/store/run',{Repo:b.dataset.run});if(x.err)toast(x.err);else if(x.msg)toast(x.msg)});
  };
  draw(await api('/api/store?local=1'));
  try{const g=await api('/api/store');if(Array.isArray(g)){draw(g);const n=g.find(a=>a.note);if(n)toast(n.note)}else toast('GitHub 에 연결하지 못해 이 PC에 깔린 것만 보여 줍니다')}catch(e){toast('GitHub 에 연결하지 못해 이 PC에 깔린 것만 보여 줍니다')}
