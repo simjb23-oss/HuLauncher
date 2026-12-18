@@ -1834,5 +1834,65 @@
  "유다오 블루투스 미니 프린터 · 로그인 없이 인쇄": {
   "en": "Youdao Bluetooth mini printer · print without login",
   "zh": "有道蓝牙迷你打印机 · 无需登录即可打印"
+ },
+ "버튼을 누르고 화면 아무 곳이나 누르면 그 색을 뽑습니다. 뽑은 색마다 가장 가까운 팬톤(PANTONE Solid Coated) 번호가 붙고, 누르면 복사됩니다.": {
+  "en": "Press the button, then click anywhere on screen to pick that color. Each picked color gets the nearest PANTONE (Solid Coated) number; click to copy.",
+  "zh": "按下按钮后点击屏幕任意位置即可取色。每个颜色都会标出最接近的潘通（PANTONE Solid Coated）色号，点击即可复制。"
+ },
+ "팬톤 번호 찾기 (예: 300, 7621) + Enter": {
+  "en": "Find PANTONE number (e.g. 300, 7621) + Enter",
+  "zh": "查找潘通色号（例：300、7621）+ Enter"
+ },
+ "아직 뽑은 색이 없습니다.": {
+  "en": "No colors picked yet.",
+  "zh": "还没有取色。"
+ },
+ "와 가까운 팬톤 12색": {
+  "en": "— 12 nearest PANTONE colors",
+  "zh": "最接近的 12 种潘通色"
+ },
+ "팬톤 찾기": {
+  "en": "PANTONE search",
+  "zh": "潘通查找"
+ },
+ "팬톤 기준표": {
+  "en": "PANTONE reference",
+  "zh": "潘通色卡"
+ },
+ "맞는 번호가 없습니다.": {
+  "en": "No matching number.",
+  "zh": "没有匹配的色号。"
+ },
+ "색을 뽑으면 가까운 팬톤이 여기 나옵니다.": {
+  "en": "Pick a color to see the nearest PANTONE colors here.",
+  "zh": "取色后这里会显示最接近的潘通色。"
+ },
+ "화면 색은 팬톤 실물 색과 조금 다를 수 있습니다. 인쇄 · 생산 색은 팬톤 칩(실물 색표)으로 마지막 확인을 하세요. 팬톤 색 네모를 누르면 팔레트에 들어갑니다.": {
+  "en": "On-screen colors can differ slightly from physical PANTONE colors. Confirm print and production colors with a PANTONE chip. Click a PANTONE swatch to add it to your palette.",
+  "zh": "屏幕颜色可能与潘通实物色略有差异。印刷和生产用色请用潘通色卡实物最终确认。点击潘通色块即可加入调色板。"
+ },
+ "거의 같음": {
+  "en": "nearly identical",
+  "zh": "几乎相同"
+ },
+ "가까움": {
+  "en": "close",
+  "zh": "接近"
+ },
+ "차이 있음": {
+  "en": "different",
+  "zh": "有差异"
+ },
+ "눌러서 가까운 팬톤 보기": {
+  "en": "Click to see nearest PANTONE",
+  "zh": "点击查看最接近的潘通色"
+ },
+ "눌러서 팔레트에 넣기": {
+  "en": "Click to add to palette",
+  "zh": "点击加入调色板"
+ },
+ "가까운 팬톤": {
+  "en": "nearest PANTONE",
+  "zh": "最接近的潘通"
  }
 }
