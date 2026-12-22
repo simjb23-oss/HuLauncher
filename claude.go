@@ -46,10 +46,40 @@ func claudeVer(p string) string {
 	return ""
 }
 
-// 최신판: npm 등록부의 latest(로그인 · 한도 없음). 30분 저장.
+// 로그인 상태(1.9.2): `claude auth status` 의 loggedIn — "ok" · "need", 못 읽으면 ""
+func claudeLogin(p string) string {
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	c := exec.CommandContext(ctx, p, "auth", "status")
+	hide(c)
+	out, _ := c.Output()
+	var v struct {
+		LoggedIn *bool `json:"loggedIn"`
+	}
+	if json.Unmarshal(out, &v) != nil || v.LoggedIn == nil {
+		return ""
+	}
+	if *v.LoggedIn {
+		return "ok"
+	}
+	return "need"
+}
+
+// 최신판(1.9.2): `claude update` 가 실제로 받는 공식 채널(latest)을 먼저, 안 되면 npm 등록부. 30분 저장.
+const claudeDist = "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/latest"
+
 func claudeLatest() (string, error) {
 	if c, ok := cachedRelease(claudeKey); ok && time.Since(time.Unix(c.Saved, 0)) < relFresh && c.Rel.Tag != "" {
 		return c.Rel.Tag, nil
+	}
+	if res, err := storeHTTP.Get(claudeDist); err == nil {
+		b := make([]byte, 64)
+		n, _ := res.Body.Read(b)
+		res.Body.Close()
+		if v := strings.TrimSpace(string(b[:n])); res.StatusCode == 200 && v != "" && strings.Count(v, ".") == 2 && len(v) < 20 {
+			relPut(claudeKey, relCache{Saved: time.Now().Unix(), Rel: ghRelease{Tag: "v" + v}})
+			return "v" + v, nil
+		}
 	}
 	res, err := storeHTTP.Get("https://registry.npmjs.org/@anthropic-ai/claude-code/latest")
 	if err != nil {
@@ -77,7 +107,7 @@ func routesClaude(api func(string, http.HandlerFunc)) {
 	api("/api/claude/install", func(w http.ResponseWriter, r *http.Request) {
 		if p := claudePath(); p != "" {
 			// 이미 있으면 자체 업데이트
-			if err := claudeWindow("Claude 엔진 업데이트", "& '"+strings.ReplaceAll(p, "'", "''")+"' update"); err != nil {
+			if err := claudeWindow("Claude 엔진 업데이트", "& '"+strings.ReplaceAll(p, "'", "''")+"' update; Write-Host ''; Write-Host '다 됐으면 이 창을 닫으세요 — 휴런처 목록은 잠시 뒤 저절로 다시 읽힙니다.'"); err != nil {
 				js(w, map[string]any{"err": err.Error()})
 				return
 			}
@@ -98,7 +128,8 @@ func routesClaude(api func(string, http.HandlerFunc)) {
 			js(w, map[string]any{"err": "Claude 엔진이 아직 없습니다 — 설치 창이 끝난 뒤 다시 눌러 주세요"})
 			return
 		}
-		ps := "Write-Host '로그인 화면이 뜨면 안내대로 브라우저에서 로그인하세요. 로그인 화면 없이 바로 입력줄이 뜨면 /login 을 치세요. 다 되면 /exit 로 닫으면 됩니다.'; & '" + strings.ReplaceAll(p, "'", "''") + "'"
+		// 1.9.2: 대화 창(claude)은 만료된 로그인이 남아 있으면 로그인 화면을 안 띄운다 → auth login 으로 바로 로그인
+		ps := "Write-Host '브라우저가 열리면 Claude 계정으로 로그인하세요. 다 되면 이 창을 닫으면 됩니다.'; & '" + strings.ReplaceAll(p, "'", "''") + "' auth login; Write-Host ''; & '" + strings.ReplaceAll(p, "'", "''") + "' auth status --text"
 		if err := claudeWindow("Claude 로그인", ps); err != nil {
 			js(w, map[string]any{"err": err.Error()})
 			return

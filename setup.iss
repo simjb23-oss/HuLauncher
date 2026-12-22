@@ -1,5 +1,5 @@
 ﻿; 휴런처 설치 마법사 (Inno Setup 6) — ISCC setup.iss
-#define Ver "1.9.1"
+#define Ver "1.9.2"
 
 [Setup]
 ShowLanguageDialog=auto

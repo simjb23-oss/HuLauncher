@@ -412,6 +412,7 @@ func routesStore(api func(string, http.HandlerFunc)) {
 			Pub       string `json:"pub"`
 			Installed bool   `json:"installed"`
 			Cur       string `json:"cur,omitempty"`    // 이 PC 에 깔린 버전(1.7.9)
+			Login     string `json:"login,omitempty"`  // Claude 엔진 로그인 상태(1.9.2): ok · need
 			Update    bool   `json:"update,omitempty"` // GitHub 쪽이 더 새 버전
 			Err       string `json:"err,omitempty"`
 			Soon      bool   `json:"soon,omitempty"`
@@ -504,6 +505,7 @@ func routesStore(api func(string, http.HandlerFunc)) {
 			x := row{storeApp: claudeApp, Asset: "install.ps1"}
 			if p := claudePath(); p != "" {
 				x.Installed, x.Cur = true, claudeVer(p)
+				x.Login = claudeLogin(p)
 			}
 			if c, ok := cachedRelease(claudeKey); ok {
 				x.Tag = c.Rel.Tag
